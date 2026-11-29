@@ -1,0 +1,276 @@
+{
+  "database": "smart_forestry_verify",
+  "isolated_verification": true,
+  "tables": {
+    "alert_notification": 14,
+    "alert_record": 12,
+    "alert_rule": 10,
+    "device_archive": 14,
+    "device_maintenance": 12,
+    "device_status_data": 14,
+    "env_monitor_data": 20,
+    "forest_region": 10,
+    "forestry_resource": 12,
+    "generated_report": 12,
+    "public_feedback": 10,
+    "region_manager_tenure": 12,
+    "report_template": 10,
+    "resource_change_log": 12,
+    "sensor": 12,
+    "sys_audit_log": 11,
+    "sys_role": 5,
+    "sys_user": 12
+  },
+  "total_baseline_rows": 214,
+  "views": [
+    "v_alert_handle_sla",
+    "v_alert_notify_tracking",
+    "v_alert_pending_dispatch",
+    "v_dev_health_monitor",
+    "v_dev_maintenance_cost",
+    "v_dev_warranty_alert",
+    "v_env_abnormal_data",
+    "v_env_region_daily_avg",
+    "v_env_sensor_summary",
+    "v_res_change_audit",
+    "v_res_growth_distribution",
+    "v_res_region_summary",
+    "v_stat_public_overview",
+    "v_stat_region_kpi",
+    "v_stat_report_catalog"
+  ],
+  "procedures": [
+    "sp_evaluate_and_trigger_alert",
+    "sp_generate_periodic_report",
+    "sp_ingest_env_data",
+    "sp_record_device_maintenance",
+    "sp_update_resource_with_log"
+  ],
+  "triggers": [
+    "trg_alert_after_insert_notify",
+    "trg_device_status_fault_alert",
+    "trg_env_data_after_insert",
+    "trg_report_prevent_unapproved",
+    "trg_resource_log_prevent_delete"
+  ],
+  "queries_ok": 30,
+  "ab_pairs_total": 15,
+  "ab_pairs_equal": 15,
+  "ab_pair_details": [
+    {
+      "id": "Q1-1",
+      "columns": [
+        "region_id",
+        "region_name",
+        "avg_temp",
+        "max_temp",
+        "sample_cnt",
+        "temp_rank"
+      ],
+      "row_count": 3,
+      "equal": true
+    },
+    {
+      "id": "Q1-2",
+      "columns": [
+        "data_id",
+        "region_name",
+        "sensor_id",
+        "monitor_type",
+        "collect_at",
+        "value_or_img",
+        "data_status",
+        "manager_name"
+      ],
+      "row_count": 9,
+      "equal": true
+    },
+    {
+      "id": "Q1-3",
+      "columns": [
+        "sensor_id",
+        "region_name",
+        "monitor_type",
+        "total_cnt",
+        "valid_cnt",
+        "valid_rate_pct",
+        "latest_collect_at"
+      ],
+      "row_count": 12,
+      "equal": true
+    },
+    {
+      "id": "Q2-1",
+      "columns": [
+        "alert_id",
+        "region_name",
+        "alert_level",
+        "response_limit_hours",
+        "triggered_at",
+        "handled_at",
+        "handle_status",
+        "handler_name",
+        "elapsed_hours",
+        "is_overdue"
+      ],
+      "row_count": 6,
+      "equal": true
+    },
+    {
+      "id": "Q2-2",
+      "columns": [
+        "region_id",
+        "region_name",
+        "total_alerts",
+        "open_alerts",
+        "total_notifies",
+        "read_rate_pct"
+      ],
+      "row_count": 10,
+      "equal": true
+    },
+    {
+      "id": "Q2-3",
+      "columns": [
+        "parent_alert_id",
+        "upgraded_id",
+        "region_name",
+        "parent_level",
+        "upgraded_level",
+        "upgrade_seq",
+        "parent_time",
+        "upgraded_time"
+      ],
+      "row_count": 3,
+      "equal": true
+    },
+    {
+      "id": "Q3-1",
+      "columns": [
+        "region_name",
+        "resource_type",
+        "growth_stage",
+        "measure_unit",
+        "amount_sum",
+        "type_share_pct"
+      ],
+      "row_count": 12,
+      "equal": true
+    },
+    {
+      "id": "Q3-2",
+      "columns": [
+        "resource_id",
+        "species_name",
+        "region_name",
+        "change_type",
+        "before_value",
+        "after_value",
+        "change_reason",
+        "changed_at",
+        "operator_name"
+      ],
+      "row_count": 12,
+      "equal": true
+    },
+    {
+      "id": "Q3-3",
+      "columns": [
+        "resource_id",
+        "species_name",
+        "measure_unit",
+        "change_cnt",
+        "net_delta"
+      ],
+      "row_count": 6,
+      "equal": true
+    },
+    {
+      "id": "Q4-1",
+      "columns": [
+        "region_id",
+        "region_name",
+        "device_cnt",
+        "abnormal_heartbeat_cnt",
+        "total_maint_cnt",
+        "total_maint_cost",
+        "avg_maint_hours"
+      ],
+      "row_count": 10,
+      "equal": true
+    },
+    {
+      "id": "Q4-2",
+      "columns": [
+        "device_id",
+        "device_name",
+        "region_name",
+        "current_status",
+        "latest_battery_pct",
+        "latest_signal_dbm",
+        "installer_name"
+      ],
+      "row_count": 2,
+      "equal": true
+    },
+    {
+      "id": "Q4-3",
+      "columns": [
+        "device_id",
+        "device_name",
+        "device_type",
+        "region_name",
+        "maint_cnt",
+        "total_cost",
+        "cost_rank"
+      ],
+      "row_count": 5,
+      "equal": true
+    },
+    {
+      "id": "Q5-1",
+      "columns": [
+        "template_id",
+        "report_name",
+        "generate_cycle",
+        "is_approved",
+        "generated_cnt",
+        "latest_generated_at",
+        "latest_generator"
+      ],
+      "row_count": 10,
+      "equal": true
+    },
+    {
+      "id": "Q5-2",
+      "columns": [
+        "region_id",
+        "region_name",
+        "region_type",
+        "manager_name",
+        "sensor_cnt",
+        "device_cnt",
+        "abnormal_device_cnt",
+        "total_alert_cnt",
+        "open_alert_cnt",
+        "public_feedback_cnt"
+      ],
+      "row_count": 10,
+      "equal": true
+    },
+    {
+      "id": "Q5-3",
+      "columns": [
+        "user_id",
+        "real_name",
+        "handled_alerts",
+        "closed_alerts",
+        "closed_rate_pct",
+        "maint_tasks",
+        "total_maint_cost"
+      ],
+      "row_count": 4,
+      "equal": true
+    }
+  ]
+}

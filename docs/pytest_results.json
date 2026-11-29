@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-11-29 22:55:59",
+  "isolated_test_db": "smart_forestry_pytest",
+  "exitstatus": 0,
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 5.4,
+  "tests": [
+    {
+      "nodeid": "tests/test_persistence.py::test_01_list_regions_normal",
+      "outcome": "passed",
+      "duration_sec": 0.0972
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_02_ingest_and_idempotent_alert_trigger",
+      "outcome": "passed",
+      "duration_sec": 0.0646
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_03_monitoring_validation_and_dirty_rollback",
+      "outcome": "passed",
+      "duration_sec": 0.0243
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_04_resource_update_rollback_and_trg3",
+      "outcome": "passed",
+      "duration_sec": 0.0366
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_05_device_maintenance_and_trg4_monotonic",
+      "outcome": "passed",
+      "duration_sec": 0.0632
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_06_salted_hash_and_sqli_defense",
+      "outcome": "passed",
+      "duration_sec": 0.0767
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_07_lockout_expiry_reset_timeout_and_independent_audit",
+      "outcome": "passed",
+      "duration_sec": 0.5863
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_08_authorized_service_rbac_and_row_scope",
+      "outcome": "passed",
+      "duration_sec": 0.3816
+    },
+    {
+      "nodeid": "tests/test_persistence.py::test_09_all_5_stored_procedures_and_15_views",
+      "outcome": "passed",
+      "duration_sec": 0.1294
+    }
+  ]
+}
