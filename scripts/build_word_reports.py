@@ -180,16 +180,29 @@ def build_group_report(schema_ver, dirty_res, bench_res, backup_res, pytest_res)
     pt_tot = pytest_res["total"]
     pt_sec = pytest_res["duration_seconds"]
 
-    # ---- Cover Table (TBL 00) ----
+    # ---- Cover Table (TBL 00): preserve original run formatting (sz=28 / 14pt) instead of wiping rPr ----
+    def _replace_cover_line(p, new_text: str):
+        if p.runs:
+            p.runs[0].text = new_text
+            for extra_r in p.runs[1:]:
+                extra_r._element.getparent().remove(extra_r._element)
+        else:
+            r = p.add_run(new_text)
+            r.font.size = Pt(14)
+
+    seen_tcs = set()
     for row in tbls[0].rows:
         for cell in row.cells:
+            if id(cell._tc) in seen_tcs:
+                continue
+            seen_tcs.add(id(cell._tc))
             for p in cell.paragraphs:
                 if "小组名称：" in p.text:
-                    p.text = "小组名称：智慧林草一号组"
+                    _replace_cover_line(p, "小组名称：智慧林草一号组")
                 elif "小组成员：" in p.text:
-                    p.text = "小组成员：朱家纬（组长）、詹孜晨、陈奕夫"
+                    _replace_cover_line(p, "小组成员：朱家纬（组长）、詹孜晨、陈奕夫")
                 elif "撰写时间：" in p.text:
-                    p.text = "撰写时间：2026年11月29日"
+                    _replace_cover_line(p, "撰写时间：2026年11月29日")
 
     # ---- TBL 01: 1.1 分工总表 (3人小组，全库 18 表共 151 列：83 + 32 + 36) ----
     fill_table_rows(tbls[1], [
