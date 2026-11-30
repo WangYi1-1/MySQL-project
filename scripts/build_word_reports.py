@@ -642,10 +642,22 @@ def build_group_report(schema_ver, dirty_res, bench_res, backup_res, pytest_res)
 
     # ---- TBL 28: 表 10-1 工程管理与项目管理 ----
     fill_table_rows(tbls[28], [
-        ["Git / GitHub", "源码、SQL 脚本、AI 设计日志版本控制与代码评审", "采用 main + feature/<业务线> 分支；提交信息遵循 feat/fix/docs 前缀，按模块提交并由交叉复核人审阅合并", "仓库目录见 smart_forestry_system/"],
+        ["Git / GitHub", "源码、SQL 脚本、AI 设计日志版本控制与代码评审", "采用 main 主干与模块语义化提交（chore/feat/test/docs 前缀），按 3 人分工提交并由交叉复核人审阅；.gitignore 严格排除 .env 与 backups/*.sql", "GitHub：https://github.com/WangYi1-1/MySQL-project （提交记录见图 10-1）"],
         ["在线文档 / Markdown", "小组会议纪要、数据字典与 AI 日志实时协作维护", "每次会议后 24h 内归档纪要，AI 日志按日期顺序追加禁止事后篡改", "见 docs/AI辅助设计日志.md（13条全留痕）"],
         ["隔离库 pytest + 自动化脚本", "自动化回归验证、15 组 SQL 等价校验与隔离演练", f"所有测试/压测/恢复演练均在独立临时库运行，每次修改须全量通过 {pt_pass}/{pt_tot} pytest 与 15/15 SQL 等价校验", f"见 docs/pytest_results.json（{pt_sec}s）与表 7-4"],
     ], font_size_pt=8.0)
+
+    # Embed real Git commit log figure right under Table 10-1 (before section 10.2)
+    git_fig = DIAG_DIR / "fig_10_1_git_log.png"
+    if git_fig.exists():
+        for i, p in enumerate(doc.paragraphs):
+            if p.text.strip().startswith("10.2 视图与索引方案") and i > 0:
+                anchor = doc.paragraphs[i - 1]
+                insert_image_after_paragraph(
+                    doc, anchor, git_fig, width_cm=15.4,
+                    caption="图 10-1  Git 协作与规范提交留痕记录（远程仓库：https://github.com/WangYi1-1/MySQL-project）"
+                )
+                break
 
     # ---- TBL 29: 表 10-3 视图与索引方案及适用范围 (Aligned to exact DDL index IDs I2/I3/I5/I6!) ----
     fill_table_rows(tbls[29], [
@@ -839,7 +851,7 @@ def build_personal_report(schema_ver, dirty_res, bench_res, backup_res, pytest_r
             "• 日志#13：通过独立跨模型只读审计暴露并闭环修复 4 项 P0（演练隔离、行级 RBAC、NULL/错型校验、15组SQL等价）及核心 P1 缺陷。"
         ),
         20: (
-            "项目按 sql/、app/、tests/、scripts/、diagrams/、docs/ 规范分层并纳入 Git 管理；.gitignore 严格屏蔽 .env 与 backups/*.sql；"
+            "项目按 sql/、app/、tests/、scripts/、diagrams/、docs/ 规范分层并托管至 GitHub（https://github.com/WangYi1-1/MySQL-project）；.gitignore 严格屏蔽 .env 与 backups/*.sql；"
             "所有脚本（run_sql_pipeline.py、verify_dirty_data.py、pytest、benchmark_explain.py、backup_restore_drill.py）均支持隔离执行，不破坏业务库并输出 JSON 证据供报告自动同步。"
         ),
         21: (
@@ -961,7 +973,7 @@ def build_personal_report_zhan(schema_ver, dirty_res, bench_res, backup_res, pyt
             "• 日志#11 & #13（等价 SQL 与审计整改）：完成 15/15 组 A/B 列与行 100% 等价校验，修复 SP3 增量更新与 SP5 精确 1062 去重。"
         ),
         20: (
-            "通过 Git 管理 sql/05_queries.sql、资源与统计表 DDL 及场景扩展设计文档，遵循 feature/resource-stat 分支提交规范，每次改动均经 run_sql_pipeline.py（15/15 等价断言）与隔离库 pytest 回归通过后合并。"
+            "通过 Git / GitHub（https://github.com/WangYi1-1/MySQL-project）管理 sql/05_queries.sql、资源与统计表 DDL 及场景扩展设计文档，遵循语义化提交规范，每次改动均经 run_sql_pipeline.py（15/15 等价断言）与隔离库 pytest 回归通过后提交。"
         ),
         21: (
             "1) 计量口径与变动方向失真：ck_res_unit 与 ck_rc_direction 数据库层强校验；\n"
@@ -1088,7 +1100,7 @@ def build_personal_report_chen(schema_ver, dirty_res, bench_res, backup_res, pyt
             f"• 日志#10 & #13（隔离测试与恢复演练）：修正固定设备误填电量，全套 pytest（{pt_pass}/{pt_tot}）与快照恢复演练全部隔离至独立临时库，零污染业务库。"
         ),
         20: (
-            "通过 Git 管理 scripts/ 下全套隔离验证脚本与 tests/ 回归测试集；坚持本地 .env 与 MYSQL_PWD 环境变量传密，.gitignore 严禁提交凭据与备份文件，每次修改均自动回归全部 JSON 证据后再更新文档。"
+            "通过 Git / GitHub（https://github.com/WangYi1-1/MySQL-project）管理 scripts/ 下全套隔离验证脚本与 tests/ 回归测试集；坚持本地 .env 与 MYSQL_PWD 环境变量传密，.gitignore 严禁提交凭据与备份文件，每次修改均自动回归全部 JSON 证据后再更新文档。"
         ),
         21: (
             "1) 迟到心跳误报与状态滞后：status_updated_at 单调时间戳保护 + TRG4 异常审计与 NORMAL 恢复；\n"

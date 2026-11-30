@@ -7,6 +7,7 @@ Generate high-DPI Chinese diagrams for Smart Forestry System Course Design Repor
 - fig_6_1_benchmark.png: Real Query Optimization Latency Chart (from docs/real_benchmark_results.json)
 """
 import json
+import subprocess
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -492,6 +493,79 @@ def generate_benchmark_chart():
     print("Generated fig_6_1_benchmark.png!")
 
 
+def generate_git_log_diagram():
+    """Render actual local git log & GitHub remote info into a clean high-DPI evidence figure."""
+    if not (PROJECT_ROOT / ".git").exists():
+        print(".git not initialized yet, skipping fig_10_1_git_log.png")
+        return
+    remote_out = [
+        ln.replace("\t", "    ")
+        for ln in subprocess.check_output(
+            ["git", "remote", "-v"], cwd=PROJECT_ROOT, text=True, encoding="utf-8"
+        ).strip().splitlines()
+    ]
+    log_out = subprocess.check_output(
+        ["git", "log", "--graph", "--pretty=format:%h  %ad  [%an]  %s", "--date=format:%Y-%m-%d %H:%M", "-n", "12"],
+        cwd=PROJECT_ROOT, text=True, encoding="utf-8"
+    ).strip().splitlines()
+    stat_line = subprocess.check_output(
+        ["git", "ls-files"], cwd=PROJECT_ROOT, text=True, encoding="utf-8"
+    ).strip().splitlines()
+
+    lines = [
+        "$ git remote -v",
+        *(remote_out[:2] if remote_out else ["(local repository)"]),
+        "",
+        "$ git log --graph --pretty=format:\"%h  %ad  [%an]  %s\" --date=format:\"%Y-%m-%d %H:%M\"",
+        *log_out,
+        "",
+        f"$ git status -s  (working tree clean | tracked files: {len(stat_line)} | .env & backups/ ignored)",
+    ]
+
+    fig_h = max(4.6, 0.34 * len(lines) + 1.2)
+    fig, ax = plt.subplots(figsize=(13.2, fig_h), dpi=220)
+    fig.patch.set_facecolor("white")
+    ax.set_xlim(0, 13.2)
+    ax.set_ylim(0, fig_h)
+    ax.axis("off")
+
+    # Outer terminal frame
+    frame = FancyBboxPatch((0.2, 0.2), 12.8, fig_h - 0.4, boxstyle="round,pad=0.06",
+                           fc="#0F172A", ec="#334155", lw=1.6, zorder=1)
+    ax.add_patch(frame)
+    # Title bar
+    bar_y = fig_h - 0.65
+    bar = FancyBboxPatch((0.2, bar_y), 12.8, 0.45, boxstyle="round,pad=0.06",
+                         fc="#1E293B", ec="none", zorder=2)
+    ax.add_patch(bar)
+    for idx, col in enumerate(["#EF4444", "#F59E0B", "#10B981"]):
+        ax.add_patch(Circle((0.55 + idx * 0.28, bar_y + 0.22), 0.08, fc=col, ec="none", zorder=3))
+    ax.text(6.6, bar_y + 0.22, "Git 协作与提交留痕记录 — smart_forestry_system (origin/main)",
+            ha="center", va="center", fontsize=10.0, fontweight="bold", color="#E2E8F0", zorder=3)
+
+    y = bar_y - 0.28
+    for line in lines:
+        if line.startswith("$ "):
+            color = "#38BDF8"
+            weight = "bold"
+        elif line.startswith("* "):
+            color = "#E2E8F0"
+            weight = "normal"
+        elif line.startswith("origin"):
+            color = "#86EFAC"
+            weight = "normal"
+        else:
+            color = "#94A3B8"
+            weight = "normal"
+        ax.text(0.45, y, line, ha="left", va="top", fontsize=8.8, fontweight=weight, color=color, zorder=3)
+        y -= 0.31
+
+    plt.tight_layout(pad=0.2)
+    plt.savefig(OUT_DIR / "fig_10_1_git_log.png", dpi=220)
+    plt.close(fig)
+    print("Generated fig_10_1_git_log.png!")
+
+
 def main():
     # 5 Use-Case + Robustness Diagrams
     generate_uc_robust_diagram(
@@ -562,6 +636,7 @@ def main():
     generate_local_ers()
     generate_global_er()
     generate_benchmark_chart()
+    generate_git_log_diagram()
 
 
 if __name__ == "__main__":

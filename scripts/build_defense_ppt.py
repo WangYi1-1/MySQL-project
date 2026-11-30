@@ -489,11 +489,12 @@ def main():
     add_text(s10, 1.2, 3.35, 10.9, 0.75, "欢迎老师批评指正与提问交流", size=22,
              color=RGBColor(0xB7, 0xE4, 0xC7), align=PP_ALIGN.CENTER)
 
-    add_box(s10, 2.8, 4.75, 7.73, 1.25, fc=RGBColor(0x14, 0x33, 0x26), ec=C_MOSS, rounded=True)
-    add_text(s10, 3.0, 4.92, 7.33, 0.95,
+    add_box(s10, 2.4, 4.68, 8.53, 1.42, fc=RGBColor(0x14, 0x33, 0x26), ec=C_MOSS, rounded=True)
+    add_text(s10, 2.6, 4.82, 8.13, 1.15,
              "智慧林草一号组 · 朱家纬（组长，240411107）、詹孜晨（241002305）、陈奕夫（241002312）\n"
-             "全部 DDL、持久层代码、隔离测试/压测/恢复脚本与 JSON 实证均已归档可现场复现",
-             size=14, color=C_WHITE, align=PP_ALIGN.CENTER, line_spacing=1.45)
+             "全部 DDL、持久层代码、隔离测试/压测/恢复脚本与实证均已归档可现场复现\n"
+             "GitHub 仓库：https://github.com/WangYi1-1/MySQL-project",
+             size=13.5, color=C_WHITE, align=PP_ALIGN.CENTER, line_spacing=1.38)
 
     add_notes(s10, "【全员，约10秒】以上是我们小组的全部汇报内容，谢谢各位老师，欢迎老师提问指正！")
 
