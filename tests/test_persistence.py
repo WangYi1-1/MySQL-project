@@ -399,6 +399,10 @@ def test_09_all_5_stored_procedures_and_15_views(db):
     db.execute(text("CALL sp_ingest_env_data('SEN-001', '2026-11-27 10:00:00', 'TEMP', 36.50, NULL, 'VALID')"))  # 1062 skip
     cnt = db.execute(text("SELECT COUNT(*) FROM env_monitor_data WHERE sensor_id='SEN-001' AND collect_at='2026-11-27 10:00:00'")).scalar()
     assert cnt == 1
+    triggered = db.execute(text(
+        "SELECT COUNT(*) FROM alert_record WHERE rule_id='RULE-F01' AND triggered_at='2026-11-27 10:00:00'"
+    )).scalar_one()
+    assert triggered == 1
 
     with pytest.raises(OperationalError) as exc_sp1_chk:
         db.execute(text("CALL sp_ingest_env_data('SEN-002', '2026-11-27 10:05:00', 'HUMIDITY', 180.00, NULL, 'VALID')"))
@@ -423,7 +427,7 @@ def test_09_all_5_stored_procedures_and_15_views(db):
 
     db.execute(text("CALL sp_evaluate_and_trigger_alert('SEN-001', 'TEMP', 36.50, '2026-11-27 10:00:00', @c1)"))
     c1 = db.execute(text("SELECT @c1")).scalar()
-    assert c1 == 1
+    assert c1 == 0
     db.execute(text("CALL sp_evaluate_and_trigger_alert('SEN-001', 'TEMP', 42.50, '2026-11-27 10:15:00', @c2)"))
     c2 = db.execute(text("SELECT @c2")).scalar()
     assert c2 == 2

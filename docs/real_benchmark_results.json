@@ -1,5 +1,13 @@
 {
-  "isolated_db": "smart_forestry_bench",
+  "measured_at": "2026-12-01T20:47:33+08:00",
+  "environment": {
+    "mysql_version": "8.0.46",
+    "innodb_buffer_pool_bytes": 134217728,
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 24
+  },
+  "isolated_db": "smart_forestry_bench_cab76b0052b1",
   "runs_per_variant": 9,
   "env_rows": 60020,
   "alert_rows": 10012,
@@ -7,14 +15,14 @@
     "name": "Q1: 区域 11 天窗口（10-15~10-25）有效温度均值与峰值统计（3表连接+聚合）",
     "rows_returned": 4,
     "results_identical_4way": true,
-    "before_ms": 197.38,
-    "after_ms": 56.29,
-    "speedup": 3.51,
+    "before_ms": 182.54,
+    "after_ms": 55.42,
+    "speedup": 3.29,
     "factorial_ms": {
-      "no_idx_orig": 197.38,
-      "no_idx_cte": 311.18,
-      "with_idx_orig": 267.96,
-      "with_idx_cte": 56.29
+      "no_idx_orig": 182.54,
+      "no_idx_cte": 296.0,
+      "with_idx_orig": 252.63,
+      "with_idx_cte": 55.42
     },
     "explain_before": [
       {
@@ -27,7 +35,7 @@
         "key": null,
         "key_len": null,
         "ref": null,
-        "rows": 60204,
+        "rows": 60020,
         "filtered": 0.11,
         "Extra": "Using where; Using temporary; Using filesort"
       },
@@ -40,7 +48,7 @@
         "possible_keys": "PRIMARY,fk_sensor_region",
         "key": "PRIMARY",
         "key_len": "130",
-        "ref": "smart_forestry_bench.d.sensor_id",
+        "ref": "smart_forestry_bench_cab76b0052b1.d.sensor_id",
         "rows": 1,
         "filtered": 100.0,
         "Extra": null
@@ -54,7 +62,7 @@
         "possible_keys": "PRIMARY",
         "key": "PRIMARY",
         "key_len": "130",
-        "ref": "smart_forestry_bench.s.region_id",
+        "ref": "smart_forestry_bench_cab76b0052b1.s.region_id",
         "rows": 1,
         "filtered": 100.0,
         "Extra": null
@@ -84,7 +92,7 @@
         "possible_keys": "PRIMARY,fk_sensor_region",
         "key": "fk_sensor_region",
         "key_len": "130",
-        "ref": "smart_forestry_bench.r.region_id",
+        "ref": "smart_forestry_bench_cab76b0052b1.r.region_id",
         "rows": 1,
         "filtered": 100.0,
         "Extra": "Using index"
@@ -98,7 +106,7 @@
         "possible_keys": "<auto_key0>",
         "key": "<auto_key0>",
         "key_len": "130",
-        "ref": "smart_forestry_bench.s.sensor_id",
+        "ref": "smart_forestry_bench_cab76b0052b1.s.sensor_id",
         "rows": 6,
         "filtered": 100.0,
         "Extra": null
@@ -113,7 +121,7 @@
         "key": "uk_env_sensor_time",
         "key_len": "135",
         "ref": null,
-        "rows": 60204,
+        "rows": 60020,
         "filtered": 0.11,
         "Extra": "Using where"
       }
@@ -142,7 +150,7 @@
         "possible_keys": "PRIMARY,fk_sensor_region",
         "key": "fk_sensor_region",
         "key_len": "130",
-        "ref": "smart_forestry_bench.r.region_id",
+        "ref": "smart_forestry_bench_cab76b0052b1.r.region_id",
         "rows": 1,
         "filtered": 100.0,
         "Extra": "Using index"
@@ -156,9 +164,9 @@
         "possible_keys": "uk_env_sensor_time,idx_env_type_status_time_val",
         "key": "uk_env_sensor_time",
         "key_len": "130",
-        "ref": "smart_forestry_bench.s.sensor_id",
-        "rows": 6013,
-        "filtered": 19.82,
+        "ref": "smart_forestry_bench_cab76b0052b1.s.sensor_id",
+        "rows": 5997,
+        "filtered": 19.87,
         "Extra": "Using index condition; Using where"
       }
     ],
@@ -186,7 +194,7 @@
         "possible_keys": "PRIMARY,fk_sensor_region",
         "key": "fk_sensor_region",
         "key_len": "130",
-        "ref": "smart_forestry_bench.r.region_id",
+        "ref": "smart_forestry_bench_cab76b0052b1.r.region_id",
         "rows": 1,
         "filtered": 100.0,
         "Extra": "Using index"
@@ -200,7 +208,7 @@
         "possible_keys": "<auto_key0>",
         "key": "<auto_key0>",
         "key_len": "130",
-        "ref": "smart_forestry_bench.s.sensor_id",
+        "ref": "smart_forestry_bench_cab76b0052b1.s.sensor_id",
         "rows": 119,
         "filtered": 100.0,
         "Extra": null
@@ -220,17 +228,17 @@
         "Extra": "Using where; Using index; Using temporary"
       }
     ],
-    "explain_analyze_before": "-> Sort: max_temp DESC, s.sensor_id  (actual time=215..215 rows=4 loops=1)\n    -> Table scan on <temporary>  (actual time=215..215 rows=4 loops=1)\n        -> Aggregate using temporary table  (actual time=215..215 rows=4 loops=1)\n            -> Nested loop inner join  (cost=6139 rows=66.9) (actual time=6.77..184 rows=6336 loops=1)\n                -> Nested loop inner join  (cost=6116 rows=66.9) (actual time=6.76..174 rows=6336 loops=1)\n                    -> Filter: ((d.data_status = 'VALID') and (d.monitor_type = 'TEMP') and (d.collect_at between '2026-10-15 00:00:00' and '2026-10-25 23:59:59'))  (cost=6093 rows=66.9) (actual time=6.72..162 rows=6336 loops=1)\n                        -> Table scan on d  (cost=6093 rows=60204) (actual time=0.122..80.9 rows=60020 loops=1)\n                    -> Single-row index lookup on s using PRIMARY (sensor_id=d.sensor_id)  (cost=0.251 rows=1) (actual time=0.00132..0.00138 rows=1 loops=6336)\n                -> Single-row index lookup on r using PRIMARY (region_id=s.region_id)  (cost=0.251 rows=1) (actual time=551e-6..617e-6 rows=1 loops=6336)\n",
-    "explain_analyze_after": "-> Sort: t.max_temp DESC, s.sensor_id  (actual time=53.9..53.9 rows=4 loops=1)\n    -> Stream results  (cost=362 rows=0) (actual time=53.7..53.9 rows=4 loops=1)\n        -> Nested loop inner join  (cost=362 rows=0) (actual time=53.7..53.8 rows=4 loops=1)\n            -> Nested loop inner join  (cost=4.97 rows=12) (actual time=0.0363..0.175 rows=12 loops=1)\n                -> Covering index scan on r using uk_region_name  (cost=1.25 rows=10) (actual time=0.02..0.0363 rows=10 loops=1)\n                -> Covering index lookup on s using fk_sensor_region (region_id=r.region_id)  (cost=0.264 rows=1.2) (actual time=0.00921..0.0131 rows=1.2 loops=10)\n            -> Index lookup on t using <auto_key0> (sensor_id=s.sensor_id)  (cost=0.258..30.8 rows=119) (actual time=4.47..4.47 rows=0.333 loops=12)\n                -> Materialize CTE temp_agg  (cost=0..0 rows=0) (actual time=53.6..53.6 rows=4 loops=1)\n                    -> Table scan on <temporary>  (actual time=53.6..53.6 rows=4 loops=1)\n                        -> Aggregate using temporary table  (actual time=53.6..53.6 rows=4 loops=1)\n                            -> Filter: ((d.data_status = 'VALID') and (d.monitor_type = 'TEMP') and (d.collect_at between '2026-10-15 00:00:00' and '2026-10-25 23:59:59'))  (cost=2781 rows=11916) (actual time=0.0953..33.9 rows=6336 loops=1)\n                                -> Covering index range scan on d using idx_env_type_status_time_val over (monitor_type = 'TEMP' AND data_status = 'VALID' AND '2026-10-15 00:00:00' <= collect_at <= '2026-10-25 23:59:59')  (cost=2781 rows=11916) (actual time=0.0899..13.7 rows=6336 loops=1)\n"
+    "explain_analyze_before": "-> Sort: max_temp DESC, s.sensor_id  (actual time=208..208 rows=4 loops=1)\n    -> Table scan on <temporary>  (actual time=207..208 rows=4 loops=1)\n        -> Aggregate using temporary table  (actual time=207..207 rows=4 loops=1)\n            -> Nested loop inner join  (cost=6121 rows=66.7) (actual time=3.4..176 rows=6336 loops=1)\n                -> Nested loop inner join  (cost=6098 rows=66.7) (actual time=3.39..170 rows=6336 loops=1)\n                    -> Filter: ((d.data_status = 'VALID') and (d.monitor_type = 'TEMP') and (d.collect_at between '2026-10-15 00:00:00' and '2026-10-25 23:59:59'))  (cost=6074 rows=66.7) (actual time=3.36..158 rows=6336 loops=1)\n                        -> Table scan on d  (cost=6074 rows=60020) (actual time=0.0413..79.7 rows=60020 loops=1)\n                    -> Single-row index lookup on s using PRIMARY (sensor_id=d.sensor_id)  (cost=0.251 rows=1) (actual time=0.00125..0.00132 rows=1 loops=6336)\n                -> Single-row index lookup on r using PRIMARY (region_id=s.region_id)  (cost=0.251 rows=1) (actual time=542e-6..605e-6 rows=1 loops=6336)\n",
+    "explain_analyze_after": "-> Sort: t.max_temp DESC, s.sensor_id  (actual time=49.8..49.8 rows=4 loops=1)\n    -> Stream results  (cost=362 rows=0) (actual time=49.6..49.7 rows=4 loops=1)\n        -> Nested loop inner join  (cost=362 rows=0) (actual time=49.6..49.7 rows=4 loops=1)\n            -> Nested loop inner join  (cost=4.97 rows=12) (actual time=0.0229..0.168 rows=12 loops=1)\n                -> Covering index scan on r using uk_region_name  (cost=1.25 rows=10) (actual time=0.0125..0.0295 rows=10 loops=1)\n                -> Covering index lookup on s using fk_sensor_region (region_id=r.region_id)  (cost=0.264 rows=1.2) (actual time=0.00896..0.0132 rows=1.2 loops=10)\n            -> Index lookup on t using <auto_key0> (sensor_id=s.sensor_id)  (cost=0.258..30.8 rows=119) (actual time=4.13..4.13 rows=0.333 loops=12)\n                -> Materialize CTE temp_agg  (cost=0..0 rows=0) (actual time=49.5..49.5 rows=4 loops=1)\n                    -> Table scan on <temporary>  (actual time=49.4..49.4 rows=4 loops=1)\n                        -> Aggregate using temporary table  (actual time=49.4..49.4 rows=4 loops=1)\n                            -> Filter: ((d.data_status = 'VALID') and (d.monitor_type = 'TEMP') and (d.collect_at between '2026-10-15 00:00:00' and '2026-10-25 23:59:59'))  (cost=2781 rows=11916) (actual time=0.0439..30.3 rows=6336 loops=1)\n                                -> Covering index range scan on d using idx_env_type_status_time_val over (monitor_type = 'TEMP' AND data_status = 'VALID' AND '2026-10-15 00:00:00' <= collect_at <= '2026-10-25 23:59:59')  (cost=2781 rows=11916) (actual time=0.0412..12.5 rows=6336 loops=1)\n"
   },
   "q2": {
     "name": "Q2: 指定区域待处理（PENDING）预警按触发时间倒序分页 Top20（3表连接+过滤排序）",
     "matching_pool_rows": 101,
     "rows_returned": 20,
     "results_identical": true,
-    "before_ms": 4.35,
-    "after_ms": 0.85,
-    "speedup": 5.12,
+    "before_ms": 7.61,
+    "after_ms": 2.16,
+    "speedup": 3.52,
     "explain_before": [
       {
         "id": 1,
@@ -269,7 +277,7 @@
         "possible_keys": "PRIMARY",
         "key": "PRIMARY",
         "key_len": "130",
-        "ref": "smart_forestry_bench.a.rule_id",
+        "ref": "smart_forestry_bench_cab76b0052b1.a.rule_id",
         "rows": 1,
         "filtered": 100.0,
         "Extra": null
@@ -313,13 +321,13 @@
         "possible_keys": "PRIMARY",
         "key": "PRIMARY",
         "key_len": "130",
-        "ref": "smart_forestry_bench.a.rule_id",
+        "ref": "smart_forestry_bench_cab76b0052b1.a.rule_id",
         "rows": 1,
         "filtered": 100.0,
         "Extra": null
       }
     ],
-    "explain_analyze_before": "-> Limit: 20 row(s)  (cost=213 rows=20) (actual time=3..3.33 rows=20 loops=1)\n    -> Nested loop inner join  (cost=213 rows=1254) (actual time=3..3.16 rows=20 loops=1)\n        -> Sort: a.triggered_at DESC, a.alert_id DESC  (cost=76.9 rows=1254) (actual time=2.99..3 rows=20 loops=1)\n            -> Filter: ((a.handle_status = 'PENDING') and (a.triggered_at >= TIMESTAMP'2025-04-01 00:00:00'))  (cost=76.9 rows=1254) (actual time=1.12..2.91 rows=101 loops=1)\n                -> Index lookup on a using idx_fk_region_only (region_id='REG-F01')  (cost=76.9 rows=1254) (actual time=0.114..2.72 rows=1254 loops=1)\n        -> Single-row index lookup on rl using PRIMARY (rule_id=a.rule_id)  (cost=0.252 rows=1) (actual time=0.00764..0.00771 rows=1 loops=20)\n",
-    "explain_analyze_after": "-> Limit: 20 row(s)  (cost=81.1 rows=20) (actual time=0.04..0.194 rows=20 loops=1)\n    -> Nested loop inner join  (cost=81.1 rows=101) (actual time=0.0395..0.192 rows=20 loops=1)\n        -> Index range scan on a using idx_alert_region_status_time over (region_id = 'REG-F01' AND handle_status = 'PENDING' AND '2025-04-01 00:00:00' <= triggered_at) (reverse), with index condition: ((a.handle_status = 'PENDING') and (a.region_id = 'REG-F01') and (a.triggered_at >= TIMESTAMP'2025-04-01 00:00:00'))  (cost=45.7 rows=101) (actual time=0.0344..0.167 rows=20 loops=1)\n        -> Single-row index lookup on rl using PRIMARY (rule_id=a.rule_id)  (cost=0.251 rows=1) (actual time=0.00108..0.0011 rows=1 loops=20)\n"
+    "explain_analyze_before": "-> Limit: 20 row(s)  (cost=213 rows=20) (actual time=5.09..5.21 rows=20 loops=1)\n    -> Nested loop inner join  (cost=213 rows=1254) (actual time=5.09..5.2 rows=20 loops=1)\n        -> Sort: a.triggered_at DESC, a.alert_id DESC  (cost=76.9 rows=1254) (actual time=5.06..5.07 rows=20 loops=1)\n            -> Filter: ((a.handle_status = 'PENDING') and (a.triggered_at >= TIMESTAMP'2025-04-01 00:00:00'))  (cost=76.9 rows=1254) (actual time=1.72..4.92 rows=101 loops=1)\n                -> Index lookup on a using idx_fk_region_only (region_id='REG-F01')  (cost=76.9 rows=1254) (actual time=0.153..4.59 rows=1254 loops=1)\n        -> Single-row index lookup on rl using PRIMARY (rule_id=a.rule_id)  (cost=0.252 rows=1) (actual time=0.0061..0.00617 rows=1 loops=20)\n",
+    "explain_analyze_after": "-> Limit: 20 row(s)  (cost=81.1 rows=20) (actual time=0.0985..0.214 rows=20 loops=1)\n    -> Nested loop inner join  (cost=81.1 rows=101) (actual time=0.0974..0.21 rows=20 loops=1)\n        -> Index range scan on a using idx_alert_region_status_time over (region_id = 'REG-F01' AND handle_status = 'PENDING' AND '2025-04-01 00:00:00' <= triggered_at) (reverse), with index condition: ((a.handle_status = 'PENDING') and (a.region_id = 'REG-F01') and (a.triggered_at >= TIMESTAMP'2025-04-01 00:00:00'))  (cost=45.7 rows=101) (actual time=0.0841..0.149 rows=20 loops=1)\n        -> Single-row index lookup on rl using PRIMARY (rule_id=a.rule_id)  (cost=0.251 rows=1) (actual time=0.00261..0.00265 rows=1 loops=20)\n"
   }
 }

@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 智慧林草系统（Smart Forestry System）
 -- 脚本 02_index_view.sql：核心复合索引（6个）、业务视图（15个，每业务线3个）、
---                         存储过程（5个，每业务线1个）、触发器（5个，每业务线1个）
+--                         存储过程（5个业务入口、1个内部匹配过程）、触发器（5个，每业务线1个）
 -- 运行环境：MySQL 8.0.46
 -- ============================================================================
 
@@ -196,10 +196,13 @@ SELECT
     cl.change_id,
     cl.resource_id,
     fr.species_name,
+    r.region_id,
     r.region_name,
     cl.change_type,
     cl.before_value,
     cl.after_value,
+    cl.before_stage,
+    cl.after_stage,
     cl.change_reason,
     cl.changed_at,
     u.real_name AS operator_name
@@ -280,6 +283,7 @@ SELECT
     rt.generate_cycle,
     gr.stat_period,
     gr.generated_at,
+    gr.published_at,
     u.real_name AS generator_name,
     gr.file_path
 FROM generated_report gr
@@ -298,12 +302,104 @@ SELECT
 FROM forest_region r;
 
 -- ============================================================================
--- 三、存储过程（共5个：每条业务线1个，独立事务边界、精确1062幂等与严格入参校验）
+-- 三、存储过程（5个独立业务入口、1个共用规则匹配过程）
 -- ============================================================================
 
 DELIMITER $$
 
--- SP1（环境监测）：校验传感器启用态与监测类型后幂等入库（统一大写类型/状态，仅对唯一键1062去重，不吞FK/CHECK异常）
+-- 内部过程：调用方持有区域行锁并负责提交。复合条件须在同一区域、同一分钟内同时成立。
+CREATE PROCEDURE sp_match_env_alerts(
+    IN  p_sensor_id    VARCHAR(32),
+    IN  p_region_id    VARCHAR(32),
+    IN  p_monitor_type VARCHAR(16),
+    IN  p_metric_value DECIMAL(10,2),
+    IN  p_collect_at   DATETIME,
+    OUT p_created_cnt  INT
+)
+MODIFIES SQL DATA
+BEGIN
+    DECLARE v_rule_id VARCHAR(32);
+    DECLARE v_condition_expr VARCHAR(200);
+    DECLARE v_op VARCHAR(8);
+    DECLARE v_threshold DECIMAL(10,2);
+    DECLARE v_other_type VARCHAR(16);
+    DECLARE v_other_op VARCHAR(8);
+    DECLARE v_other_threshold DECIMAL(10,2);
+    DECLARE v_done TINYINT DEFAULT 0;
+    DECLARE v_dup TINYINT DEFAULT 0;
+    DECLARE cur_rules CURSOR FOR
+        SELECT rule_id, condition_expr,
+               IF(monitor_type = p_monitor_type, operator, secondary_operator),
+               IF(monitor_type = p_monitor_type, threshold_value, secondary_threshold_value),
+               IF(monitor_type = p_monitor_type, secondary_monitor_type, monitor_type),
+               IF(monitor_type = p_monitor_type, secondary_operator, operator),
+               IF(monitor_type = p_monitor_type, secondary_threshold_value, threshold_value)
+        FROM alert_rule
+        WHERE is_enabled = 1
+          AND (monitor_type = p_monitor_type OR secondary_monitor_type = p_monitor_type)
+        ORDER BY rule_id;
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = 1;
+
+    SET p_created_cnt = 0;
+    OPEN cur_rules;
+    rule_loop: LOOP
+        FETCH cur_rules INTO v_rule_id, v_condition_expr, v_op, v_threshold,
+                             v_other_type, v_other_op, v_other_threshold;
+        IF v_done = 1 THEN
+            LEAVE rule_loop;
+        END IF;
+
+        IF NOT (CASE v_op
+            WHEN '>=' THEN p_metric_value >= v_threshold
+            WHEN '>' THEN p_metric_value > v_threshold
+            WHEN '<=' THEN p_metric_value <= v_threshold
+            WHEN '<' THEN p_metric_value < v_threshold
+            ELSE FALSE
+        END) THEN
+            ITERATE rule_loop;
+        END IF;
+
+        IF v_other_type IS NOT NULL AND NOT EXISTS (
+            SELECT 1
+            FROM env_monitor_data d
+            JOIN sensor s ON s.sensor_id = d.sensor_id
+            WHERE s.region_id = p_region_id AND s.is_enabled = 1
+              AND d.monitor_type = v_other_type AND d.data_status = 'VALID'
+              AND d.collect_at >= p_collect_at
+              AND d.collect_at < DATE_ADD(p_collect_at, INTERVAL 1 MINUTE)
+              AND (CASE v_other_op
+                  WHEN '>=' THEN d.metric_value >= v_other_threshold
+                  WHEN '>' THEN d.metric_value > v_other_threshold
+                  WHEN '<=' THEN d.metric_value <= v_other_threshold
+                  WHEN '<' THEN d.metric_value < v_other_threshold
+                  ELSE FALSE
+              END)
+            LIMIT 1
+            FOR SHARE OF d
+        ) THEN
+            ITERATE rule_loop;
+        END IF;
+
+        SET v_dup = 0;
+        BEGIN
+            DECLARE CONTINUE HANDLER FOR 1062 SET v_dup = 1;
+            INSERT INTO alert_record
+                (rule_id, region_id, triggered_at, dedup_window, alert_content, handle_status)
+            VALUES
+                (v_rule_id, p_region_id, p_collect_at,
+                 DATE_FORMAT(p_collect_at, '%Y-%m-%d %H'),
+                 CONCAT('传感器[', p_sensor_id, ']触发', v_condition_expr,
+                        '，', p_monitor_type, '实测值=', p_metric_value),
+                 'PENDING');
+        END;
+        IF v_dup = 0 THEN
+            SET p_created_cnt = p_created_cnt + 1;
+        END IF;
+    END LOOP;
+    CLOSE cur_rules;
+END$$
+
+-- SP1（环境监测）：分钟级幂等采集、无效样本留审计、有效样本与预警在同一事务提交
 CREATE PROCEDURE sp_ingest_env_data(
     IN p_sensor_id    VARCHAR(32),
     IN p_collect_at   DATETIME,
@@ -316,11 +412,14 @@ MODIFIES SQL DATA
 BEGIN
     DECLARE v_sensor_type VARCHAR(16) DEFAULT NULL;
     DECLARE v_is_enabled  TINYINT(1)  DEFAULT NULL;
+    DECLARE v_region_id   VARCHAR(32);
+    DECLARE v_locked_region VARCHAR(32);
+    DECLARE v_collect_at  DATETIME;
     DECLARE v_mtype       VARCHAR(16);
     DECLARE v_status      VARCHAR(16);
     DECLARE v_dup         TINYINT(1)  DEFAULT 0;
+    DECLARE v_created     INT;
 
-    DECLARE CONTINUE HANDLER FOR 1062 SET v_dup = 1;
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         ROLLBACK;
@@ -329,12 +428,14 @@ BEGIN
 
     SET v_mtype  = UPPER(TRIM(p_monitor_type));
     SET v_status = UPPER(TRIM(p_data_status));
+    SET v_collect_at = DATE_FORMAT(p_collect_at, '%Y-%m-%d %H:%i:00');
 
     START TRANSACTION;
-    SELECT monitor_type, is_enabled
-      INTO v_sensor_type, v_is_enabled
+    SELECT monitor_type, is_enabled, region_id
+      INTO v_sensor_type, v_is_enabled, v_region_id
     FROM sensor
-    WHERE sensor_id = p_sensor_id;
+    WHERE sensor_id = p_sensor_id
+    FOR SHARE;
 
     IF v_sensor_type IS NULL THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '传感器不存在，拒绝监测数据入库';
@@ -345,11 +446,31 @@ BEGIN
     IF v_mtype IS NULL OR UPPER(v_sensor_type) <> v_mtype THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '监测类型与传感器注册类型不匹配，拒绝入库';
     END IF;
+    IF v_status IS NULL OR v_status NOT IN ('VALID', 'INVALID') OR v_collect_at IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '采集时间或数据有效性标记无效';
+    END IF;
 
-    INSERT INTO env_monitor_data
-        (sensor_id, collect_at, monitor_type, metric_value, image_path, data_status)
-    VALUES
-        (p_sensor_id, p_collect_at, v_mtype, p_metric_value, p_image_path, v_status);
+    IF v_status = 'INVALID' THEN
+        INSERT INTO sys_audit_log (action_type, target_table, target_pk, detail)
+        VALUES ('INVALID_DATA', 'env_monitor_data', p_sensor_id,
+                CONCAT('已剔除传感器 ', p_sensor_id, ' 在 ', v_collect_at, ' 上报的无效样本'));
+    ELSE
+        SELECT region_id INTO v_locked_region
+        FROM forest_region WHERE region_id = v_region_id FOR UPDATE;
+
+        BEGIN
+            DECLARE CONTINUE HANDLER FOR 1062 SET v_dup = 1;
+            INSERT INTO env_monitor_data
+                (sensor_id, collect_at, monitor_type, metric_value, image_path, data_status)
+            VALUES
+                (p_sensor_id, v_collect_at, v_mtype, p_metric_value, p_image_path, v_status);
+        END;
+
+        IF v_dup = 0 AND p_metric_value IS NOT NULL THEN
+            CALL sp_match_env_alerts(p_sensor_id, v_region_id, v_mtype,
+                                     p_metric_value, v_collect_at, v_created);
+        END IF;
+    END IF;
     COMMIT;
 END$$
 
@@ -367,26 +488,8 @@ BEGIN
     DECLARE v_sensor_type    VARCHAR(16) DEFAULT NULL;
     DECLARE v_is_enabled     TINYINT(1)  DEFAULT NULL;
     DECLARE v_mtype          VARCHAR(16);
-    DECLARE v_dedup_window   VARCHAR(16);
-    DECLARE v_rule_id        VARCHAR(32);
-    DECLARE v_condition_expr VARCHAR(200);
-    DECLARE v_done           TINYINT(1)  DEFAULT 0;
-    DECLARE v_dup            TINYINT(1)  DEFAULT 0;
-
-    DECLARE cur_rules CURSOR FOR
-        SELECT rl.rule_id, rl.condition_expr
-        FROM alert_rule rl
-        WHERE rl.is_enabled = 1
-          AND UPPER(rl.monitor_type) = v_mtype
-          AND (
-              (rl.operator = '>=' AND p_metric_value >= rl.threshold_value) OR
-              (rl.operator = '>'  AND p_metric_value >  rl.threshold_value) OR
-              (rl.operator = '<=' AND p_metric_value <= rl.threshold_value) OR
-              (rl.operator = '<'  AND p_metric_value <  rl.threshold_value)
-          );
-
-    DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = 1;
-    DECLARE CONTINUE HANDLER FOR 1062 SET v_dup = 1;
+    DECLARE v_locked_region  VARCHAR(32);
+    DECLARE v_collect_at     DATETIME;
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         ROLLBACK;
@@ -395,12 +498,14 @@ BEGIN
 
     SET p_created_cnt = 0;
     SET v_mtype = UPPER(TRIM(p_monitor_type));
+    SET v_collect_at = DATE_FORMAT(p_collect_at, '%Y-%m-%d %H:%i:00');
 
     START TRANSACTION;
     SELECT region_id, monitor_type, is_enabled
       INTO v_region_id, v_sensor_type, v_is_enabled
     FROM sensor
-    WHERE sensor_id = p_sensor_id;
+    WHERE sensor_id = p_sensor_id
+    FOR SHARE;
 
     IF v_region_id IS NULL THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '传感器不存在，无法评估预警规则';
@@ -411,8 +516,8 @@ BEGIN
     IF v_mtype IS NULL OR UPPER(v_sensor_type) <> v_mtype THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '监测类型为空或与传感器注册类型不匹配，禁止触发预警';
     END IF;
-    IF p_metric_value IS NULL THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '监测数值为空，无法参与阈值比对';
+    IF p_metric_value IS NULL OR v_collect_at IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '监测数值或采集时间为空，无法参与阈值比对';
     END IF;
     IF v_mtype = 'IMAGE' THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '图像类型不参与数值阈值预警评估';
@@ -423,29 +528,10 @@ BEGIN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '监测数值超出物理量程，禁止参与预警评估';
     END IF;
 
-    SET v_dedup_window = DATE_FORMAT(p_collect_at, '%Y-%m-%d %H');
-    SET v_done = 0;
-
-    OPEN cur_rules;
-    rule_loop: LOOP
-        FETCH cur_rules INTO v_rule_id, v_condition_expr;
-        IF v_done = 1 THEN
-            LEAVE rule_loop;
-        END IF;
-
-        SET v_dup = 0;
-        INSERT INTO alert_record
-            (rule_id, region_id, triggered_at, dedup_window, alert_content, handle_status)
-        VALUES
-            (v_rule_id, v_region_id, p_collect_at, v_dedup_window,
-             CONCAT('传感器[', p_sensor_id, ']监测到', v_condition_expr, '，实测值=', p_metric_value),
-             'PENDING');
-
-        IF v_dup = 0 THEN
-            SET p_created_cnt = p_created_cnt + 1;
-        END IF;
-    END LOOP;
-    CLOSE cur_rules;
+    SELECT region_id INTO v_locked_region
+    FROM forest_region WHERE region_id = v_region_id FOR UPDATE;
+    CALL sp_match_env_alerts(p_sensor_id, v_region_id, v_mtype,
+                             p_metric_value, v_collect_at, p_created_cnt);
 
     COMMIT;
 END$$
@@ -463,6 +549,7 @@ MODIFIES SQL DATA
 BEGIN
     DECLARE v_old_amount DECIMAL(12,2) DEFAULT NULL;
     DECLARE v_new_amount DECIMAL(12,2);
+    DECLARE v_old_stage VARCHAR(16);
 
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
@@ -472,6 +559,9 @@ BEGIN
 
     IF p_delta_amount IS NULL THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '变动增量不能为空';
+    END IF;
+    IF p_change_reason IS NULL OR CHAR_LENGTH(TRIM(p_change_reason)) = 0 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '资源变动原因不能为空';
     END IF;
     IF p_change_type = 'ADD' AND p_delta_amount <= 0 THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'ADD类型变动增量必须大于0';
@@ -484,7 +574,7 @@ BEGIN
     END IF;
 
     START TRANSACTION;
-    SELECT quantity_or_area INTO v_old_amount
+    SELECT quantity_or_area, growth_stage INTO v_old_amount, v_old_stage
     FROM forestry_resource
     WHERE resource_id = p_resource_id
     FOR UPDATE;
@@ -504,9 +594,9 @@ BEGIN
     WHERE resource_id = p_resource_id;
 
     INSERT INTO resource_change_log
-        (resource_id, change_type, before_value, after_value, change_reason, operator_user_id)
+        (resource_id, change_type, before_value, after_value, before_stage, after_stage, change_reason, operator_user_id)
     VALUES
-        (p_resource_id, p_change_type, v_old_amount, v_new_amount, p_change_reason, p_operator_user_id);
+        (p_resource_id, p_change_type, v_old_amount, v_new_amount, v_old_stage, p_new_stage, p_change_reason, p_operator_user_id);
 
     COMMIT;
 END$$
@@ -610,7 +700,7 @@ BEGIN
     END IF;
 END$$
 
--- TRG2（灾害预警）：预警记录插入后自动向所属区域负责人登记预警通知记录
+-- TRG2（灾害预警）：预警记录插入后，向区域负责人投递可登录查收的站内信
 CREATE TRIGGER trg_alert_after_insert_notify
 AFTER INSERT ON alert_record
 FOR EACH ROW
@@ -621,8 +711,9 @@ BEGIN
     WHERE region_id = NEW.region_id;
 
     IF v_mgr_id IS NOT NULL THEN
-        INSERT INTO alert_notification (alert_id, receiver_user_id, notify_channel, receive_status)
-        VALUES (NEW.alert_id, v_mgr_id, 'SMS', 'SENT');
+        INSERT INTO alert_notification
+            (alert_id, receiver_user_id, notify_channel, receive_status, confirmed_at)
+        VALUES (NEW.alert_id, v_mgr_id, 'SYSTEM_MSG', 'DELIVERED', CURRENT_TIMESTAMP);
     END IF;
 END$$
 
@@ -635,11 +726,31 @@ BEGIN
         SET MESSAGE_TEXT = '林草资源变动记录需永久留痕，禁止执行删除操作！';
 END$$
 
--- TRG4（设备管理）：以当前读条件 UPDATE 单调刷新设备档案状态（彻底消除 InnoDB 旧快照竞态，支持 NORMAL 自动恢复，异常记审计）
+CREATE TRIGGER trg_resource_log_prevent_update
+BEFORE UPDATE ON resource_change_log
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = '林草资源变动记录只允许追加，禁止执行修改操作！';
+END$$
+
+-- TRG4（设备管理）：检查固定设备电量，单调同步状态，向区域维护人员投递故障提醒
 CREATE TRIGGER trg_device_status_fault_alert
 AFTER INSERT ON device_status_data
 FOR EACH ROW
 BEGIN
+    DECLARE v_is_mobile TINYINT;
+    DECLARE v_recipient BIGINT;
+
+    SELECT d.is_mobile, r.manager_user_id
+      INTO v_is_mobile, v_recipient
+    FROM device_archive d JOIN forest_region r ON d.region_id = r.region_id
+    WHERE d.device_id = NEW.device_id;
+
+    IF v_is_mobile = 0 AND NEW.battery_pct IS NOT NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '固定设备不记录电池电量';
+    END IF;
+
     UPDATE device_archive
     SET current_status    = NEW.run_status,
         status_updated_at = NEW.collect_at
@@ -649,7 +760,7 @@ BEGIN
     IF ROW_COUNT() > 0 AND NEW.run_status IN ('FAULT', 'OFFLINE') THEN
         INSERT INTO sys_audit_log (user_id, action_type, target_table, target_pk, detail)
         VALUES (
-            NULL,
+            v_recipient,
             'FAULT_ALERT',
             'device_status_data',
             CAST(NEW.status_id AS CHAR),
@@ -672,6 +783,13 @@ BEGIN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = '该报表模板尚未经系统管理员审核通过，禁止生成报表！';
     END IF;
+END$$
+
+CREATE TRIGGER trg_report_prevent_delete
+BEFORE DELETE ON generated_report
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '已登记的报表记录必须随模板保留，禁止单独删除';
 END$$
 
 DELIMITER ;

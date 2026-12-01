@@ -19,7 +19,7 @@
     "rejected": true,
     "matched": true,
     "error_code": 1452,
-    "error_msg": "Cannot add or update a child row: a foreign key constraint fails (`smart_forestry_dirty_verify`.`alert_record`, CONSTRAINT `fk_alert_rule` FOREIGN KEY (`rule_id`) REFERENCES `alert_rule` (`rule_id`) ON DELETE RESTRICT ON UPDATE CASCADE)"
+    "error_msg": "Cannot add or update a child row: a foreign key constraint fails (`smart_forestry_dirty_verify_47838e6f0e4d`.`alert_record`, CONSTRAINT `fk_alert_rule` FOREIGN KEY (`rule_id`) REFERENCES `alert_rule` (`rule_id`) ON DELETE RESTRICT ON UPDATE CASCADE)"
   },
   {
     "seq": 3,

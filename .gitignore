@@ -4,4 +4,6 @@ __pycache__/
 .pytest_cache/
 backups/*.sql
 backups/*.zip
+backups/disaster/
+report_files/
 *.log

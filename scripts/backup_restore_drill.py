@@ -14,11 +14,13 @@ Isolated Full-Snapshot Logical Backup & Restore Verification Drill via mysqldump
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
 from datetime import datetime
 from pathlib import Path
+from uuid import uuid4
 import pymysql
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -28,7 +30,7 @@ from app.config import load_env
 MYSQL_BIN = Path(r"C:\Program Files\MySQL\MySQL Server 8.0\bin")
 MYSQL_EXE = str(MYSQL_BIN / "mysql.exe")
 MYSQLDUMP_EXE = str(MYSQL_BIN / "mysqldump.exe")
-DRILL_DB = "smart_forestry_restore_drill"
+DRILL_PREFIX = "smart_forestry_restore_drill_"
 
 
 def inspect_database(env_cfg: dict, db_name: str) -> dict:
@@ -95,6 +97,9 @@ def inspect_database(env_cfg: dict, db_name: str) -> dict:
                 "views_queryable": views_queryable,
                 "procedure_count": len(procedures),
                 "trigger_count": len(triggers),
+                "views": views,
+                "procedures": procedures,
+                "triggers": triggers,
             }
     finally:
         conn.close()
@@ -117,11 +122,6 @@ def exec_mysql_admin(env_cfg: dict, sql: str):
 
 
 def restore_dump_into(env_cfg: dict, dump_file: Path, target_db: str, proc_env: dict) -> float:
-    exec_mysql_admin(env_cfg, f"DROP DATABASE IF EXISTS `{target_db}`")
-    exec_mysql_admin(
-        env_cfg,
-        f"CREATE DATABASE `{target_db}` DEFAULT CHARACTER SET utf8mb4 DEFAULT COLLATE utf8mb4_0900_ai_ci",
-    )
     cmd_restore = [
         MYSQL_EXE,
         f"-h{env_cfg['MYSQL_HOST']}",
@@ -184,16 +184,19 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     env_cfg = load_env()
     src_db = env_cfg["MYSQL_DATABASE"]
-    if src_db == DRILL_DB:
-        raise SystemExit(f"Refusing to run drill when MYSQL_DATABASE == `{DRILL_DB}`!")
+    if not re.fullmatch(r"[A-Za-z0-9_]+", src_db) or src_db.startswith(DRILL_PREFIX):
+        raise SystemExit("Invalid source schema for the snapshot drill")
+    drill_db = DRILL_PREFIX + uuid4().hex[:12]
     backup_dir = PROJECT_ROOT / "backups"
     backup_dir.mkdir(exist_ok=True)
-    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     dump_file = backup_dir / f"{src_db}_full_{ts}.sql"
 
     proc_env = os.environ.copy()
     proc_env["MYSQL_PWD"] = env_cfg["MYSQL_PASSWORD"]
 
+    created = False
+    create_drill_sql = f"CREATE DATABASE `{drill_db}` DEFAULT CHARACTER SET utf8mb4 DEFAULT COLLATE utf8mb4_0900_ai_ci"
     try:
         # Step 1: Inspect live source DB (read-only!)
         before = inspect_database(env_cfg, src_db)
@@ -225,13 +228,15 @@ def main():
         print(f"[2] Full logical snapshot created: {dump_file.name} ({size_kb} KB)")
 
         # Step 3: Load into isolated drill DB, then simulate accidental DELETE inside drill DB ONLY
-        restore_dump_into(env_cfg, dump_file, DRILL_DB, proc_env)
+        exec_mysql_admin(env_cfg, create_drill_sql)
+        created = True
+        restore_dump_into(env_cfg, dump_file, drill_db, proc_env)
         conn_drill = pymysql.connect(
             host=env_cfg["MYSQL_HOST"],
             port=int(env_cfg["MYSQL_PORT"]),
             user=env_cfg["MYSQL_USER"],
             password=env_cfg["MYSQL_PASSWORD"],
-            database=DRILL_DB,
+            database=drill_db,
             charset="utf8mb4",
         )
         try:
@@ -243,31 +248,38 @@ def main():
         finally:
             conn_drill.close()
         assert after_delete_cnt == 0
-        print(f"[3] Simulated accidental DELETE on `{DRILL_DB}.public_feedback` -> rows left: {after_delete_cnt} (source `{src_db}` untouched)")
+        print(f"[3] Simulated accidental DELETE on `{drill_db}.public_feedback` -> rows left: {after_delete_cnt} (source `{src_db}` untouched)")
 
         # Step 4: Restore isolated drill DB cleanly from snapshot and measure restore time
-        restore_sec = restore_dump_into(env_cfg, dump_file, DRILL_DB, proc_env)
+        exec_mysql_admin(env_cfg, f"DROP DATABASE `{drill_db}`")
+        created = False
+        exec_mysql_admin(env_cfg, create_drill_sql)
+        created = True
+        restore_sec = restore_dump_into(env_cfg, dump_file, drill_db, proc_env)
 
         # Step 5: Verify 18 table counts, content SHA-256 digests, 15 views, 5 SPs, 5 triggers, and SP execution
-        after = inspect_database(env_cfg, DRILL_DB)
+        after = inspect_database(env_cfg, drill_db)
         assert after["table_count"] == 18
         assert before["table_counts"] == after["table_counts"], "Table counts mismatch after restore!"
         assert before["content_digests"] == after["content_digests"], "Content SHA-256 digest mismatch after restore!"
-        assert after["view_count"] == 15 and after["views_queryable"] == 15
-        assert after["procedure_count"] == 5 and after["trigger_count"] == 5
-        sp_called = smoke_test_drill_routines(env_cfg, DRILL_DB)
+        assert after["views_queryable"] == after["view_count"] >= 15
+        for key in ("views", "procedures", "triggers"):
+            assert before[key] == after[key], f"Restored database objects differ: {key}"
+        assert after["procedure_count"] >= 5 and after["trigger_count"] >= 5
+        sp_called = smoke_test_drill_routines(env_cfg, drill_db)
         assert len(sp_called) == 5
 
         print(
             f"[4] Isolated restore succeeded in {restore_sec}s! "
-            f"18/18 tables & all 18 SHA-256 digests match 100%, 15/15 views queryable, 5/5 SPs + 5 triggers callable."
+            f"18/18 tables & all 18 SHA-256 digests match 100%, "
+            f"{after['views_queryable']} views queryable, 5 public SPs called, {after['trigger_count']} triggers retained."
         )
 
         report = {
             "drill_mode": "全量逻辑快照隔离恢复演练（不影响源业务库）",
             "timestamp": ts,
             "source_database": src_db,
-            "isolated_drill_database": DRILL_DB,
+            "isolated_drill_database": drill_db,
             "backup_file": dump_file.name,
             "backup_size_kb": size_kb,
             "restore_elapsed_seconds": restore_sec,
@@ -291,8 +303,9 @@ def main():
             json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
         )
     finally:
-        exec_mysql_admin(env_cfg, f"DROP DATABASE IF EXISTS `{DRILL_DB}`")
-        print(f"[5] Cleaned up isolated drill database `{DRILL_DB}`; source `{src_db}` remained 100% untouched.")
+        if created:
+            exec_mysql_admin(env_cfg, f"DROP DATABASE IF EXISTS `{drill_db}`")
+            print(f"[5] Cleaned up isolated drill database `{drill_db}`; source `{src_db}` remained 100% untouched.")
 
 
 if __name__ == "__main__":

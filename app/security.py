@@ -23,14 +23,19 @@ SESSION_TIMEOUT_MINUTES = 30
 # RBAC 权限矩阵（对应小组报告表 8-2；PUBLIC 仅限公开脱敏概览视图与本人反馈）
 RBAC_MATRIX: dict[str, dict[str, set[str]]] = {
     "ADMIN": {
+        "forest_region":          {"U"},
+        "sys_user":               {"C", "R", "U"},
+        "sys_role":               {"R"},
         "env_monitor_data":       {"R"},
         "alert_rule":             {"C", "R", "U", "D"},
         "alert_record":           {"R", "U"},
         "forestry_resource":      {"R"},
         "device_archive":         {"C", "R", "U", "D"},
+        "device_status_data":     {"C", "R"},
         "device_maintenance":     {"R"},
+        "alert_notification":    {"R", "U"},
         "public_feedback":        {"R", "U"},
-        "generated_report":       {"R"},
+        "generated_report":       {"C", "R"},
         "report_template":        {"C", "R", "U", "D"},
         "sys_audit_log":          {"R"},
         "v_stat_public_overview": {"R"},
@@ -39,16 +44,20 @@ RBAC_MATRIX: dict[str, dict[str, set[str]]] = {
         "env_monitor_data":       {"C", "R", "U"},
         "alert_record":           {"R"},
         "forestry_resource":      {"C", "R", "U"},
+        "resource_change_log":    {"R"},
         "device_archive":         {"R"},
-        "generated_report":       {"C", "R"},
+        "generated_report":       {"C", "R", "U"},
         "report_template":        {"C", "R"},
         "v_stat_public_overview": {"R"},
     },
     "RANGER": {
         "env_monitor_data":       {"R"},
         "alert_record":           {"R", "U"},
+        "alert_notification":    {"R", "U"},
         "forestry_resource":      {"R", "U"},
+        "resource_change_log":    {"R"},
         "device_archive":         {"R"},
+        "device_status_data":     {"R"},
         "device_maintenance":     {"C", "R"},
         "public_feedback":        {"R", "U"},
         "generated_report":       {"R"},
@@ -61,16 +70,49 @@ RBAC_MATRIX: dict[str, dict[str, set[str]]] = {
     "SUPERVISOR": {
         "env_monitor_data":       {"R"},
         "alert_record":           {"R"},
+        "alert_rule":             {"R"},
+        "alert_notification":    {"R"},
         "forestry_resource":      {"R"},
         "resource_change_log":    {"R"},
         "device_archive":         {"R"},
+        "device_status_data":     {"R"},
         "device_maintenance":     {"R"},
+        "record_review":          {"C"},
+        "report_template":        {"R"},
         "public_feedback":        {"R"},
         "generated_report":       {"R"},
         "sys_audit_log":          {"R"},
         "v_stat_public_overview": {"R"},
     },
+    # Narrow versions of the five core business roles for separation of duties.
+    "MONITOR_OPERATOR": {"env_monitor_data": {"C", "R", "U"}},
+    "REPORT_OPERATOR": {"report_template": {"C", "R"}, "generated_report": {"C", "R", "U"}},
+    "DEVICE_OPERATOR": {"device_archive": {"R"}, "device_status_data": {"C", "R"}},
+    "RESOURCE_AUDITOR": {"forestry_resource": {"R"}, "resource_change_log": {"R"}},
+    "PUBLIC_VIEWER": {"v_stat_public_overview": {"R"}},
 }
+
+# Each view's permissions are independent of its underlying tables.
+VIEW_ACCESS = {
+    "v_env_region_daily_avg": ({"ADMIN", "DATA_ADMIN", "RANGER", "SUPERVISOR", "MONITOR_OPERATOR"}, "region_id"),
+    "v_env_abnormal_data": ({"DATA_ADMIN", "SUPERVISOR", "MONITOR_OPERATOR"}, None),
+    "v_env_sensor_summary": ({"ADMIN", "RANGER", "SUPERVISOR", "DEVICE_OPERATOR"}, "region_name"),
+    "v_alert_handle_sla": ({"ADMIN", "RANGER", "SUPERVISOR"}, "region_name"),
+    "v_alert_pending_dispatch": ({"ADMIN", "RANGER", "SUPERVISOR"}, "region_id"),
+    "v_alert_notify_tracking": ({"ADMIN", "SUPERVISOR"}, None),
+    "v_res_region_summary": ({"ADMIN", "DATA_ADMIN", "RANGER", "SUPERVISOR", "RESOURCE_AUDITOR"}, "region_id"),
+    "v_res_growth_distribution": ({"DATA_ADMIN", "SUPERVISOR", "RESOURCE_AUDITOR"}, None),
+    "v_res_change_audit": ({"DATA_ADMIN", "RANGER", "SUPERVISOR", "RESOURCE_AUDITOR"}, "region_name"),
+    "v_dev_health_monitor": ({"ADMIN", "RANGER", "SUPERVISOR", "DEVICE_OPERATOR"}, "region_name"),
+    "v_dev_maintenance_cost": ({"ADMIN", "RANGER", "SUPERVISOR"}, "region_id"),
+    "v_dev_warranty_alert": ({"ADMIN", "SUPERVISOR"}, None),
+    "v_stat_public_overview": (set(RBAC_MATRIX) - {"MONITOR_OPERATOR", "DEVICE_OPERATOR"}, None),
+    "v_stat_report_catalog": ({"ADMIN", "DATA_ADMIN", "RANGER", "SUPERVISOR", "REPORT_OPERATOR"}, None),
+    "v_stat_region_kpi": ({"ADMIN", "SUPERVISOR"}, None),
+}
+for view, (roles, _) in VIEW_ACCESS.items():
+    for role in roles:
+        RBAC_MATRIX[role][view] = {"R"}
 
 
 def hash_password(plain_password: str, salt_hex: str | None = None) -> tuple[str, str]:
@@ -265,6 +307,14 @@ class SecurityService:
         sess.touch(now)
         return replace(sess)
 
+    def logout(self, token: str) -> None:
+        self._sessions.pop(token, None)
+
+    def revoke_user_sessions(self, user_id: int) -> None:
+        for token, sess in list(self._sessions.items()):
+            if sess.user_id == user_id:
+                self.logout(token)
+
     def authorize(
         self,
         db: Session,
@@ -273,6 +323,8 @@ class SecurityService:
         action: str,
         now: datetime | None = None,
         region_id: str | None = None,
+        *,
+        region_ids: list[str] | None = None,
     ) -> UserSession:
         """
         Verify session timeout, live account active/role status, RBAC matrix, and optional RANGER region scope
@@ -292,7 +344,7 @@ class SecurityService:
                 self._sessions.pop(token, None)
                 self._write_independent_audit(
                     db,
-                    user_id=sess.user_id,
+                    user_id=sess.user_id if live_user else None,
                     action_type="ACCESS_DENIED",
                     target_table=target_object,
                     target_pk=action,
@@ -314,22 +366,27 @@ class SecurityService:
                 )
                 raise PermissionDeniedError(f"权限不足：角色 {live_role} 无权对 {target_object} 执行 {action} 操作")
 
-            if region_id is not None and live_role == "RANGER":
-                region = (
-                    check_db.query(ForestRegion)
-                    .filter(ForestRegion.region_id == region_id)
-                    .first()
-                )
-                if not region or region.manager_user_id != sess.user_id:
+            requested_regions = set(region_ids or ())
+            if region_id is not None:
+                requested_regions.add(region_id)
+            if requested_regions and live_role == "RANGER":
+                managed = {
+                    row[0] for row in check_db.query(ForestRegion.region_id)
+                    .filter(ForestRegion.region_id.in_(requested_regions),
+                            ForestRegion.manager_user_id == sess.user_id).all()
+                }
+                denied_regions = requested_regions - managed
+                if denied_regions:
+                    denied_region = min(denied_regions)
                     self._write_independent_audit(
                         db,
                         user_id=sess.user_id,
                         action_type="ACCESS_DENIED",
                         target_table=target_object,
-                        target_pk=region_id,
-                        detail=f"跨辖区越权拦截：护林员 [{sess.username}] 无权对区域 {region_id} 执行 {action}",
+                        target_pk=denied_region,
+                        detail=f"跨辖区越权拦截：护林员 [{sess.username}] 无权对区域 {denied_region} 执行 {action}",
                     )
-                    raise PermissionDeniedError(f"权限不足：护林员 {sess.username} 无权操作非辖区区域 {region_id}")
+                    raise PermissionDeniedError(f"权限不足：护林员 {sess.username} 无权操作非辖区区域 {denied_region}")
 
         # Touch session ONLY after both role matrix and region scope checks succeed
         sess.touch(now)

@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from uuid import uuid4
 import pymysql
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -32,7 +33,11 @@ def rewrite_target_db(sql_text: str, target_db: str) -> str:
     return out
 
 
-def run_sql_file(sql_file: Path, env_cfg: dict, target_db: str):
+def unique_database_name(prefix: str) -> str:
+    return f"{prefix}_{uuid4().hex[:12]}"
+
+
+def execute_mysql_script(sql_text: str, env_cfg: dict, description: str) -> None:
     cmd = [
         MYSQL_EXE,
         f"-h{env_cfg['MYSQL_HOST']}",
@@ -42,10 +47,17 @@ def run_sql_file(sql_file: Path, env_cfg: dict, target_db: str):
     ]
     proc_env = os.environ.copy()
     proc_env["MYSQL_PWD"] = env_cfg["MYSQL_PASSWORD"]
-    sql_text = rewrite_target_db(sql_file.read_text(encoding="utf-8"), target_db)
     res = subprocess.run(cmd, input=sql_text.encode("utf-8"), env=proc_env, capture_output=True)
     if res.returncode != 0:
-        raise RuntimeError(f"Failed executing {sql_file.name} on `{target_db}`:\n{res.stderr.decode('utf-8', errors='replace')}")
+        raise RuntimeError(f"Failed executing {description}:\n{res.stderr.decode('utf-8', errors='replace')}")
+
+
+def run_sql_file(sql_file: Path, env_cfg: dict, target_db: str, *, allow_reset: bool = False):
+    sql_text = rewrite_target_db(sql_file.read_text(encoding="utf-8"), target_db)
+    if not allow_reset:
+        # CREATE DATABASE deliberately fails if the target already exists.
+        sql_text = re.sub(r"(?im)^DROP DATABASE IF EXISTS (?:`[A-Za-z0-9_]+`|[A-Za-z0-9_]+);\s*", "", sql_text)
+    execute_mysql_script(sql_text, env_cfg, f"{sql_file.name} on `{target_db}`")
     print(f"[OK] Executed {sql_file.name} on `{target_db}`")
 
 
@@ -117,14 +129,17 @@ def _drop_db_if_exists(env_cfg: dict, db_name: str):
         conn.close()
 
 
-def deploy_and_verify(target_db: str | None = None, write_json: bool = True, cleanup: bool = False) -> dict:
+def deploy_and_verify(target_db: str | None = None, write_json: bool = True,
+                      cleanup: bool = False, allow_reset: bool = False) -> dict:
     env_cfg = load_env()
-    db_name = target_db or VERIFY_DB
+    db_name = target_db or unique_database_name(VERIFY_DB)
     sql_dir = PROJECT_ROOT / "sql"
+    owns_database = False
 
     try:
         for fname in ["01_schema.sql", "02_index_view.sql", "03_init_data.sql", "04_test_data.sql"]:
-            run_sql_file(sql_dir / fname, env_cfg, db_name)
+            run_sql_file(sql_dir / fname, env_cfg, db_name, allow_reset=allow_reset)
+            owns_database = True
 
         conn = pymysql.connect(
             host=env_cfg["MYSQL_HOST"],
@@ -136,7 +151,7 @@ def deploy_and_verify(target_db: str | None = None, write_json: bool = True, cle
         )
         summary: dict = {
             "database": db_name,
-            "isolated_verification": cleanup,
+            "isolated_verification": db_name != env_cfg["MYSQL_DATABASE"],
             "tables": {},
             "total_baseline_rows": 0,
             "views": [],
@@ -151,6 +166,8 @@ def deploy_and_verify(target_db: str | None = None, write_json: bool = True, cle
             with conn.cursor() as cur:
                 cur.execute("SHOW FULL TABLES WHERE Table_type = 'BASE TABLE'")
                 tables = sorted(r[0] for r in cur.fetchall())
+                cur.execute("SELECT VERSION()")
+                summary["mysql_version"] = cur.fetchone()[0]
                 print(f"\n=== Base Tables ({len(tables)}) ===")
                 for t in tables:
                     cur.execute(f"SELECT COUNT(*) FROM `{t}`")
@@ -159,6 +176,8 @@ def deploy_and_verify(target_db: str | None = None, write_json: bool = True, cle
                     print(f"  {t:25s}: {cnt} rows")
                 summary["total_baseline_rows"] = sum(summary["tables"].values())
                 assert len(tables) == 18, f"Expected 18 base tables, got {len(tables)}"
+                undersized = {t: n for t, n in summary["tables"].items() if n < 10}
+                assert not undersized, f"Tables with fewer than 10 seed rows: {undersized}"
 
                 cur.execute("SHOW FULL TABLES WHERE Table_type = 'VIEW'")
                 summary["views"] = sorted(r[0] for r in cur.fetchall())
@@ -175,7 +194,10 @@ def deploy_and_verify(target_db: str | None = None, write_json: bool = True, cle
                 )
                 summary["procedures"] = [r[0] for r in cur.fetchall()]
                 print(f"\n=== Stored Procedures ({len(summary['procedures'])}) ===", summary["procedures"])
-                assert len(summary["procedures"]) == 5, f"Expected 5 procedures, got {len(summary['procedures'])}"
+                assert set(summary["procedures"]) == {
+                    "sp_ingest_env_data", "sp_evaluate_and_trigger_alert", "sp_match_env_alerts",
+                    "sp_update_resource_with_log", "sp_record_device_maintenance", "sp_generate_periodic_report",
+                }, f"Unexpected procedures: {summary['procedures']}"
 
                 cur.execute(
                     "SELECT TRIGGER_NAME FROM information_schema.TRIGGERS "
@@ -184,7 +206,11 @@ def deploy_and_verify(target_db: str | None = None, write_json: bool = True, cle
                 )
                 summary["triggers"] = [r[0] for r in cur.fetchall()]
                 print(f"=== Triggers ({len(summary['triggers'])}) ===", summary["triggers"])
-                assert len(summary["triggers"]) == 5, f"Expected 5 triggers, got {len(summary['triggers'])}"
+                assert {
+                    "trg_env_data_after_insert", "trg_alert_after_insert_notify",
+                    "trg_resource_log_prevent_delete", "trg_resource_log_prevent_update",
+                    "trg_device_status_fault_alert", "trg_report_prevent_unapproved", "trg_report_prevent_delete",
+                } <= set(summary["triggers"]), f"Missing required triggers: {summary['triggers']}"
 
                 # Verify all 15 A/B pairs execute AND return identical columns and rows
                 pairs = parse_ab_query_pairs(sql_dir / "05_queries.sql")
@@ -211,11 +237,17 @@ def deploy_and_verify(target_db: str | None = None, write_json: bool = True, cle
                             f"[{qid}] Result mismatch!\n  A ({len(rows_a)} rows): {rows_a[:3]}\n  B ({len(rows_b)} rows): {rows_b[:3]}"
                         )
                     summary["ab_pairs_equal"] += 1
+                    plans = {}
+                    for impl in ("A", "B"):
+                        cur.execute("EXPLAIN " + pair[impl])
+                        columns = [item[0] for item in cur.description]
+                        plans[impl] = [dict(zip(columns, row)) for row in cur.fetchall()]
                     summary["ab_pair_details"].append({
                         "id": qid,
                         "columns": cols_a,
                         "row_count": len(rows_a),
                         "equal": True,
+                        "explain": plans,
                     })
                     print(f"  [EQUAL OK] {qid}: {len(cols_a)} cols, {len(rows_a)} rows (A == B)")
 
@@ -224,7 +256,7 @@ def deploy_and_verify(target_db: str | None = None, write_json: bool = True, cle
         finally:
             conn.close()
     finally:
-        if cleanup and db_name != env_cfg["MYSQL_DATABASE"]:
+        if cleanup and owns_database and db_name != env_cfg["MYSQL_DATABASE"]:
             _drop_db_if_exists(env_cfg, db_name)
             print(f"[OK] Cleaned up isolated verify database `{db_name}`; live `{env_cfg['MYSQL_DATABASE']}` untouched.")
 
@@ -232,7 +264,7 @@ def deploy_and_verify(target_db: str | None = None, write_json: bool = True, cle
         docs_dir = PROJECT_ROOT / "docs"
         docs_dir.mkdir(exist_ok=True)
         (docs_dir / "schema_verification.json").write_text(
-            json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
+            json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf-8"
         )
     return summary
 
@@ -241,7 +273,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     env_cfg = load_env()
     parser = argparse.ArgumentParser(
-        description="Deploy & verify Smart Forestry SQL pipeline (defaults to isolated `smart_forestry_verify` DB)"
+        description="Deploy & verify Smart Forestry SQL pipeline in a fresh isolated database by default"
     )
     parser.add_argument("--database", default=None, help="Explicit target database name")
     parser.add_argument(
@@ -255,9 +287,9 @@ def main():
     live_db = env_cfg["MYSQL_DATABASE"]
     if args.init_live:
         target = args.database or live_db
-        deploy_and_verify(target_db=target, write_json=not args.no_json, cleanup=False)
+        deploy_and_verify(target_db=target, write_json=not args.no_json, cleanup=False, allow_reset=True)
     else:
-        target = args.database or VERIFY_DB
+        target = args.database or unique_database_name(VERIFY_DB)
         if target == live_db:
             raise SystemExit(
                 f"Refusing to DROP/recreate live database `{live_db}` without explicit --init-live flag!"

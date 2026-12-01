@@ -13,7 +13,12 @@ INSERT INTO sys_role (role_id, role_code, role_name, description) VALUES
 (2, 'DATA_ADMIN', '数据管理员', '录入校验林草资源、处理异常监测数据、生成发布统计报表'),
 (3, 'RANGER',     '区域护林员', '查看负责区域监测数据、处置灾害预警、设备巡检与资源更新'),
 (4, 'PUBLIC',     '公众用户',   '查看公开林草统计与非涉密环境信息、提交异常线索反馈'),
-(5, 'SUPERVISOR', '监管人员',   '查看全系统数据与审计记录、督办预警时效、审核变更真实性');
+(5, 'SUPERVISOR', '监管人员',   '查看全系统数据与审计记录、督办预警时效、审核变更真实性'),
+(6, 'MONITOR_OPERATOR', '监测数据专员', '录入与复核监测数据'),
+(7, 'REPORT_OPERATOR', '统计报表专员', '配置报表模板、生成与发布报表'),
+(8, 'DEVICE_OPERATOR', '设备采集专员', '查询设备与录入运行状态'),
+(9, 'RESOURCE_AUDITOR', '资源查阅专员', '只读查询资源和变动留痕'),
+(10, 'PUBLIC_VIEWER', '公众只读访客', '仅可浏览公开统计和非涉密环境信息');
 
 -- 2. 12个系统用户（注意 admin_zhu 与 admin_sys 明文均为 Forest@2026，因盐值不同密文完全不同）
 INSERT INTO sys_user
@@ -44,6 +49,9 @@ INSERT INTO forest_region (region_id, region_name, region_type, longitude, latit
 ('REG-G02', '锡林郭勒典型羊草草原一区', 'GRASSLAND', 116.071200, 43.932100, 3420.50, 8),
 ('REG-G03', '呼伦贝尔陈巴尔虎草场二区', 'GRASSLAND', 119.425600, 49.328100, 2890.00, 6),
 ('REG-G04', '张北高原退耕还草示范区',   'GRASSLAND', 114.716500, 41.158200, 1140.20, 5);
+
+-- 教学数据中仅公开两个示范区域的温湿度日汇总。旧业务库通过管理员审核后另行开启。
+UPDATE forest_region SET is_public_env = 1 WHERE region_id IN ('REG-F01', 'REG-G04');
 
 -- 4. 12条区域负责人任期历史记录（含2条历史换防记录，支撑极端场景追溯）
 INSERT INTO region_manager_tenure (region_id, user_id, start_date, end_date, is_current) VALUES

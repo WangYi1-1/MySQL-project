@@ -1,0 +1,29 @@
+{
+  "verified_at": "2026-12-01T20:46:53+08:00",
+  "migrated_twice": true,
+  "point_in_time_restore": true,
+  "offline_copy": true,
+  "verified_binlogs": 2,
+  "retained_pre_cutoff_change": true,
+  "excluded_post_cutoff_change": true,
+  "table_counts": {
+    "alert_notification": 14,
+    "alert_record": 12,
+    "alert_rule": 10,
+    "device_archive": 14,
+    "device_maintenance": 12,
+    "device_status_data": 14,
+    "env_monitor_data": 20,
+    "forest_region": 10,
+    "forestry_resource": 12,
+    "generated_report": 12,
+    "public_feedback": 10,
+    "region_manager_tenure": 12,
+    "report_template": 10,
+    "resource_change_log": 12,
+    "sensor": 12,
+    "sys_audit_log": 11,
+    "sys_role": 10,
+    "sys_user": 12
+  }
+}

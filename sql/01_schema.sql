@@ -76,6 +76,7 @@ CREATE TABLE forest_region (
     latitude        DECIMAL(10,6) NOT NULL COMMENT '中心纬度（-90~90）',
     area_hectares   DECIMAL(10,2) NOT NULL COMMENT '区域面积（公顷）',
     manager_user_id BIGINT        NOT NULL COMMENT '当前负责人ID（区域护林员）',
+    is_public_env   TINYINT(1)    NOT NULL DEFAULT 0 COMMENT '是否公开该区域非涉密环境日汇总',
     created_at      DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '建档时间',
     PRIMARY KEY (region_id),
     UNIQUE KEY uk_region_name (region_name),
@@ -83,6 +84,7 @@ CREATE TABLE forest_region (
     CONSTRAINT ck_region_lon  CHECK (longitude BETWEEN -180.000000 AND 180.000000),
     CONSTRAINT ck_region_lat  CHECK (latitude  BETWEEN -90.000000  AND 90.000000),
     CONSTRAINT ck_region_area CHECK (area_hectares > 0),
+    CONSTRAINT ck_region_public_env CHECK (is_public_env IN (0, 1)),
     CONSTRAINT fk_region_mgr  FOREIGN KEY (manager_user_id) REFERENCES sys_user (user_id)
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='林草区域信息表';
@@ -186,6 +188,9 @@ CREATE TABLE alert_rule (
     monitor_type         VARCHAR(16)   NOT NULL COMMENT '关联监测类型',
     operator             VARCHAR(8)    NOT NULL COMMENT '比较运算符：>=/>/<=/<',
     threshold_value      DECIMAL(10,2) NOT NULL COMMENT '触发阈值',
+    secondary_monitor_type VARCHAR(16) DEFAULT NULL COMMENT '同区同分钟需同时命中的第二监测类型',
+    secondary_operator     VARCHAR(8)  DEFAULT NULL COMMENT '第二条件比较运算符',
+    secondary_threshold_value DECIMAL(10,2) DEFAULT NULL COMMENT '第二条件触发阈值',
     condition_expr       VARCHAR(200)  NOT NULL COMMENT '可读触发条件说明',
     alert_level          VARCHAR(16)   NOT NULL COMMENT '预警级别：GENERAL/MODERATE/SEVERE/CRITICAL',
     response_limit_hours INT           NOT NULL COMMENT '规定响应时限（小时）',
@@ -195,6 +200,13 @@ CREATE TABLE alert_rule (
     CONSTRAINT ck_rule_alert_type   CHECK (alert_type IN ('FIRE', 'DROUGHT', 'PEST', 'STORM')),
     CONSTRAINT ck_rule_monitor_type CHECK (monitor_type IN ('TEMP', 'HUMIDITY', 'IMAGE', 'SMOKE', 'WIND')),
     CONSTRAINT ck_rule_operator     CHECK (operator IN ('>=', '>', '<=', '<')),
+    CONSTRAINT ck_rule_secondary CHECK (
+        (secondary_monitor_type IS NULL AND secondary_operator IS NULL AND secondary_threshold_value IS NULL)
+        OR (secondary_monitor_type IS NOT NULL AND secondary_operator IS NOT NULL AND secondary_threshold_value IS NOT NULL
+            AND monitor_type IN ('TEMP', 'HUMIDITY', 'SMOKE', 'WIND')
+            AND secondary_monitor_type IN ('TEMP', 'HUMIDITY', 'SMOKE', 'WIND')
+            AND secondary_monitor_type <> monitor_type AND secondary_operator IN ('>=', '>', '<=', '<'))
+    ),
     CONSTRAINT ck_rule_level        CHECK (alert_level IN ('GENERAL', 'MODERATE', 'SEVERE', 'CRITICAL')),
     CONSTRAINT ck_rule_resp_hours   CHECK (response_limit_hours > 0),
     CONSTRAINT ck_rule_enabled      CHECK (is_enabled IN (0, 1))
@@ -278,6 +290,8 @@ CREATE TABLE resource_change_log (
     change_type      VARCHAR(16)   NOT NULL COMMENT '变动类型：ADD新增/REDUCE减少/STAGE_UPDATE状态更新',
     before_value     DECIMAL(12,2) DEFAULT NULL COMMENT '变动前数值',
     after_value      DECIMAL(12,2) DEFAULT NULL COMMENT '变动后数值',
+    before_stage     VARCHAR(16) DEFAULT NULL COMMENT '变动前生长阶段（新建资源和历史记录可空）',
+    after_stage      VARCHAR(16) DEFAULT NULL COMMENT '变动后生长阶段（旧记录可空）',
     change_reason    VARCHAR(300)  NOT NULL COMMENT '变动原因说明',
     changed_at       DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '变动时间',
     operator_user_id BIGINT        NOT NULL COMMENT '操作人ID',
@@ -292,10 +306,10 @@ CREATE TABLE resource_change_log (
             OR (change_type = 'STAGE_UPDATE' AND after_value = before_value)
         )
     ),
-    CONSTRAINT fk_rc_res    FOREIGN KEY (resource_id) REFERENCES forestry_resource (resource_id)
-        ON UPDATE CASCADE ON DELETE RESTRICT,
-    CONSTRAINT fk_rc_user   FOREIGN KEY (operator_user_id) REFERENCES sys_user (user_id)
-        ON UPDATE CASCADE ON DELETE RESTRICT
+    CONSTRAINT fk_rc_res_history FOREIGN KEY (resource_id) REFERENCES forestry_resource (resource_id)
+        ON UPDATE RESTRICT ON DELETE RESTRICT,
+    CONSTRAINT fk_rc_user_history FOREIGN KEY (operator_user_id) REFERENCES sys_user (user_id)
+        ON UPDATE RESTRICT ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='林草资源变动留痕表（禁止删除）';
 
 -- ============================================================================
@@ -391,6 +405,7 @@ CREATE TABLE generated_report (
     template_id       VARCHAR(32)  NOT NULL COMMENT '所属模板编号（强关联不可删）',
     stat_period       VARCHAR(32)  NOT NULL COMMENT '统计周期（如2026-10/2026-W47）',
     generated_at      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '生成时间',
+    published_at      DATETIME     DEFAULT NULL COMMENT '首次发布时间（空表示待发布）',
     generator_user_id BIGINT       NOT NULL COMMENT '生成人ID',
     file_path         VARCHAR(255) NOT NULL COMMENT '报表文件存储路径',
     data_source_desc  VARCHAR(300) NOT NULL COMMENT '数据来源说明',

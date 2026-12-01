@@ -12,9 +12,9 @@ import pymysql
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 from app.config import load_env
-from scripts.run_sql_pipeline import run_sql_file, _drop_db_if_exists
+from scripts.run_sql_pipeline import run_sql_file, _drop_db_if_exists, unique_database_name
 
-DIRTY_DB = "smart_forestry_dirty_verify"
+DIRTY_DB = unique_database_name("smart_forestry_dirty_verify")
 
 # (seq, scene, expected_label, expected_errno, expected_msg_substr, sql)
 DIRTY_CASES = [

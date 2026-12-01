@@ -11,6 +11,8 @@ Isolated EXPLAIN, EXPLAIN ANALYZE & 9-Run Median Benchmark on MySQL 8.0.46 (Zero
 - Captures BOTH EXPLAIN (estimated) and EXPLAIN ANALYZE (actual) into docs/real_benchmark_results.json.
 """
 import json
+import os
+import platform
 import random
 import statistics
 import sys
@@ -22,9 +24,9 @@ import pymysql
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 from app.config import load_env
-from scripts.run_sql_pipeline import run_sql_file
+from scripts.run_sql_pipeline import run_sql_file, unique_database_name
 
-BENCH_DB = "smart_forestry_bench"
+BENCH_DB = unique_database_name("smart_forestry_bench")
 RUNS = 9
 
 
@@ -262,8 +264,18 @@ def main():
             q1_after_ms = q1_idx_medians["cte"]
             q2_before_ms = q2_no_idx_medians["q2"]
             q2_after_ms = q2_idx_medians["q2"]
+            cur.execute("SELECT VERSION(), @@innodb_buffer_pool_size")
+            mysql_version, buffer_pool_bytes = cur.fetchone()
 
             results = {
+                "measured_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+                "environment": {
+                    "mysql_version": mysql_version,
+                    "innodb_buffer_pool_bytes": buffer_pool_bytes,
+                    "os": platform.platform(),
+                    "cpu": platform.processor(),
+                    "logical_cpus": os.cpu_count(),
+                },
                 "isolated_db": BENCH_DB,
                 "runs_per_variant": RUNS,
                 "env_rows": env_cnt,

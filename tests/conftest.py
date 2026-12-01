@@ -21,9 +21,9 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from app.config import load_env
-from scripts.run_sql_pipeline import run_sql_file
+from scripts.run_sql_pipeline import run_sql_file, unique_database_name
 
-TEST_DB = "smart_forestry_pytest"
+TEST_DB = unique_database_name("smart_forestry_pytest")
 _START_TIME = 0.0
 _STATS = {"passed": 0, "failed": 0, "errors": 0, "skipped": 0, "tests": []}
 
