@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧林草系统 · 数据库实景工作台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-view" class="login-shell">
+    <div class="login-wrap">
+      <div class="login-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5v19" />
+            <path d="M12 4.5 6.5 11.5h11L12 4.5Z" />
+            <path d="M12 9.5 5 17.5h14L12 9.5Z" />
+          </svg>
+        </div>
+        <h1>智慧林草系统</h1>
+        <p>北京林业大学 · AAA数据库一组 · MySQL 8.0 实时交互工作台</p>
+      </div>
+
+      <div class="login-card">
+        <div id="login-error" class="login-error hidden"></div>
+        <form id="login-form">
+          <div class="field">
+            <label for="login-username">账号</label>
+            <input id="login-username" class="input" type="text" placeholder="请输入系统账号，如 admin_zhu" required autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="login-password">密码</label>
+            <input id="login-password" class="input" type="password" placeholder="PBKDF2-HMAC-SHA256 校验（错 5 次锁 15 分钟）" required autocomplete="current-password" />
+          </div>
+          <button id="login-submit" type="submit" class="btn btn-primary" style="width:100%; height:40px; margin-top:4px;">
+            进入工作台
+          </button>
+        </form>
+
+        <div class="quick-roles-label">
+          <span>快速切换 5 类演示角色（自动填充种子账号）</span>
+          <span class="mono">RBAC Live</span>
+        </div>
+        <div class="quick-roles" id="quick-role-buttons"></div>
+      </div>
+
+      <div class="login-foot">
+        18 张规范化表 · 15 业务视图 · 6 存储过程 · 7 触发器 · 全路径行级权限隔离
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5v19" />
+            <path d="M12 4.5 6.5 11.5h11L12 4.5Z" />
+            <path d="M12 9.5 5 17.5h14L12 9.5Z" />
+          </svg>
+        </div>
+        <div>
+          <div class="sidebar-title">智慧林草</div>
+          <div class="sidebar-sub">AAA数据库一组</div>
+        </div>
+      </div>
+
+      <div class="nav-list" id="nav-list">
+        <div class="nav-section-label">工作空间</div>
+        <button class="nav-item active" data-tab="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>生态总览</span>
+        </button>
+
+        <div class="nav-section-label">五大业务线</div>
+        <button class="nav-item" data-tab="monitoring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+          <span>环境监测</span>
+        </button>
+        <button class="nav-item" data-tab="alerts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <span>灾害预警</span>
+          <span id="nav-alert-count" class="nav-count hidden">0</span>
+        </button>
+        <button class="nav-item" data-tab="resources">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22v-9"/><path d="M12 13C7 13 4 9.5 4 5c4.5 0 8 3 8 8Z"/><path d="M12 13c5 0 8-3.5 8-8-4.5 0-8 3-8 8Z"/></svg>
+          <span>林草资源</span>
+        </button>
+        <button class="nav-item" data-tab="devices">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
+          <span>设备与反馈</span>
+        </button>
+        <button class="nav-item" data-tab="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+          <span>报表与视图</span>
+        </button>
+
+        <div class="nav-section-label">安全与治理</div>
+        <button class="nav-item" data-tab="security">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5.5 3.4 10.4 8 11.8 4.6-1.4 8-6.3 8-11.8V5l-8-3Z"/></svg>
+          <span>安全与审计</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-card-top">
+            <div id="user-avatar" class="avatar">朱</div>
+            <div style="min-width:0;">
+              <div id="user-name" class="user-name">—</div>
+              <div id="user-role" class="user-role">—</div>
+            </div>
+          </div>
+          <div id="user-scope" class="user-scope">全域权限</div>
+          <div class="user-actions">
+            <button id="btn-switch-role" class="btn btn-secondary">切换角色</button>
+            <button id="btn-logout" class="btn btn-ghost">退出</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-crumb">
+          <span>智慧林草系统</span>
+          <span>/</span>
+          <strong id="topbar-title">生态总览</strong>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="live-pill"><span class="live-dot"></span>MySQL 8.0 实时连接</span>
+          <button id="btn-refresh" class="btn btn-secondary btn-sm">刷新数据</button>
+        </div>
+      </header>
+
+      <main id="page-root" class="content"></main>
+    </div>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="modal-backdrop hidden"></div>
+
+  <!-- Toast Root -->
+  <div id="toast-root" class="toast-stack"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
