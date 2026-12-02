@@ -170,11 +170,11 @@ def main():
     add_box(s1, 0.85, 5.15, 7.9, 1.55, fc=RGBColor(0x14, 0x33, 0x26), ec=C_MOSS, rounded=True, line_pt=1.0)
     add_text(s1, 1.10, 5.32, 7.4, 1.25,
              "课程名称：《数据库原理及应用》课程设计　　指导教师：崔晓晖\n"
-             "汇报小组：智慧林草一号组\n"
+             "汇报小组：AAA数据库一组\n"
              "小组成员：朱家纬（组长，240411107）、詹孜晨（241002305）、陈奕夫（241002312）",
              size=14, color=C_WHITE, line_spacing=1.45)
 
-    add_notes(s1, "【朱家纬，约20秒】各位老师好！我们是智慧林草一号组，成员包括我朱家纬（组长）以及詹孜晨、陈奕夫。今天汇报《智慧林草系统》数据库课程设计，全流程均在 MySQL 8.0.46 与 Python SQLAlchemy 隔离实例实测通过。")
+    add_notes(s1, "【朱家纬，约20秒】各位老师好！我们是AAA数据库一组，成员包括我朱家纬（组长）以及詹孜晨、陈奕夫。今天汇报《智慧林草系统》数据库课程设计，全流程均在 MySQL 8.0.46 与 Python SQLAlchemy 隔离实例实测通过。")
 
     # =========================================================================
     # SLIDE 2: Project Overview & 3-Person Division (Stat Callouts + 3 Cards)
@@ -491,7 +491,7 @@ def main():
 
     add_box(s10, 2.4, 4.68, 8.53, 1.42, fc=RGBColor(0x14, 0x33, 0x26), ec=C_MOSS, rounded=True)
     add_text(s10, 2.6, 4.82, 8.13, 1.15,
-             "智慧林草一号组 · 朱家纬（组长，240411107）、詹孜晨（241002305）、陈奕夫（241002312）\n"
+             "AAA数据库一组 · 朱家纬（组长，240411107）、詹孜晨（241002305）、陈奕夫（241002312）\n"
              "全部 DDL、持久层代码、隔离测试/压测/恢复脚本与实证均已归档可现场复现\n"
              "GitHub 仓库：https://github.com/WangYi1-1/MySQL-project",
              size=13.5, color=C_WHITE, align=PP_ALIGN.CENTER, line_spacing=1.38)

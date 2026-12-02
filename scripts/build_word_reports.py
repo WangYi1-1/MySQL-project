@@ -390,7 +390,7 @@ def build_group_report(schema_ver, dirty_res, bench_res, backup_res, pytest_res)
             seen_tcs.add(cell._tc)
             for p in cell.paragraphs:
                 if "小组名称：" in p.text:
-                    _replace_cover_line(p, "小组名称：智慧林草一号组")
+                    _replace_cover_line(p, "小组名称：AAA数据库一组")
                 elif "小组成员：" in p.text:
                     _replace_cover_line(p, "小组成员：朱家纬（组长）、詹孜晨、陈奕夫")
                 elif "撰写时间：" in p.text:
@@ -1181,7 +1181,7 @@ def _fill_personal_cover(t0, name: str, sid: str, cls_name: str):
     set_cell_text(t0.rows[0].cells[4], cls_name, font_size_pt=10.5)
     set_cell_text(t0.rows[1].cells[1], sid, font_size_pt=10.5)
     set_cell_text(t0.rows[1].cells[4], "崔晓晖", font_size_pt=10.5)
-    set_cell_text(t0.rows[2].cells[1], "智慧林草一号组", font_size_pt=10.5)
+    set_cell_text(t0.rows[2].cells[1], "AAA数据库一组", font_size_pt=10.5)
     set_cell_text(t0.rows[3].cells[0], "团队成员信息（第一行为组长）", font_size_pt=10.5, bold=True)
     set_cell_text(t0.rows[5].cells[0], "朱家纬（组长）", font_size_pt=10.0)
     set_cell_text(t0.rows[5].cells[2], "240411107", font_size_pt=10.0)
