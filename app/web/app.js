@@ -3,8 +3,8 @@
     { role: "ADMIN", label: "系统管理员", user: "admin_zhu", pass: "Forest@2026", desc: "朱家纬 · 规则/设备/审批" },
     { role: "DATA_ADMIN", label: "数据管理员", user: "data_zhan", pass: "Data@2026", desc: "詹孜晨 · 监测/资源/报表" },
     { role: "RANGER", label: "区域护林员", user: "ranger_chen", pass: "Ranger@2026", desc: "陈奕夫 · 仅限本人辖区" },
-    { role: "SUPERVISOR", label: "监管人员", user: "sup_zheng", pass: "Super@2026", desc: "模拟监管员 · 全域只读与核验" },
-    { role: "PUBLIC", label: "公众用户", user: "pub_zhou", pass: "Public@2026", desc: "模拟公众访客 · 脱敏概览与反馈", wide: true },
+    { role: "SUPERVISOR", label: "监管人员", user: "sup_zheng", pass: "Super@2026", desc: "监管员 · 全域只读与核验" },
+    { role: "PUBLIC", label: "公众用户", user: "pub_zhou", pass: "Public@2026", desc: "公众访客 · 脱敏概览与反馈", wide: true },
   ];
 
   const TAB_TITLES = {
@@ -280,9 +280,9 @@
           <p>当前以 <strong>${esc(state.profile.role_name)}</strong> 身份连接本地 MySQL 8.0 · 所有读写均经由 RBAC 矩阵与行级范围实时校验</p>
         </div>
         <div class="header-actions">
-          ${can("env_monitor_data", "C") ? `<button class="btn btn-warm" id="ov-ingest-btn">模拟传感器上报</button>` : ""}
+          ${can("env_monitor_data", "C") ? `<button class="btn btn-warm" id="ov-ingest-btn">录入监测数据</button>` : ""}
           ${can("public_feedback", "C") ? `<button class="btn btn-primary" id="ov-fb-btn">提交异常线索</button>` : ""}
-          <button class="btn btn-secondary" id="ov-probe-btn">RBAC 实时攻防演示</button>
+          <button class="btn btn-secondary" id="ov-probe-btn">安全与审计</button>
         </div>
       </div>
 
@@ -414,7 +414,7 @@
           <p>分钟级温湿度、烟雾、风速与图像采集；<span class="mono">ck_env_metric_range</span> 封堵 SQL 三值逻辑 NULL 绕过</p>
         </div>
         <div class="header-actions">
-          ${can("env_monitor_data", "C") ? `<button class="btn btn-warm" id="mon-ingest-btn">模拟传感器上报 / 触发预警</button>` : ""}
+          ${can("env_monitor_data", "C") ? `<button class="btn btn-warm" id="mon-ingest-btn">录入监测数据</button>` : ""}
         </div>
       </div>
 
@@ -546,12 +546,8 @@
       .map((s) => `<option value="${s.sensor_id}" data-type="${s.monitor_type}">${s.sensor_id} · ${s.region_id} (${s.monitor_type})</option>`)
       .join("");
     openModal(
-      "模拟传感器数据上报（自动触发预警评估）",
+      "录入环境监测数据",
       `
-      <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-secondary btn-sm" id="preset-fire">一键填入：42.5℃ 高温触发火险预警</button>
-        <button type="button" class="btn btn-danger-soft btn-sm" id="preset-dirty">一键填入：湿度 150% 测 CHECK 3819</button>
-      </div>
       <form id="ingest-form">
         <div class="form-grid-2">
           <div class="field">
@@ -587,7 +583,7 @@
           </div>
         </div>
         <div class="modal-foot">
-          <button type="submit" class="btn btn-warm">提交至 MySQL 事务</button>
+          <button type="submit" class="btn btn-warm">提交数据</button>
         </div>
       </form>
     `,
@@ -600,21 +596,6 @@
         };
         syncType();
         sel.onchange = syncType;
-
-        $("#preset-fire", modal).onclick = () => {
-          sel.value = "SEN-001";
-          syncType();
-          $("#ing-val", modal).value = "42.50";
-          $("#ing-img", modal).value = "";
-          $("#ing-status", modal).value = "VALID";
-        };
-        $("#preset-dirty", modal).onclick = () => {
-          sel.value = "SEN-002";
-          syncType();
-          $("#ing-val", modal).value = "150.00";
-          $("#ing-img", modal).value = "";
-          $("#ing-status", modal).value = "VALID";
-        };
 
         $("#ingest-form", modal).onsubmit = async (e) => {
           e.preventDefault();
@@ -1342,7 +1323,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">15 个 SQL 业务视图实时查询</h2>
-              <p class="card-desc">虚线加锁视图表示当前角色无权访问——点击即可现场触发真实 <span class="mono">403 Forbidden</span> 拦截并记录审计！</p>
+              <p class="card-desc">带锁图标表示当前角色无权访问，访问受限视图将返回 <span class="mono">403 Forbidden</span> 并写入审计日志</p>
             </div>
           </div>
           <div class="view-chips">
@@ -1360,7 +1341,7 @@
             ${
               state.activeViewData
                 ? renderViewResult(state.activeViewData)
-                : `<div class="empty-box">点击上方任意 SQL 视图名称，实时从 MySQL 查询结果（推荐测试 <span class="mono">v_env_sensor_summary</span> 看手机号脱敏，或用公众账号点加锁视图测越权拦截）</div>`
+                : `<div class="empty-box">请选择上方业务视图以查询实时数据</div>`
             }
           </div>
         </div>
@@ -1495,36 +1476,36 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">实时安全攻防演示台（录视频必点）</h2>
-            <p class="card-desc">直接向后端发送真实越权/脏数据请求，现场验证 HTTP 403 / MySQL Error 3819 与独立审计留痕</p>
+            <h2 class="card-title">安全策略与约束自检</h2>
+            <p class="card-desc">向服务端发起权限边界与数据量程校验请求，检查 RBAC 拦截、MySQL 约束与独立审计写入</p>
           </div>
         </div>
         <div class="probe-grid">
           <div class="probe-card">
             <div>
-              <strong style="font-size:13.5px;">① 垂直越权：读取设备健康视图</strong>
-              <p class="card-desc">用公众/数据管理员账号点击，触发 RBAC 403 拦截并写 <span class="mono">ACCESS_DENIED</span></p>
+              <strong style="font-size:13.5px;">① 角色权限隔离校验</strong>
+              <p class="card-desc">尝试读取 <span class="mono">v_dev_health_monitor</span>，检验非授权角色 403 拦截与审计记录</p>
             </div>
-            <button class="btn btn-secondary btn-sm btn-probe" data-case="read_device_view">立即实测</button>
+            <button class="btn btn-secondary btn-sm btn-probe" data-case="read_device_view">执行校验</button>
           </div>
           <div class="probe-card">
             <div>
-              <strong style="font-size:13.5px;">② 水平越权：跨区查 REG-F03 预警</strong>
-              <p class="card-desc">用护林员 <span class="mono">ranger_chen</span> 点击，验证跨非辖区行级隔离拦截</p>
+              <strong style="font-size:13.5px;">② 辖区行级隔离校验</strong>
+              <p class="card-desc">尝试跨区查询 <span class="mono">REG-F03</span> 预警，检验护林员辖区边界控制</p>
             </div>
-            <button class="btn btn-secondary btn-sm btn-probe" data-case="ranger_cross_region">立即实测</button>
+            <button class="btn btn-secondary btn-sm btn-probe" data-case="ranger_cross_region">执行校验</button>
           </div>
           <div class="probe-card">
             <div>
-              <strong style="font-size:13.5px;">③ 脏数据攻击：提交湿度 150%</strong>
-              <p class="card-desc">用数据管理员点击，触发 MySQL <span class="mono">Error 3819 (ck_env_metric_range)</span> 硬拒绝</p>
+              <strong style="font-size:13.5px;">③ 数据量程约束校验</strong>
+              <p class="card-desc">尝试写入超范围湿度值（150），检验 <span class="mono">Error 3819</span> 约束拦截</p>
             </div>
-            <button class="btn btn-danger-soft btn-sm btn-probe" data-case="dirty_humidity_150">立即实测</button>
+            <button class="btn btn-danger-soft btn-sm btn-probe" data-case="dirty_humidity_150">执行校验</button>
           </div>
         </div>
         <div id="probe-console" class="probe-output">${
           state.probeLog ||
-          `# 当前会话身份：${esc(state.profile.username)} (${esc(state.profile.role)})\n# 点击上方任意场景，实时查看后端安全层返回状态码与 MySQL 审计结果…`
+          `# 当前会话身份：${esc(state.profile.username)} (${esc(state.profile.role)})\n# 选择上方校验项以查看服务端返回状态与审计结果…`
         }</div>
       </div>
 
@@ -1638,8 +1619,8 @@
 
   $("#btn-switch-role").onclick = () => {
     openModal(
-      "一键切换演示角色（真实重新认证）",
-      `<p style="margin:0 0 14px; font-size:13px; color:var(--text-secondary);">点击任意角色将调用真实 <span class="mono">POST /session</span> 完成 PBKDF2 密码校验并切换独立会话令牌：</p>
+      "切换登录身份",
+      `<p style="margin:0 0 14px; font-size:13px; color:var(--text-secondary);">选择账号后将通过 <span class="mono">POST /session</span> 完成 PBKDF2 密码认证并签发新会话令牌：</p>
        <div class="quick-roles" id="modal-quick-roles"></div>`,
       (modal, close) => {
         renderQuickRoleButtons($("#modal-quick-roles", modal), async (user, pass) => {
