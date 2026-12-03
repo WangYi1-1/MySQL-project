@@ -1,14 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Generate a clean, presentation-first 10-slide 16:9 widescreen Defense Deck (Forest & Moss theme)
-for Smart Forestry System (智慧林草系统), designed specifically for the 5-minute 3-person
-"PPT Navigation & Hard Evidence <-> Live Web Console Demo" relay format:
-- Dark cover + clean white content slides + dark closing slide (sandwich structure)
-- Top speaker-relay badge on every content slide (① 朱家纬 / ② 詹孜晨 / ③ 陈奕夫)
-- Dedicated "▶ 即将切前端实景演示" cue cards on slides 3, 4, 7 for seamless video transitions
-- 100% live metrics dynamically read from docs/*.json
-- Dedicated mandatory "AI 使用说明" slide (Slide 6) matching the 2026 BJFU AI-Fusion Task Book
-- Full 5-minute speaker notes (total ~5:00, each member >= 1:30)
+Generate a clean, plain-language 10-slide 16:9 widescreen Defense Deck (Forest & Moss theme)
+for Smart Forestry System (智慧林草系统), tailored for 3 students presenting naturally via
+"PPT Navigation <-> Live Web Console Demo" without cryptic jargon or stiff report phrasing.
 """
 import json
 from pathlib import Path
@@ -26,7 +20,6 @@ DIAG_DIR = PROJ_DIR / "diagrams"
 DOCS_DIR = PROJ_DIR / "docs"
 OUT_PPT = COURSE_DIR / "智慧林草-答辩PPT.pptx"
 
-# Forest & Moss Palette (60-70% Forest/White dominance + Moss support + Amber/Red accent)
 C_FOREST_DARK = RGBColor(0x1B, 0x43, 0x32)
 C_FOREST_MID  = RGBColor(0x2D, 0x6A, 0x4F)
 C_MOSS        = RGBColor(0x40, 0x91, 0x6C)
@@ -34,7 +27,6 @@ C_SAGE_TINT   = RGBColor(0xEE, 0xF6, 0xF1)
 C_DEMO_BG     = RGBColor(0xE6, 0xF4, 0xEA)
 C_SOFT_GRAY   = RGBColor(0xF5, 0xF7, 0xF6)
 C_AMBER       = RGBColor(0xB4, 0x53, 0x09)
-C_AMBER_BG    = RGBColor(0xFF, 0xF8, 0xEB)
 C_RED         = RGBColor(0xB9, 0x1C, 0x1C)
 C_RED_BG      = RGBColor(0xFE, 0xF2, 0xF2)
 C_TEXT_DARK   = RGBColor(0x1F, 0x29, 0x37)
@@ -96,12 +88,10 @@ def add_text(slide, x, y, w, h, text, size=14, bold=False, color=C_TEXT_DARK,
 
 
 def add_slide_header(slide, section_tag: str, title: str, speaker_badge: str, page_num: int):
-    """Consistent header: left section pill, right speaker-relay pill, bold title, clean footer."""
     add_box(slide, 0.65, 0.40, 2.65, 0.34, fc=C_SAGE_TINT, ec=None, rounded=True, radius=0.45)
     add_text(slide, 0.65, 0.41, 2.65, 0.32, section_tag, size=11, bold=True,
              color=C_FOREST_MID, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, space_after=0)
 
-    # Speaker relay badge on top-right so audience & teammates immediately see who is presenting
     badge_bg = C_FOREST_DARK if "朱家纬" in speaker_badge else (C_FOREST_MID if "詹孜晨" in speaker_badge else C_MOSS)
     add_box(slide, 9.85, 0.40, 2.83, 0.34, fc=badge_bg, ec=None, rounded=True, radius=0.45)
     add_text(slide, 9.85, 0.41, 2.83, 0.32, speaker_badge, size=11, bold=True,
@@ -109,19 +99,18 @@ def add_slide_header(slide, section_tag: str, title: str, speaker_badge: str, pa
 
     add_text(slide, 0.65, 0.82, 12.0, 0.56, title, size=26, bold=True, color=C_FOREST_DARK, space_after=0)
 
-    add_text(slide, 0.65, 7.04, 8.8, 0.28, "智慧林草系统 · AAA数据库一组 · 北京林业大学数据库课程设计（2026 AI 融合版）",
+    add_text(slide, 0.65, 7.04, 8.8, 0.28, "智慧林草系统 · AAA数据库一组 · 北京林业大学数据库课程设计",
              size=10, color=C_TEXT_MUTED, space_after=0)
     add_text(slide, 11.90, 7.04, 0.78, 0.28, f"{page_num:02d} / 10", size=10.5, bold=True,
              color=C_TEXT_MUTED, align=PP_ALIGN.RIGHT, space_after=0)
 
 
-def add_demo_cue(slide, x, y, w, h, title: str, steps: str):
-    """Distinctive green live-frontend handoff cue card."""
-    add_box(slide, x, y, w, h, fc=C_DEMO_BG, ec=C_MOSS, rounded=True, line_pt=1.5, radius=0.10)
-    add_text(slide, x + 0.18, y + 0.10, w - 0.36, 0.30, title, size=12.5, bold=True,
+def add_demo_cue(slide, x, y, w, h, title: str, steps: str, body_size: float = 11.0):
+    add_box(slide, x, y, w, h, fc=C_DEMO_BG, ec=C_MOSS, rounded=True, line_pt=1.5, radius=0.09)
+    add_text(slide, x + 0.18, y + 0.10, w - 0.36, 0.28, title, size=12.2, bold=True,
              color=C_FOREST_DARK, space_after=0)
-    add_text(slide, x + 0.18, y + 0.42, w - 0.36, h - 0.50, steps, size=11.2,
-             color=C_TEXT_DARK, line_spacing=1.28, space_after=2)
+    add_text(slide, x + 0.18, y + 0.42, w - 0.36, h - 0.50, steps, size=body_size,
+             color=C_TEXT_DARK, line_spacing=1.30, space_after=2)
 
 
 def add_notes(slide, notes_text: str):
@@ -158,6 +147,15 @@ def main():
     pitr_res = json.loads((DOCS_DIR / "pitr_verification.json").read_text(encoding="utf-8"))
     pitr_rows = sum(pitr_res["table_counts"].values())
 
+    ab_ms_vals = [
+        v for d in schema_ver.get("ab_pair_details", [])
+        for v in (d.get("median_ms", {}).get("A"), d.get("median_ms", {}).get("B"))
+        if v is not None
+    ]
+    ab_min_ms = min(ab_ms_vals) if ab_ms_vals else 0.0
+    ab_max_ms = max(ab_ms_vals) if ab_ms_vals else 0.0
+    ab_runs = schema_ver["ab_pair_details"][0].get("median_ms", {}).get("runs", 9)
+
     q1 = bench_res["q1"]
     q2 = bench_res["q2"]
     fac = q1["factorial_ms"]
@@ -165,15 +163,6 @@ def main():
     u_pass = pytest_res.get("unit_passed", 6)
     i_pass = pytest_res.get("integration_passed", 14)
     dirty_cnt = len(dirty_res)
-    ab_vals = [
-        d["median_ms"][k]
-        for d in schema_ver.get("ab_pair_details", [])
-        if "median_ms" in d
-        for k in ("A", "B")
-    ]
-    ab_min_ms = min(ab_vals) if ab_vals else 0.65
-    ab_max_ms = max(ab_vals) if ab_vals else 2.60
-    ab_runs = schema_ver["ab_pair_details"][0]["median_ms"]["runs"] if ab_vals else 9
 
     prs = Presentation()
     prs.slide_width = Inches(13.333)
@@ -181,7 +170,7 @@ def main():
     blank = prs.slide_layouts[6]
 
     # =========================================================================
-    # SLIDE 1: Dark Forest Hero Cover
+    # SLIDE 1: Cover
     # =========================================================================
     s1 = prs.slides.add_slide(blank)
     set_bg(s1, C_FOREST_DARK)
@@ -197,54 +186,55 @@ def main():
     add_text(s1, 0.85, 1.85, 8.8, 1.45, "智慧林草系统\n数据库设计与实景演示",
              size=44, bold=True, color=C_WHITE, line_spacing=1.18, space_after=0)
     add_text(s1, 0.85, 3.60, 8.6, 0.90,
-             "18 张规范化表（158 列）· 15 业务视图 · 6 存储过程 + 7 触发器\nMySQL 8.0.46 + Python SQLAlchemy + 实时交互 Web 工作台",
+             "18 张数据表 · 15 个视图 · 6 个存储过程 · 7 个触发器\nMySQL 8.0.46 + Python + 实时连库网页工作台",
              size=16, color=RGBColor(0xD8, 0xF3, 0xDC), line_spacing=1.42)
 
     add_box(s1, 0.85, 5.05, 8.60, 1.62, fc=RGBColor(0x14, 0x33, 0x26), ec=C_MOSS, rounded=True, line_pt=1.0)
     add_text(s1, 1.10, 5.24, 8.15, 1.28,
              "课程名称：《数据库原理及应用》课程设计　　指导教师：崔晓晖\n"
-             "汇报小组：AAA数据库一组（3 人接力：PPT 架构导航 ↔ 前端实时演示）\n"
+             "汇报小组：AAA数据库一组（3 人接力：PPT 讲思路 ↔ 网页现场演示）\n"
              "小组成员：朱家纬（组长，240411107）、詹孜晨（241002305）、陈奕夫（241002312）",
              size=13.5, color=C_WHITE, line_spacing=1.50)
 
-    add_notes(s1, "【开场 · 朱家纬，0:00-0:10】老师好！我们是 AAA数据库一组，我是组长朱家纬，今天由我和詹孜晨、陈奕夫接力汇报《智慧林草系统》数据库课程设计，并结合实时连库的前端工作台现场演示。")
+    add_notes(s1, "【第 1 棒 · 朱家纬，0:00-0:10】崔老师好，我们是 AAA 数据库一组，我是组长朱家纬，另外两位组员是詹孜晨和陈奕夫。今天我们三个人接力汇报一下《智慧林草系统》这个课设，边翻 PPT 边直接切自己写的前端网页演示。")
 
     # =========================================================================
-    # SLIDE 2: Overview, Division & 5-Minute Relay Roadmap
+    # SLIDE 2: Plain-Language Overview, Division & 5-Min Relay Order
     # =========================================================================
     s2 = prs.slides.add_slide(blank)
     set_bg(s2, C_WHITE)
-    add_slide_header(s2, "01 · 总览与接力路线", "项目规模、3 人分工与 5 分钟演示顺序", "开场总览 · 朱家纬", 2)
+    add_slide_header(s2, "01 · 总览与分工", "我们做了什么、怎么分工、按什么顺序演", "开场总览 · 朱家纬", 2)
 
+    # 4 crystal-clear, zero-jargon stat cards!
     kpis = [
-        ("18 表", "158 列规范化建模", "5 业务线 + RBAC 与安全审计"),
-        ("15 + 13", "视图 · 过程 · 触发器", "15 脱敏视图 + 6 过程 + 7 触发器"),
-        (f"{schema_ver['ab_pairs_equal']} / {schema_ver['ab_pairs_total']}", "组 A/B 等价 SQL", f"30 条等价 · 逐组 {ab_runs} 次耗时实测"),
-        (f"{q2['speedup']}x", "隔离压测最高提速", f"Bench-Q1 {q1['speedup']}x / Q2 {q2['speedup']}x"),
+        ("18 张数据表", "共 158 个字段", "覆盖 5 条业务线 + 账号权限审计"),
+        ("15 个视图", "加 6 个过程 + 7 个触发器", "脱敏查看 + 自动预警/防删改"),
+        ("15 组双写法查询", "共 30 条 SQL 全部一致", f"每组都测了 {ab_runs} 次中位数耗时"),
+        (f"最快快 {q2['speedup']} 倍", "万级数据 SQL 压测", f"温度快 {q1['speedup']} 倍 · 预警快 {q2['speedup']} 倍"),
     ]
     for i, (num, lbl, sub) in enumerate(kpis):
         x = 0.65 + i * 3.06
         add_box(s2, x, 1.56, 2.86, 1.36, fc=C_SAGE_TINT, ec=C_BORDER, rounded=True)
-        add_text(s2, x + 0.18, 1.64, 2.50, 0.56, num, size=29, bold=True, color=C_FOREST_DARK, space_after=0)
-        add_text(s2, x + 0.18, 2.22, 2.50, 0.28, lbl, size=12.5, bold=True, color=C_FOREST_MID, space_after=0)
-        add_text(s2, x + 0.18, 2.52, 2.50, 0.30, sub, size=10.5, color=C_TEXT_MUTED, space_after=0)
+        add_text(s2, x + 0.16, 1.68, 2.54, 0.46, num, size=22, bold=True, color=C_FOREST_DARK, space_after=0)
+        add_text(s2, x + 0.16, 2.18, 2.54, 0.28, lbl, size=12.0, bold=True, color=C_FOREST_MID, space_after=0)
+        add_text(s2, x + 0.16, 2.50, 2.54, 0.30, sub, size=10.2, color=C_TEXT_MUTED, space_after=0)
 
     relays = [
         ("第 1 棒 · 朱家纬（组长）", "0:00 – 1:55", C_FOREST_DARK,
-         "主责：环境监测 + 灾害预警 + RBAC 安全",
-         "• 交付：10 表(87 列)、全局 E-R、6 视图、3 过程 2 触发器\n"
-         "• 协作：交叉复核詹孜晨；日志 #1–#5、#12–#14",
-         "▶ 前端实景：登录 5 角色 → 监测 3819/火险 → 预警站内信 → 越权 403"),
+         "负责：环境监测 + 灾害预警 + 登录权限",
+         "• 做了：10 张表、全局 E-R 图、6 个视图、3 个存储过程、2 个触发器\n"
+         "• 复核：帮詹孜晨查了资源和报表；维护 AI 日志 #1–#5、#12–#14",
+         "▶ 切网页演：登录 5 角色 → 湿度 150% 报错 → 42.5℃ 出火险预警 → 点跨区越权弹 403"),
         ("第 2 棒 · 詹孜晨（组员）", "1:55 – 3:25", C_FOREST_MID,
-         "主责：资源管理 + 统计分析 + 范式与扩展",
-         "• 交付：4 表(35 列)、6 脱敏视图、2 过程 4 防删改触发器\n"
-         "• 协作：交叉复核陈奕夫；日志 #6/#7/#11/#13–#14",
-         "▶ 前端实景：资源行锁留痕 → 报表审核 → 切公众角色演视图 403 差异"),
+         "负责：林草资源 + 统计报表 + 范式扩展",
+         "• 做了：4 张表、6 个视图、2 个存储过程、4 个防删改触发器、3NF 论证\n"
+         "• 复核：帮陈奕夫查了设备模块；维护 AI 日志 #6、#7、#11",
+         "▶ 切网页演：资源按株/公顷与留痕 → 报表审核脱敏 → 切公众账号看加锁视图弹 403"),
         ("第 3 棒 · 陈奕夫（组员）", "3:25 – 5:00", C_MOSS,
-         "主责：设备管理 + 公众反馈 + 压测与灾备",
-         f"• 交付：4 表(36 列)、3 视图、TRG4 防旧心跳、{dirty_cnt} 脏数据\n"
-         f"• 协作：复核朱家纬；{u_pass}单元+{i_pass}集成({pt_pass}/{pt_tot})、PITR",
-         "▶ 前端实景：设备健康与 2h 离线巡检 → 维保工单 → 压测/灾备实证"),
+         "负责：设备运维 + 公众反馈 + 压测恢复",
+         f"• 做了：4 张表、3 个视图、防旧心跳覆盖、{dirty_cnt} 组脏数据检查\n"
+         f"• 复核：帮组长查了环境预警；做了 {pt_tot} 项测试、压测与备份恢复",
+         "▶ 切网页演：设备健康与 2 小时离线巡检 → 维保与公众反馈 → 回 PPT 讲压测和恢复"),
     ]
     for i, (who, tslot, col, duty, deliv, demo) in enumerate(relays):
         x = 0.65 + i * 4.10
@@ -254,121 +244,124 @@ def main():
                  align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, space_after=0)
         add_text(s2, x + 2.66, 3.37, 1.02, 0.30, tslot, size=11, bold=True, color=C_AMBER,
                  align=PP_ALIGN.RIGHT, valign=MSO_ANCHOR.MIDDLE, space_after=0)
-        add_text(s2, x + 0.18, 3.82, 3.48, 0.36, duty, size=12.5, bold=True, color=C_FOREST_DARK, space_after=0)
-        add_text(s2, x + 0.18, 4.24, 3.48, 1.24, deliv, size=11.2, color=C_TEXT_DARK, line_spacing=1.32, space_after=4)
+        add_text(s2, x + 0.18, 3.82, 3.48, 0.36, duty, size=12.2, bold=True, color=C_FOREST_DARK, space_after=0)
+        add_text(s2, x + 0.18, 4.22, 3.48, 1.28, deliv, size=10.8, color=C_TEXT_DARK, line_spacing=1.30, space_after=4)
         add_box(s2, x + 0.16, 5.62, 3.52, 1.02, fc=C_DEMO_BG, ec=C_MOSS, rounded=True, line_pt=1.0, radius=0.12)
-        add_text(s2, x + 0.28, 5.72, 3.28, 0.84, demo, size=10.8, bold=True, color=C_FOREST_DARK,
+        add_text(s2, x + 0.28, 5.72, 3.28, 0.84, demo, size=10.5, bold=True, color=C_FOREST_DARK,
                  line_spacing=1.25, valign=MSO_ANCHOR.MIDDLE, space_after=0)
 
         if i < 2:
             add_text(s2, x + 3.84, 4.75, 0.26, 0.40, "→", size=20, bold=True, color=C_MOSS,
                      align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, space_after=0)
 
-    add_notes(s2, "【开场 · 朱家纬，0:10-0:25】全系统共 18 张表 158 列、15 个视图、6 个过程、7 个触发器。我们按 3 人接力汇报：我先讲环境监测、灾害预警与全局 E-R 并切前端实测；再由詹孜晨讲资源统计、3NF、扩展与 AI 使用说明；最后由陈奕夫讲设备运维、SQL 压测、测试与 PITR 灾备。")
+    add_notes(s2, "【第 1 棒 · 朱家纬，0:10-0:25】整个系统一共建了 18 张表、15 个视图、6 个存储过程和 7 个触发器，写了 15 组双写法等价查询，压测最快提速 3.52 倍。我们按下面三张卡片接力来讲：我先讲我负责的环境监测、灾害预警和登录权限——一共 10 张表、6 个视图、3 个存储过程、2 个触发器，也帮詹孜晨复核了他那块；讲完切网页演一遍，再交给詹孜晨和陈奕夫。")
 
     # =========================================================================
-    # SLIDE 3: Speaker 1 (Zhu) — Env/Alert/RBAC + Global E-R + Frontend Cue
+    # SLIDE 3: Speaker 1 (Zhu) — Plain-Language Env/Alert/Security + Global E-R
     # =========================================================================
     s3 = prs.slides.add_slide(blank)
     set_bg(s3, C_WHITE)
-    add_slide_header(s3, "02 · 概念合并与核心防线", "环境监测、灾害预警与 18 表全局 E-R 架构", "第一棒 · 朱家纬（组长）", 3)
+    add_slide_header(s3, "02 · 全局建模与防坑", "环境监测、灾害预警和 18 张表总图", "第一棒 · 朱家纬（组长）", 3)
 
-    # Left column: 3 crisp design bullets + Frontend Cue
     pts_s3 = [
-        ("① 全局 E-R 合并（消除重叠）",
-         "sensor.device_id 唯一外键指 device_archive 实现 1:1 特化；全库统一 region_id，换防升实体 region_manager_tenure。"),
-        ("② 有效数据与防 NULL 绕过",
-         "CHECK 显式封堵 NULL 三值逻辑（3819）；正式入口遇 INVALID 直接剔除（主表+0行）仅记审计，TRG1 兜底直连写。"),
-        ("③ 预警防刷屏与纵深 RBAC",
-         "小时窗 uk_alert_dedup 精确 1062 去重不阻高级别升级；PBKDF2 盐哈希、5 次锁 15 分钟、护林员辖区隔离与独立审计。"),
+        ("① 合并总图：解决传感器和设备重复",
+         "传感器其实就是设备的一种，用 device_id 唯一外键做成 1 对 1 关联，不重复录台账；护林员会换防，单独拆了任期历史表不覆盖旧人。"),
+        ("② 拦脏数据 + 防空值漏洞",
+         "MySQL 的 CHECK 遇到空值会放行，我们显式写死数值非空和量程；正式入库遇无效样本直接剔除（主表不加行、只记审计）。"),
+        ("③ 预警防刷屏 + 登录和越权拦截",
+         "同一规则同一林区 1 小时只报一次，但真升温触发更高级别照常报；密码加盐存储、错 5 次锁 15 分钟、护林员只能改自己辖区。"),
     ]
     for idx, (pt_t, pt_d) in enumerate(pts_s3):
         y = 1.54 + idx * 1.09
         add_box(s3, 0.65, y, 4.65, 0.99, fc=C_SOFT_GRAY, ec=C_BORDER, rounded=True)
-        add_text(s3, 0.82, y + 0.07, 4.32, 0.26, pt_t, size=12.2, bold=True, color=C_FOREST_DARK, space_after=0)
-        add_text(s3, 0.82, y + 0.35, 4.32, 0.58, pt_d, size=10.3, color=C_TEXT_DARK, line_spacing=1.20, space_after=0)
+        add_text(s3, 0.82, y + 0.06, 4.32, 0.26, pt_t, size=12.0, bold=True, color=C_FOREST_DARK, space_after=0)
+        add_text(s3, 0.82, y + 0.34, 4.32, 0.60, pt_d, size=10.2, color=C_TEXT_DARK, line_spacing=1.20, space_after=0)
 
-    add_box(s3, 0.65, 4.88, 4.65, 1.92, fc=C_DEMO_BG, ec=C_MOSS, rounded=True, line_pt=1.5, radius=0.08)
-    add_text(s3, 0.82, 4.98, 4.32, 0.28, "▶ 马上切前端控制台演示（约 60 秒）", size=12.2, bold=True,
-             color=C_FOREST_DARK, space_after=0)
-    add_text(s3, 0.82, 5.30, 4.32, 1.42,
-             "1) 登录页 5 角色卡片 → admin_zhu 登录\n"
-             "2) 环境监测：湿度 150% 测 3819 → 42.5℃ 触发火险\n"
-             "3) 灾害预警：展示新增预警与站内信回执\n"
-             "4) 安全审计：点「护林员跨区越权」弹 403 + 记审计",
-             size=10.8, color=C_TEXT_DARK, line_spacing=1.30, space_after=2)
+    add_demo_cue(
+        s3, 0.65, 4.88, 4.65, 1.92,
+        "▶ 马上切网页现场演示（约 60 秒）",
+        "1) 登录页 5 种角色 → 点 admin_zhu 登录\n"
+        "2) 环境监测：点湿度 150% 报错 3819 → 点 42.5℃ 触发火险\n"
+        "3) 灾害预警：看刚冒出来的火险预警和站内信\n"
+        "4) 安全审计：点「护林员跨区越权」弹 403 + 记审计",
+        body_size=10.6,
+    )
 
-    # Right column: Global E-R diagram (18 tables key-attribute overview)
     add_box(s3, 5.52, 1.56, 7.16, 5.24, fc=C_WHITE, ec=C_BORDER, rounded=True)
-    pic3 = s3.shapes.add_picture(str(DIAG_DIR / "fig_4_6_er_global.png"), Inches(5.64), Inches(1.68), width=Inches(6.92))
+    s3.shapes.add_picture(str(DIAG_DIR / "fig_4_6_er_global.png"), Inches(5.64), Inches(1.68), width=Inches(6.92))
     add_text(s3, 5.64, 6.26, 6.92, 0.44,
-             "图：智慧林草 18 表全局逻辑 E-R 关键属性总览（draw.io https://app.diagrams.net/ 遵循 IE 规范重绘，17 条主干联系零交叉）",
-             size=9.6, color=C_TEXT_MUTED, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, space_after=0)
+             "图：18 张表全局 E-R 总图（用 draw.io https://app.diagrams.net/ 按标准工程规范重绘）",
+             size=9.8, color=C_TEXT_MUTED, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, space_after=0)
 
-    add_notes(s3, "【第一棒 · 朱家纬，0:25-1:55】先用这页讲 30 秒核心设计：全局 E-R 用 sensor.device_id 唯一外键 1:1 特化消除设备重叠；监测表显式防 NULL 绕过，且正式入口对 INVALID 样本直接剔除不入主表仅记审计；预警按小时窗 1062 去重不阻高级别升级。接着切浏览器前端演示 60 秒：登录 → 湿度 150% 触发 3819 → 42.5℃ 触发火险预警 → 看站内信 → 安全攻防点护林员跨区越权弹 403 并刷出审计日志！演完交棒詹孜晨。")
+    add_notes(s3, "【第 1 棒 · 朱家纬，0:25-1:55，严格按左栏 ①→②→③ 聊完切网页】\n"
+                  "①先看合并总图：传感器其实就是设备的一种，把 sensor.device_id 设成唯一外键连到设备档案上做成 1 对 1，不用重复录台账；全库统一了区域编号，护林员会换防就单独拆了任期历史表。\n"
+                  "②拦脏数据+防空值：MySQL 的 CHECK 遇到空值会直接放行，我们把数值非空和量程写死了；正式入库遇到无效样本直接剔除、主表不加行、只记审计。\n"
+                  "③预警防刷屏+安全：一小时只报一次不轰炸，真升温触发更高级别照常报；密码加盐错 5 次锁 15 分钟、护林员只能改自己辖区。\n"
+                  "▶切网页演示（60s）：登录 admin_zhu → 环境监测点湿度 150% 报错 3819 → 点 42.5℃ 触发火险预警 → 灾害预警看站内信 → 安全审计点护林员跨区越权弹 403 刷审计！交棒詹孜晨。")
 
     # =========================================================================
-    # SLIDE 4: Speaker 2 (Zhan) — Resource/Stats, 3NF & Controlled Denorm + Frontend Cue
+    # SLIDE 4: Speaker 2 (Zhan) — Plain-Language 3NF & 3 Intentional Extra Columns
     # =========================================================================
     s4 = prs.slides.add_slide(blank)
     set_bg(s4, C_WHITE)
-    add_slide_header(s4, "03 · 逻辑设计与范式论证", "资源/统计业务、3NF 反例验证与受控反规范化", "第二棒 · 詹孜晨（组员）", 4)
+    add_slide_header(s4, "03 · 表怎么拆才合理", "林草资源、统计报表与 3NF 范式取舍", "第二棒 · 詹孜晨（组员）", 4)
 
-    # Left: 3NF counterexample & FK strategy
     add_box(s4, 0.65, 1.56, 5.85, 3.64, fc=C_SOFT_GRAY, ec=C_BORDER, rounded=True)
-    add_text(s4, 0.88, 1.72, 5.40, 0.36, "3NF 传递依赖反例（为何必须拆表）", size=15, bold=True, color=C_FOREST_DARK, space_after=0)
+    add_text(s4, 0.88, 1.72, 5.40, 0.36, "为什么要按 3NF 拆表？（举个反例）", size=15, bold=True, color=C_FOREST_DARK, space_after=0)
     add_text(s4, 0.88, 2.16, 5.40, 2.90,
-             "• 反例草稿：sensor(sensor_id, region_id, region_name, manager)\n"
-             "  存在传递依赖 sensor_id → region_id → region_name\n"
-             "• 异常实证：改区域名漏改一行即数据矛盾（更新异常）；\n"
-             "  未布传感器的新林区无法建档（插入异常）→ 必须拆分！\n"
-             "• 定稿结论：全库 18 表除右侧 3 处受控冗余外严格满足 3NF。\n"
-             "• 留痕保护：resource_change_log 外键 UPD/DEL RESTRICT\n"
-             "  + TRG3/TRG3b 全面禁止删改，确保审计证据链不可破坏。",
-             size=12.0, color=C_TEXT_DARK, line_spacing=1.34, space_after=3)
+             "• 反例：以前要是图省事，把区域名直接抄进传感器表\n"
+             "  就会出现传递依赖（传感器 → 区域编号 → 区域名）\n"
+             "• 出了啥问题：改区域名漏改一行数据就打架（更新异常）；\n"
+             "  没装传感器的新林区根本录不进去（插入异常）→ 必须拆！\n"
+             "• 拆完结果：全库除了右边 3 个故意多留的字段，全满足 3NF。\n"
+             "• 留痕保护：资源变动记录表外键禁止级联删 + 两个触发器，\n"
+             "  只能新增，谁都不能改也不能删。",
+             size=11.8, color=C_TEXT_DARK, line_spacing=1.34, space_after=3)
 
-    # Right: 3 controlled denormalizations
     add_box(s4, 6.78, 1.56, 5.90, 3.64, fc=C_SAGE_TINT, ec=C_BORDER, rounded=True)
-    add_text(s4, 7.00, 1.72, 5.46, 0.36, "全库 3 处受控反规范化（收益 · 强一致闭环）", size=15, bold=True, color=C_FOREST_DARK, space_after=0)
+    add_text(s4, 7.00, 1.72, 5.46, 0.36, "故意多留的 3 个字段（查得快，且有硬锁防错）", size=14.6, bold=True, color=C_FOREST_DARK, space_after=0)
     denorms = [
-        ("① env_monitor_data.monitor_type",
-         f"支撑单表量程 CHECK 与覆盖索引（提速 {q1['speedup']}x）；SP1/DAO 入库强制比对 sensor.monitor_type。"),
-        ("② forestry_resource.measure_unit",
-         "报表直出单位免转换；ck_res_unit 硬锁 TREE='株'、GRASSLAND='公顷'，零矛盾。"),
-        ("③ device_archive.current_status（配 status_updated_at）",
-         "看板直查档案免扫心跳大表；TRG4 与 SP4 按单调时间戳原子同步。"),
+        ("① 监测表留「监测类型 monitor_type」",
+         f"单表就能查量程、走覆盖索引快 {q1['speedup']} 倍；入库时强制核对类型一致。"),
+        ("② 资源表留「计量单位 measure_unit」",
+         "报表直出单位不用转换；CHECK 锁死树木='株'、草地='公顷'，绝不混算。"),
+        ("③ 设备表留「当前状态 current_status」",
+         "看板直接读设备表不用扫心跳大表；触发器和维修入口按最新时间自动同步。"),
     ]
     for idx, (dt, dd) in enumerate(denorms):
         y = 2.18 + idx * 0.96
         add_box(s4, 7.00, y, 5.46, 0.86, fc=C_WHITE, ec=C_BORDER, rounded=True)
-        add_text(s4, 7.16, y + 0.06, 5.14, 0.26, dt, size=11.6, bold=True, color=C_FOREST_MID, space_after=0)
-        add_text(s4, 7.16, y + 0.34, 5.14, 0.46, dd, size=10.4, color=C_TEXT_DARK, line_spacing=1.20, space_after=0)
+        add_text(s4, 7.16, y + 0.06, 5.14, 0.26, dt, size=11.5, bold=True, color=C_FOREST_MID, space_after=0)
+        add_text(s4, 7.16, y + 0.34, 5.14, 0.46, dd, size=10.3, color=C_TEXT_DARK, line_spacing=1.20, space_after=0)
 
-    # Bottom wide Live Demo Cue
     add_demo_cue(
         s4, 0.65, 5.42, 12.03, 1.38,
-        "▶ 马上切前端控制台演示（约 30 秒 · 重点命中任务书“演示不同角色视图差异”！）",
-        "1) 进「林草资源」：展示树木按株 / 草地按公顷、行锁增量更新与下方 TRG3 保护的只追加变动留痕\n"
-        "2) 进「报表与视图」：展示模板审核准入（TRG5）与 15 个 SQL 视图手机号脱敏\n"
-        "3) 点左下角「切换角色」切到公众用户 pub_zhou → 现场展示公开概览 vs 加锁内部视图点击弹 403 Forbidden！"
+        "▶ 马上切网页现场演示（约 30 秒 · 重点演示不同角色看到的视图差别！）",
+        "1) 进「林草资源」：看树木按株 / 草地按公顷、行锁改数量，以及下面只能新增不能删改的变动记录\n"
+        "2) 进「报表与视图」：看报表模板必须先审核才能生成，以及 15 个视图里手机号已经打星号脱敏\n"
+        "3) 点左下角「切换角色」换成公众账号 pub_zhou → 看公开概览能看、内部视图全加锁，点一下直接弹 403！",
+        body_size=10.8,
     )
 
-    add_notes(s4, "【第二棒 · 詹孜晨，1:55-2:50】报分工（主责资源管理+统计分析，4表35列、6视图、2过程4防删改触发器、6组等价SQL，复核陈奕夫），用25秒讲透 3NF 传递依赖反例和 3 处受控反规范化。接着切前端 30 秒：展示林草资源行锁与只追加留痕 → 报表模板审核与脱敏视图 → 现场切公众账号 pub_zhou 点加锁视图弹 403，直接兑现任务书“演示不同角色视图差异”要求！再切回 PPT P5-P6。")
+    add_notes(s4, "【第 2 棒 · 詹孜晨，1:55-2:50】老师好，我是詹孜晨，主要负责资源管理和统计分析两条线（4张表、6个视图、2个过程、4个防删改触发器、6组双写法SQL，复核了陈奕夫的设备模块）。\n"
+                  "左栏：拿早期把区域名抄进传感器表举反例，改名漏改数据就打架、空林区也录不进去，所以必须拆表；资源变动记录表设禁止级联删再加两个触发器，只能加不能改不能删。\n"
+                  "右栏：除右边这 3 个为了查得快故意多留的字段外全满足 3NF，而且这 3 个都有 CHECK 或触发器看着不会出错。\n"
+                  "▶切网页（30s）：林草资源看树=株/草=公顷和留痕 → 报表与视图看审核和脱敏 → 左下角切公众账号 pub_zhou，点加锁内部视图弹 403 演示角色视图差别！")
 
     # =========================================================================
-    # SLIDE 5: Speaker 2 (Zhan) — 3-Dimension Extension & 100x Capacity Roadmap
+    # SLIDE 5: Speaker 2 (Zhan) — Plain-Language 3-Dim Extension & Big Data Plan
     # =========================================================================
     s5 = prs.slides.add_slide(blank)
     set_bg(s5, C_WHITE)
-    add_slide_header(s5, "04 · 普适性扩展与容量演进", "3 维度场景迁移扩展与百倍容量 MySQL 8.0 落地路线", "第二棒 · 詹孜晨（组员）", 5)
+    add_slide_header(s5, "04 · 以后怎么扩容", "未来业务变大时的 3 个扩展方案与海量数据规划", "第二棒 · 詹孜晨（组员）", 5)
 
     exts = [
-        ("01", "管理主体扩展", "单林场 → 多层级",
-         "• 新增 sys_org 组织树表\n• 核心表补 org_id 租户归属\n• 支持市—区—管护站分级汇总\n• 租户隔离由服务层行级过滤承接"),
-        ("02", "生态对象扩展", "树/草 → 湿地/名木",
-         "• 采用「主表 + 子类型表」模式\n• 完整保留字段强类型与 CHECK\n• 明确否决高代价 EAV 动态属性表\n• 零破坏现有 3NF 与统计视图"),
-        ("03", "政策规则年度配置化", "低成本高价值",
-         "• alert_rule 增版本号与生效期\n• 指标阈值与审批流改为配置驱动\n• 年度政策调整零改代码平滑切换\n• 历史预警精准回溯当时生效规则"),
+        ("01", "管理变多级", "单一林场 → 多级单位",
+         "• 新增组织机构表 sys_org\n• 核心表加上所属机构编号\n• 支持市—区—管护站分级汇总\n• 后端按机构自动隔开数据"),
+        ("02", "对象变丰富", "树/草 → 湿地/古树名木",
+         "• 用「主表 + 子类型表」扩展\n• 保留强类型和数值范围检查\n• 不用会破坏约束的 EAV 万能表\n• 不影响现有统计视图"),
+        ("03", "规则按年变", "改配置不改代码",
+         "• 预警规则表加版本号和生效期\n• 每年政策调阈值只需改配置\n• 不用改代码、平滑切换新规则\n• 历史预警还能查回当时的标准"),
     ]
     for i, (num, et, esub, ed) in enumerate(exts):
         x = 0.65 + i * 4.10
@@ -382,26 +375,26 @@ def main():
 
     add_box(s5, 0.65, 5.06, 12.03, 1.74, fc=C_SAGE_TINT, ec=C_MOSS, rounded=True, line_pt=1.2)
     add_text(s5, 0.90, 5.20, 11.55, 0.34,
-             "百倍容量推演（200 测点分钟级 ≈ 1.05 亿条/年）与 MySQL 8.0 分区限制取舍",
+             "监测数据以后真上亿条了怎么办？（200 个测点每分钟采一次 ≈ 1.05 亿条/年）",
              size=14, bold=True, color=C_FOREST_DARK, space_after=0)
     add_text(s5, 0.90, 5.60, 11.55, 1.10,
-             "• 阶段一（超 5,000 万行触发，当前 219 行基线不启用）：采用独立历史冷归档表迁出 2 年前明细，完整保留外键约束、零侵入业务。\n"
-             "• 阶段二（若启用 MySQL 8.0 原生按月 RANGE 分区）：核对官方文档确认原生分区表不支持外键且主键须含分区键 collect_at，须先重构复合主键并由应用服务层承接外键引用校验。",
-             size=11.8, color=C_TEXT_DARK, line_spacing=1.35, space_after=3)
+             "• 第一步（超 5,000 万行时启用，现在测试库不启）：建一张独立的历史冷归档表，把 2 年前的旧数据定期搬过去，外键完好、业务不用改。\n"
+             "• 第二步（如果以后要上 MySQL 8.0 原生按月分区）：MySQL 官方规定分区表不支持外键、且主键必须带上时间列，得先改主键再把外键校验挪到代码里。",
+             size=11.6, color=C_TEXT_DARK, line_spacing=1.35, space_after=3)
 
-    add_notes(s5, "【第二棒 · 詹孜晨，2:50-3:00】扩展性方面，我们围绕多层级林场、湿地/名木子类型表（明确否决 EAV）和规则年度版本化做了 3 维度影响分析；面对亿级监测数据，核对 MySQL 8.0 原生分区不支持外键的限制，阶段一规划独立冷归档表。")
+    add_notes(s5, "【第 2 棒 · 詹孜晨，2:50-3:00】切回 PPT 简单说一下扩展：以后要是林场变多级、或者加湿地和名木、再或者政策阈值按年调，我们规划了组织表、子类型表和规则版本化，没用会破坏约束的 EAV 万能表；数据真上亿的话，因为 MySQL 8.0 原生分区不支持外键，第一步先用独立的冷归档表。")
 
     # =========================================================================
-    # SLIDE 6: Speaker 2 (Zhan) — MANDATORY "AI 使用说明" Slide
+    # SLIDE 6: Speaker 2 (Zhan) — MANDATORY "AI 使用说明" Slide (Plain Language)
     # =========================================================================
     s6 = prs.slides.add_slide(blank)
     set_bg(s6, C_WHITE)
-    add_slide_header(s6, "05 · AI 使用说明（任务书专页）", "有判断 · 有核验 · 有留痕：AI 协同与独立裁决复盘", "第二棒 · 詹孜晨（组员）", 6)
+    add_slide_header(s6, "05 · AI 使用说明（必讲专页）", "我们怎么用 AI、怎么验证、否决了什么", "第二棒 · 詹孜晨（组员）", 6)
 
     pills = [
-        ("全程留痕 · 14 条日志", "覆盖需求/概念/逻辑/物理/测试/扩展全 6 环节及两轮跨模型只读审计，纳入 Git 版本管理"),
-        ("实测核验 · 合规边界", "零上传密码与隐私；全部 SQL、约束、压测及恢复均经本地 MySQL 8.0.46 实测"),
-        ("独立裁决 · 否决 5 项", "人工重绘全章 6 张 E-R 图并留存 A-07 对照；果断否决 5 项破坏约束或越界的 AI 建议"),
+        ("14 条日志全留痕", "从需求、画图、建表、测试到扩展全过程记录，放进 Git 仓库随时可查"),
+        ("不传隐私 · 实测为准", "没传过密码和真实隐私；AI 给的每条建议都在本地 MySQL 跑通才算数"),
+        ("有判断 · 否决 5 项", "6 张 E-R 图全人工按标准重绘并留对照图；明确否决了 5 条坑人的建议"),
     ]
     for i, (pt_t, pt_d) in enumerate(pills):
         x = 0.65 + i * 4.10
@@ -409,74 +402,75 @@ def main():
         add_text(s6, x + 0.18, 1.66, 3.48, 0.30, pt_t, size=13, bold=True, color=C_FOREST_DARK, space_after=0)
         add_text(s6, x + 0.18, 2.00, 3.48, 0.68, pt_d, size=10.6, color=C_TEXT_DARK, line_spacing=1.24, space_after=0)
 
-    # Left: Most Valuable Discovery
     add_box(s6, 0.65, 2.96, 5.86, 3.82, fc=C_SOFT_GRAY, ec=C_MOSS, rounded=True, line_pt=1.5)
-    add_text(s6, 0.90, 3.12, 5.36, 0.38, "AI 帮我们发现的「最有价值的一个问题」", size=15, bold=True, color=C_FOREST_DARK, space_after=0)
+    add_text(s6, 0.90, 3.12, 5.36, 0.38, "AI 帮我们发现的「最有价值的问题」", size=15, bold=True, color=C_FOREST_DARK, space_after=0)
     add_text(s6, 0.90, 3.58, 5.36, 3.06,
-             "★ 需求与模型盲点：精准识破“传感器 vs 设备档案”实体重叠冲突与任务书遗漏建表的“公众异常反馈”实体（新增 public_feedback），推动确立 1:1 特化与任期历史表。\n\n"
-             "• 跨模型只读深度审计（日志 #13–#14）：主动揪出 MySQL CHECK 遇 NULL 三值逻辑放行、15 组 SQL 口径漂移、脚本改写源库与 TRG4 旧快照竞态等深层隐患，全组逐项闭环实测通过。",
+             "★ 补漏和拆冲突：帮我们发现任务书里其实漏建了「公众异常反馈」这张表，还指出了传感器与设备档案重叠、护林员换防覆盖旧人。\n\n"
+             "• 帮着查代码漏洞：后面做交叉复查时，揪出了 MySQL CHECK 遇到 NULL 会放行、脚本改写业务库、15 组 SQL 口径微差等挺隐蔽的坑，我们全修好重测了。",
              size=12.0, color=C_TEXT_DARK, line_spacing=1.38, space_after=4)
 
-    # Right: Most Dangerous Mistake & 5 Rejections
     add_box(s6, 6.82, 2.96, 5.86, 3.82, fc=C_RED_BG, ec=C_RED, rounded=True, line_pt=1.5)
-    add_text(s6, 7.06, 3.12, 5.38, 0.38, "AI 犯的「最危险的一个错误」与 5 项否决", size=15, bold=True, color=C_RED, space_after=0)
+    add_text(s6, 7.06, 3.12, 5.38, 0.38, "AI 犯的「最危险的错误」和 5 项否决", size=15, bold=True, color=C_RED, space_after=0)
     add_text(s6, 7.06, 3.58, 5.38, 3.06,
-             "★ 最危险错误：初稿在资源留痕表 resource_change_log 上配置 ON DELETE CASCADE——一旦误删资源主档将直接摧毁永久审计链！我们果断否决，改为 RESTRICT + TRG3/TRG3b 双防删改触发器。\n\n"
-             "• 其余 4 项否决：否决越界的“林权交易”模块、牺牲强约束的 EAV 动态表、固定供电设备误填电量，以及未重构主键外键直接套用原生 RANGE 分区与低基数单列索引。",
+             "★ 最危险错误：AI 初稿给资源变动记录表写了 ON DELETE CASCADE（级联删除）——删一条资源会把历史留痕全连带删光！我们立刻否决，改成 RESTRICT 加两个触发器防删改。\n\n"
+             "• 顺手否决的另外 4 条：无关的「林权交易」模块、破坏约束的 EAV 万能表、给固定设备乱填电池电量、没改主键就直接硬上原生分区。",
              size=12.0, color=C_TEXT_DARK, line_spacing=1.38, space_after=4)
 
-    add_notes(s6, "【第二棒 · 詹孜晨，3:00-3:25】最后汇报我们的 AI 使用情况：共 14 条可追溯日志，严守零上传密码隐私与本地 MySQL 实测核验。最有价值的是识破传感器/设备重叠并经跨模型审计抓出 NULL 绕过等深层漏洞；最危险的是否决了 AI 在留痕表加 CASCADE 的高危建议并改为 RESTRICT 加双触发器。下面交给陈奕夫展示设备运维、压测与灾备！")
+    add_notes(s6, "【第 2 棒 · 詹孜晨，3:00-3:25】最后说一下我们用 AI 的情况：全过程记了 14 条日志放在 Git 里，没传过密码和真实隐私，结论都在本地 MySQL 跑过才算数。\n"
+                  "最有用的一次，是 AI 帮我们发现传感器和设备重叠、补出了漏建的公众异常反馈表，后面代码复查还揪出了 CHECK 遇 NULL 放行这种很隐蔽的漏洞。\n"
+                  "最危险的一次，是 AI 一上来给资源变动记录表写了级联删除，删资源会把审计记录全删光，我们立马否决改成 RESTRICT 加双触发器防删改，也否决了林权交易、EAV、固定设备电量和直接原生分区。下面请陈奕夫讲设备、压测和测试恢复。")
 
     # =========================================================================
-    # SLIDE 7: Speaker 3 (Chen) — Device Ops, Feedback & Isolation + Frontend Cue
+    # SLIDE 7: Speaker 3 (Chen) — Plain-Language Device Ops & Isolation
     # =========================================================================
     s7 = prs.slides.add_slide(blank)
     set_bg(s7, C_WHITE)
-    add_slide_header(s7, "06 · 设备运维与隔离工程", "设备单调状态防乱序、公众反馈隔离与全链路零污染", "第三棒 · 陈奕夫（组员）", 7)
+    add_slide_header(s7, "06 · 设备运维与安全隔离", "防止旧心跳覆盖维修、公众反馈隔离与临时库测试", "第三棒 · 陈奕夫（组员）", 7)
 
-    # Left column: 3 engineering pillars + Frontend Cue
     pts_s7 = [
-        ("① 单调时间戳防乱序心跳（TRG4 + SP4）",
-         "device_archive 新增 status_updated_at；TRG4 以当前读条件 UPDATE 仅在心跳时间递增时刷新状态，迟到旧故障包绝不覆盖最新维修结果。"),
-        ("② 硬件规则硬校验与离线巡检",
-         "TRG4 拦截固定供电设备误填电量；ck_dm_time 拦截完工早于派单；应用层支持一键扫描超 2 小时无心跳设备自动标记离线。"),
-        ("③ 公众反馈隔离与全脚本零污染",
-         "普通公众仅可见本人提交反馈；全部建库、脏数据、压测、pytest 与恢复演练脚本均在独立临时库执行并自动清理，绝不污染源业务库。"),
+        ("① 防止迟到的旧故障覆盖最新维修",
+         "设备表多记一个「状态生效时间」；昨天迟到的故障心跳今天才传进来，触发器比一下时间发现更旧就忽略，不会把刚修好的正常状态改回故障。"),
+        ("② 硬件规则硬拦 + 2 小时离线巡检",
+         "固定供电设备如果乱填电池电量会被直接拦住；维护完工时间早于派单时间会报错；网页支持一键扫出超 2 小时没心跳的离线设备。"),
+        ("③ 公众反馈隐私 + 所有脚本不碰源库",
+         "普通公众登录只能看自己提的反馈；我写的所有压测、脏数据、pytest 和恢复脚本全在独立临时库跑完自动删，绝不弄乱真实业务库。"),
     ]
     for idx, (pt_t, pt_d) in enumerate(pts_s7):
         y = 1.56 + idx * 1.18
         add_box(s7, 0.65, y, 5.95, 1.06, fc=C_SOFT_GRAY, ec=C_BORDER, rounded=True)
-        add_text(s7, 0.84, y + 0.08, 5.58, 0.28, pt_t, size=12.5, bold=True, color=C_FOREST_DARK, space_after=0)
-        add_text(s7, 0.84, y + 0.38, 5.58, 0.62, pt_d, size=10.6, color=C_TEXT_DARK, line_spacing=1.22, space_after=0)
+        add_text(s7, 0.84, y + 0.07, 5.58, 0.28, pt_t, size=12.4, bold=True, color=C_FOREST_DARK, space_after=0)
+        add_text(s7, 0.84, y + 0.37, 5.58, 0.62, pt_d, size=10.5, color=C_TEXT_DARK, line_spacing=1.22, space_after=0)
 
     add_demo_cue(
         s7, 0.65, 5.18, 5.95, 1.62,
-        "▶ 马上切前端控制台演示（约 20 秒）",
-        "1) 进「设备与反馈」：展示设备健康台账与 status_updated_at 单调时间戳\n"
-        "2) 点右上角「执行 2 小时离线巡检」演示自动离线状态刷新\n"
-        "3) 下滑展示维保工单记录与公众异常反馈（按本人/辖区行级隔离）"
+        "▶ 马上切网页现场演示（约 20 秒）",
+        "1) 进「设备与反馈」：看每台设备的当前状态和生效时间\n"
+        "2) 点右上角「执行 2 小时离线巡检」演示自动标离线\n"
+        "3) 往下滑看维保工单记录，以及按个人隔离的公众反馈列表",
+        body_size=10.8,
     )
 
-    # Right column: Device Local E-R diagram
     add_box(s7, 6.84, 1.56, 5.84, 5.24, fc=C_WHITE, ec=C_BORDER, rounded=True)
     s7.shapes.add_picture(str(DIAG_DIR / "fig_4_4_er_dev.png"), Inches(6.98), Inches(1.76), width=Inches(5.56))
     add_text(s7, 6.98, 6.26, 5.56, 0.44,
-             "图：设备管理业务线局部 E-R 图（draw.io https://app.diagrams.net/ 全列物理建模）",
-             size=9.8, color=C_TEXT_MUTED, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, space_after=0)
+             "图：设备管理局部 E-R 图（设备台账 / 每小时心跳 / 维保工单三张表）",
+             size=10.0, color=C_TEXT_MUTED, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, space_after=0)
 
-    add_notes(s7, "【第三棒 · 陈奕夫，3:25-4:00】报分工（主责设备管理+公众反馈、隔离压测、测试与灾备，4表36列、3视图、复核朱家纬），15 秒讲清 status_updated_at 防迟到故障覆盖最新维修和全脚本隔离临时库设计；接着切前端 20 秒展示「设备与反馈」页、点一下 2 小时离线巡检与维保/公众反馈列表，再切回 PPT P8-P10 亮硬核压测与灾备数据！")
+    add_notes(s7, "【第 3 棒 · 陈奕夫，3:25-4:00】老师好，我是陈奕夫，主要负责设备管理、公众反馈和后面的 SQL 压测、测试与备份恢复（4张表、3个视图，复核了组长的环境预警模块）。\n"
+                  "设备这块最关键是加了状态生效时间，防止昨天迟到的故障心跳覆盖刚修好的正常状态，也拦住了固定设备填电量和完工早于派单；另外我写的测试、压测、恢复脚本全在独立临时库跑完自动删。\n"
+                  "▶切网页（20s）：看设备台账 → 点右上角「执行 2 小时离线巡检」→ 往下滑看维保工单和公众反馈。")
 
     # =========================================================================
-    # SLIDE 8: Speaker 3 (Chen) — Native SQL Benchmark Chart (Bench-Q1 & Bench-Q2)
+    # SLIDE 8: Speaker 3 (Chen) — Plain-Language SQL Benchmark Chart
     # =========================================================================
     s8 = prs.slides.add_slide(blank)
     set_bg(s8, C_WHITE)
-    add_slide_header(s8, "07 · SQL 优化实测证据", "隔离库 6 万监测 + 1 万预警 EXPLAIN ANALYZE 真实调优", "第三棒 · 陈奕夫（组员）", 8)
+    add_slide_header(s8, "07 · SQL 优化实测", "灌入 6 万监测 + 1 万预警数据，优化前后耗时实测", "第三棒 · 陈奕夫（组员）", 8)
 
     chart_data = CategoryChartData()
     chart_data.categories = [
-        f"Bench-Q1: 11天温度\n({bench_res['env_rows']:,}行, 4组一致)",
-        f"Bench-Q2: 预警Top20\n({bench_res['alert_rows']:,}行, 池{q2['matching_pool_rows']}行)",
+        f"温度聚合压测\n({bench_res['env_rows']:,}行)",
+        f"待处理预警Top20\n({bench_res['alert_rows']:,}行)",
     ]
     chart_data.add_series("优化前（ms）", (q1["before_ms"], q2["before_ms"]))
     chart_data.add_series("优化后（ms）", (q1["after_ms"], q2["after_ms"]))
@@ -485,23 +479,15 @@ def main():
     )
     chart = chart_shape.chart
     chart.has_title = True
-    chart.chart_title.text_frame.text = "隔离库 9 次交替运行中位数耗时对比（ms，越低越好）"
+    chart.chart_title.text_frame.text = "隔离库连跑 9 遍取中位数对比（毫秒，越低越快）"
     chart.chart_title.text_frame.paragraphs[0].font.name = FONT_CN
     chart.chart_title.text_frame.paragraphs[0].font.size = Pt(12.5)
     chart.chart_title.text_frame.paragraphs[0].font.bold = True
     chart.chart_title.text_frame.paragraphs[0].font.color.rgb = C_FOREST_DARK
     chart.category_axis.tick_labels.font.name = FONT_CN
-    chart.category_axis.tick_labels.font.size = Pt(11)
+    chart.category_axis.tick_labels.font.size = Pt(11.5)
     chart.value_axis.tick_labels.font.name = FONT_CN
     chart.value_axis.tick_labels.font.size = Pt(10.5)
-    chart.value_axis.minimum_scale = 0.0
-    chart.value_axis.maximum_scale = 240.0
-    chart.value_axis.major_unit = 40.0
-    chart.value_axis.has_major_gridlines = True
-    chart.value_axis.major_gridlines.format.line.color.rgb = C_BORDER
-    chart.value_axis.major_gridlines.format.line.width = Pt(0.75)
-    chart.category_axis.format.line.color.rgb = C_BORDER
-    chart.value_axis.format.line.color.rgb = C_BORDER
     chart.has_legend = True
     chart.legend.position = XL_LEGEND_POSITION.BOTTOM
     chart.legend.include_in_layout = False
@@ -511,57 +497,59 @@ def main():
         s.has_data_labels = True
         s.data_labels.show_value = True
         s.data_labels.font.name = FONT_CN
-        s.data_labels.font.size = Pt(11)
+        s.data_labels.font.size = Pt(11.5)
         s.data_labels.font.bold = True
 
     add_box(s8, 6.82, 1.62, 5.86, 2.12, fc=C_SOFT_GRAY, ec=C_BORDER, rounded=True)
-    add_text(s8, 7.06, 1.72, 5.38, 0.32, f"Bench-Q1 四组分解：覆盖索引 + CTE（加速 {q1['speedup']}x）",
-             size=12.8, bold=True, color=C_FOREST_DARK, space_after=0)
+    add_text(s8, 7.06, 1.72, 5.38, 0.32, f"温度查询的「反转」：快了 {q1['speedup']} 倍（Bench-Q1）",
+             size=13.0, bold=True, color=C_FOREST_DARK, space_after=0)
     add_text(s8, 7.06, 2.08, 5.38, 1.56,
-             f"• 无索引原 JOIN：{fac['no_idx_orig']} ms（实扫 60,020 行 + 临时表排序）\n"
-             f"• 仅改 CTE：{fac['no_idx_cte']} ms ｜ 仅建索引不改 SQL：反升至 {fac['with_idx_orig']} ms（回表！）\n"
-             f"• 覆盖索引 + CTE：{fac['with_idx_cte']} ms（Using index 零回表，实扫降 89.4% 至 6,336 行）",
-             size=11.0, color=C_TEXT_DARK, line_spacing=1.26, space_after=3)
+             f"• 优化前（无索引全表扫 6 万行）：{fac['no_idx_orig']} ms\n"
+             f"• 只建 5 列覆盖索引但没改 SQL：优化器反复回表，反而变慢到 {fac['with_idx_orig']} ms！\n"
+             f"• 覆盖索引 + CTE 先算完再连小表：降到 {fac['with_idx_cte']} ms（少扫 89% 且不回表）",
+             size=11.0, color=C_TEXT_DARK, line_spacing=1.28, space_after=3)
 
     add_box(s8, 6.82, 3.88, 5.86, 2.02, fc=C_SAGE_TINT, ec=C_BORDER, rounded=True)
-    add_text(s8, 7.06, 3.98, 5.38, 0.32, f"Bench-Q2 待处理预警 Top20 倒序扫描（加速 {q2['speedup']}x）",
-             size=12.8, bold=True, color=C_FOREST_DARK, space_after=0)
+    add_text(s8, 7.06, 3.98, 5.38, 0.32, f"待处理预警取前 20 条：快了 {q2['speedup']} 倍（Bench-Q2）",
+             size=13.0, bold=True, color=C_FOREST_DARK, space_after=0)
     add_text(s8, 7.06, 4.34, 5.38, 1.48,
-             f"• 互质造数保证 REG-F01 + PENDING 候选池 {q2['matching_pool_rows']} 行，稳定返回 Top20。\n"
-             f"• 优化前（单列 region_id）：实扫 1,254 行 + filesort（{q2['before_ms']} ms）。\n"
-             f"• 优化后（三列复合索引）：Backward index scan 逆序仅扫 20 行零排序（{q2['after_ms']} ms）。",
-             size=11.0, color=C_TEXT_DARK, line_spacing=1.26, space_after=3)
+             f"• 优化前（单列索引）：要扫 1,254 行再排序（filesort），耗时 {q2['before_ms']} ms。\n"
+             f"• 优化后（三列复合索引）：从队尾倒着扫 20 行直接结束、不用排序，降到 {q2['after_ms']} ms。\n"
+             f"• 前后返回的前 20 条结果完全一致，全程在临时库跑完不碰源库。",
+             size=11.0, color=C_TEXT_DARK, line_spacing=1.28, space_after=3)
 
     add_box(s8, 6.82, 6.04, 5.86, 0.70, fc=C_DEMO_BG, ec=C_MOSS, rounded=True, line_pt=1.0, radius=0.14)
     add_text(s8, 7.02, 6.10, 5.48, 0.58,
-             f"基线逐组补充：全库 15/15 组 A/B 等价 SQL 均已完成 {ab_runs} 次交替中位数实测（{ab_min_ms:.2f}–{ab_max_ms:.2f} ms，详见报告表 6-5）",
+             f"另外全库 15 组双写法查询也都实测了 {ab_runs} 次中位数耗时（{ab_min_ms:.2f}–{ab_max_ms:.2f} ms，详见报告表 6-5）",
              size=10.5, bold=True, color=C_FOREST_DARK, valign=MSO_ANCHOR.MIDDLE, line_spacing=1.22, space_after=0)
 
-    add_notes(s8, f"【第三棒 · 陈奕夫，4:00-4:25】先说明全库 15 组 A/B 等价 SQL 在基线库均已完成逐组 {ab_runs} 次中位数耗时实测（{ab_min_ms:.2f}–{ab_max_ms:.2f} ms，见表 6-5）；再指着柱状图讲万级压测的两个实证：Bench-Q1（60,020 行）单独加 5 列覆盖索引不改 SQL 反而变慢到 {fac['with_idx_orig']} ms，配合 CTE 预聚合才降到 {fac['with_idx_cte']} ms（提速 {q1['speedup']}x，零回表）；Bench-Q2 建三列复合索引倒序只扫 20 行消除排序，提速 {q2['speedup']}x。")
+    add_notes(s8, f"【第 3 棒 · 陈奕夫，4:00-4:25】隔离库灌了 6 万条监测和 1 万条预警，每查 9 遍取中位数。\n"
+                  f"左柱（温度查询反转）：无索引 {fac['no_idx_orig']}ms；一开始只建 5 列覆盖索引没改 SQL，优化器走小表驱动反复回表，反而变慢到 {fac['with_idx_orig']}ms！改成先用 CTE 在覆盖索引上算完再连小表，直接降到 {fac['with_idx_cte']}ms，快了 {q1['speedup']} 倍还不回表。\n"
+                  f"右柱（预警 Top20）：建三列复合索引后倒着扫 20 行消掉排序，从 {q2['before_ms']}ms 降到 {q2['after_ms']}ms，快了 {q2['speedup']} 倍。")
 
     # =========================================================================
-    # SLIDE 9: Speaker 3 (Chen) — Dirty Data, Pytest & Dual Recovery Drills
+    # SLIDE 9: Speaker 3 (Chen) — Plain-Language Testing & Backup Drills
     # =========================================================================
     s9 = prs.slides.add_slide(blank)
     set_bg(s9, C_WHITE)
-    add_slide_header(s9, "08 · 质量验证与灾备实测", f"{dirty_cnt} 组脏数据拦截 · {pt_pass}/{pt_tot} 单元+集成测试 · 全量与 PITR 双实测", "第三棒 · 陈奕夫（组员）", 9)
+    add_slide_header(s9, "08 · 质量测试与备份恢复", f"{dirty_cnt} 种脏数据拦截 · {pt_pass}/{pt_tot} 测试全绿 · 两次恢复演练", "第三棒 · 陈奕夫（组员）", 9)
 
-    add_text(s9, 0.65, 1.54, 7.35, 0.34, f"{dirty_cnt} 组脏数据实测拦截（100% 精确命中错误码与约束名）", size=13.5, bold=True, color=C_FOREST_MID, space_after=0)
+    add_text(s9, 0.65, 1.54, 7.35, 0.34, f"{dirty_cnt} 种错误数据实测拦截（全部精准命中对应的 MySQL 错误码）", size=13.2, bold=True, color=C_FOREST_MID, space_after=0)
     tbl_shape = s9.shapes.add_table(8, 3, Inches(0.65), Inches(1.94), Inches(7.35), Inches(4.82))
     t = tbl_shape.table
-    t.columns[0].width = Inches(3.05)
-    t.columns[1].width = Inches(2.25)
+    t.columns[0].width = Inches(3.10)
+    t.columns[1].width = Inches(2.20)
     t.columns[2].width = Inches(2.05)
-    for ci, htxt in enumerate(["脏数据攻击 / 异常场景", "触发约束 / 触发器", "MySQL 8.0.46 实测"]):
+    for ci, htxt in enumerate(["故意塞进去的错误数据", "拦住它的约束 / 触发器", "MySQL 实测结果"]):
         style_table_cell(t.cell(0, ci), htxt, size=10.8, bold=True, color=C_WHITE, bg=C_FOREST_DARK)
     dirty_brief = [
-        ("湿度 150.00% 超出量程", "ck_env_metric_range", "拒绝 (Error 3819)"),
-        ("预警引用不存在规则 RULE-999", "fk_alert_rule", "拒绝 (Error 1452)"),
-        ("维护完工早于派单时间", "ck_dm_time", "拒绝 (Error 3819)"),
-        ("树木错误使用“公顷”单位", "ck_res_unit", "拒绝 (Error 3819)"),
-        ("尝试删除资源变动留痕日志", "TRG3 prevent_delete", "拒绝 (Error 1644)"),
-        ("基于未审模板 TPL-010 登记报表", "TRG5 prevent_unapproved", "拒绝 (Error 1644)"),
-        ("数值型 HUMIDITY 传入 NULL", "ck_env_metric_range", "拒绝 (Error 3819)"),
+        ("湿度填 150%（超出 0–100%）", "量程检查 ck_env_metric_range", "拒绝 (Error 3819)"),
+        ("预警填不存在的规则 RULE-999", "外键约束 fk_alert_rule", "拒绝 (Error 1452)"),
+        ("维修完工时间早于派单时间", "时间检查 ck_dm_time", "拒绝 (Error 3819)"),
+        ("树木的单位误填成“公顷”", "单位检查 ck_res_unit", "拒绝 (Error 3819)"),
+        ("尝试删掉资源变动记录", "防删触发器 TRG3", "拒绝 (Error 1644)"),
+        ("拿没审核的模板去出报表", "模板准入触发器 TRG5", "拒绝 (Error 1644)"),
+        ("湿度数值故意传空值 NULL", "防空值检查 ck_env_metric_range", "拒绝 (Error 3819)"),
     ]
     for ri, row_d in enumerate(dirty_brief, 1):
         bg = C_WHITE if ri % 2 == 1 else C_SOFT_GRAY
@@ -570,24 +558,24 @@ def main():
             style_table_cell(t.cell(ri, ci), v, size=10.2, bold=(ci == 2), color=col, bg=bg)
 
     add_box(s9, 8.24, 1.94, 4.44, 2.28, fc=C_SAGE_TINT, ec=C_BORDER, rounded=True)
-    add_text(s9, 8.46, 2.06, 4.00, 0.32, "两层自动化测试与 SQL 等价实测", size=13.5, bold=True, color=C_FOREST_DARK, space_after=0)
+    add_text(s9, 8.46, 2.06, 4.00, 0.32, "20 项自动化测试全部通过", size=13.5, bold=True, color=C_FOREST_DARK, space_after=0)
     add_text(s9, 8.46, 2.44, 4.00, 1.66,
-             f"• 15/15 组 A/B 等价 + 逐组 {ab_runs} 次中位数耗时实测\n"
-             f"• pytest 全量：{pt_pass} / {pt_tot} PASSED ({pt_sec}s)\n"
-             f"  含 {u_pass} 项无库纯单元测试 + {i_pass} 项隔离库集成/工作流测试（覆盖哈希、RBAC、行锁与 CSV）",
-             size=10.8, color=C_TEXT_DARK, line_spacing=1.28, space_after=3)
+             f"• 15 组双写法查询结果全一致、都测了耗时\n"
+             f"• pytest 全量：{pt_pass} / {pt_tot} 全绿（{pt_sec} 秒）\n"
+             f"  含 {u_pass} 项不连数据库的纯单元测试 + {i_pass} 项隔离库集成测试",
+             size=11.0, color=C_TEXT_DARK, line_spacing=1.30, space_after=3)
 
     add_box(s9, 8.24, 4.40, 4.44, 2.36, fc=C_SOFT_GRAY, ec=C_BORDER, rounded=True)
-    add_text(s9, 8.46, 4.52, 4.00, 0.32, "双层灾备与 PITR 独立实测", size=13.5, bold=True, color=C_FOREST_DARK, space_after=0)
+    add_text(s9, 8.46, 4.52, 4.00, 0.32, "两次独立备份恢复演练", size=13.5, bold=True, color=C_FOREST_DARK, space_after=0)
     add_text(s9, 8.46, 4.90, 4.00, 1.76,
-             f"• 全量演练：{backup_res['restore_elapsed_seconds']}s 还原当前库 {backup_res['total_rows']} 行、6 过程 7 触发器与 18 表 SHA-256 一致\n"
-             f"• 双实例 PITR：校验 {pitr_res['verified_binlogs']} 份离线 binlog 按位点重放，保留截点前/剔除故障后，基线 18 表 {pitr_rows} 行完全一致",
+             f"• 全量快照恢复：{backup_res['restore_elapsed_seconds']} 秒还原 {backup_res['total_rows']} 行数据、6 过程 7 触发器，18 张表哈希全一致\n"
+             f"• 指定时点恢复（PITR）：重放 {pitr_res['verified_binlogs']} 份离线 binlog，精准还原故障前的 {pitr_rows} 行",
              size=10.8, color=C_TEXT_DARK, line_spacing=1.30, space_after=3)
 
-    add_notes(s9, f"【第三棒 · 陈奕夫，4:25-4:45】质量验证方面：7 组脏数据（含防 NULL 绕过）100% 精确拦截；15 组 SQL 等价并完成逐组 {ab_runs} 次中位数耗时实测；pytest 共 {pt_pass}/{pt_tot} 全绿（含 {u_pass} 项无库纯单元测试 + {i_pass} 项隔离库集成测试）；灾备完成了全量快照演练（{backup_res['restore_elapsed_seconds']}s 恢复 {backup_res['total_rows']} 行、18 表 SHA-256 一致）与双实例 PITR 指定时点恢复（2 份 binlog 还原基线 {pitr_rows} 行）两项独立实测。")
+    add_notes(s9, f"【第 3 棒 · 陈奕夫，4:25-4:45】测试和容灾也全在隔离库跑通了：左边 7 种脏数据（包括湿度 150%、数值传空值、删留痕、未审模板）100% 命中对应的 MySQL 错误码；右边 15 组双写法 SQL 全部等价并测了中位数耗时，pytest 跑了 {pt_pass} 项全绿（{u_pass} 项不连数据库的纯单元测试 + {i_pass} 项隔离库集成测试）；备份恢复跑了两次独立演练，全量快照 {backup_res['restore_elapsed_seconds']} 秒还原 {backup_res['total_rows']} 行且 18 张表哈希全一致，双实例重放 2 份离线 binlog 做指定时点恢复精准还原故障前的 {pitr_rows} 行。")
 
     # =========================================================================
-    # SLIDE 10: Dark Forest Closing — GitHub, 3 Meetings & Cross-Review
+    # SLIDE 10: Closing — Plain-Language Teamwork & Thank You
     # =========================================================================
     s10 = prs.slides.add_slide(blank)
     set_bg(s10, C_FOREST_DARK)
@@ -598,13 +586,13 @@ def main():
 
     add_text(s10, 1.0, 0.95, 11.33, 0.85, "感谢各位老师聆听！", size=44, bold=True,
              color=C_WHITE, align=PP_ALIGN.CENTER, space_after=0)
-    add_text(s10, 1.0, 1.92, 11.33, 0.48, "全过程规范协作 · 代码与实测一键复现 · 欢迎老师批评指正", size=18,
+    add_text(s10, 1.0, 1.92, 11.33, 0.48, "代码、图表与实测全已上传可复现 · 欢迎老师批评指正", size=18,
              color=RGBColor(0xB7, 0xE4, 0xC7), align=PP_ALIGN.CENTER, space_after=0)
 
     collab_cards = [
-        ("GitHub 全量版本留痕", "SQL / Python / Web / 6 份 draw.io 源文件 / 18 表数据字典与实测 JSON 全部入库，.env 与备份严格隔离"),
-        ("3 次真实小组讨论", "11/26 选题分工 · 11/30 审计整改 · 12/03 终审与 draw.io E-R 规范重绘（详见附录 B）"),
-        ("全员交叉复核闭环", "• 朱复核詹：RESTRICT + 单位强校验\n• 詹复核陈：防旧心跳 + 互质压测\n• 陈复核朱：1:1 特化 + 防 NULL 绕过"),
+        ("代码全在 GitHub 可复现", "SQL、Python、网页、6 份 .drawio 源图、18 表数据字典和实测结果全已入库，密码文件严格隔离"),
+        ("真实开了 3 次小组讨论", "11/26 定选题分工 · 11/30 查错整改 · 12/03 终审与 E-R 重绘（详见附录 B）"),
+        ("三个人互相复核查错", "朱查詹（留痕禁删 + 树草单位）· 詹查陈（防旧心跳 + 压测造数）· 陈查朱（1对1合并 + 防空值）"),
     ]
     for i, (ct, cd) in enumerate(collab_cards):
         x = 0.95 + i * 3.88
@@ -618,10 +606,15 @@ def main():
              "GitHub 仓库：https://github.com/WangYi1-1/MySQL-project",
              size=14, color=C_WHITE, align=PP_ALIGN.CENTER, line_spacing=1.50)
 
-    add_notes(s10, "【收尾 · 陈奕夫，4:45-5:00】最后展示我们的团队协作闭环：全套源码、18 表数据字典、6 份 E-R 源文件与 14 条 AI 日志均已规范提交 GitHub，历经 3 次讨论与全员交叉复核。感谢崔老师聆听，我们的汇报到此结束！")
+    add_notes(s10, "【第 3 棒 · 陈奕夫，4:45-5:00】最后总结一下，我们全套建表脚本、代码、网页、18 张表数据字典、6 份 E-R 源图和 14 条 AI 日志都传到了 GitHub，也开了 3 次讨论、做了全员交叉复核，随时可以一键复现。谢谢崔老师聆听，我们的汇报到此结束！")
 
-    prs.save(OUT_PPT)
-    print("Saved Defense PPT:", OUT_PPT)
+    try:
+        prs.save(OUT_PPT)
+        print("Saved Defense PPT:", OUT_PPT)
+    except PermissionError:
+        alt = OUT_PPT.with_name("智慧林草-答辩PPT_口语新版.pptx")
+        prs.save(alt)
+        print("LOCKED_ORIGINAL; Saved fallback:", alt)
 
 
 if __name__ == "__main__":
