@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智慧林草系统全局逻辑 E-R 模型</title>
+  <style>
+    html, body { margin: 0; background: #FFF; }
+    svg { display: block; width: 100%; height: auto; }
+    @page { size: A4 landscape; margin: 0; }
+    @media print { svg { max-height: 210mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1360" width="2200" height="1360" role="img" aria-labelledby="model-title model-summary">
+  <title id="model-title">智慧林草系统全局逻辑 E-R 模型</title>
+  <desc id="model-summary">按六个业务域分组的十八张实体卡片与十七条主干外键关系。其余十条跨模块人员外键在各实体卡片中标出。</desc>
+  <style>
+    text { fill: #22364A; font: 14px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+    .mono, .key, .table-name { font-family: Consolas, "Liberation Mono", monospace; }
+    .headline { font-size: 32px; font-weight: 700; fill: #20364B; }
+    .subtitle { font-size: 17px; fill: #52677B; }
+    .domain-frame { stroke-width: 1.5; stroke-dasharray: 7 6; }
+    .domain-title { font-size: 18px; font-weight: 700; fill: inherit; }
+    .entity-frame { fill: #FFFFFF; stroke: #415367; stroke-width: 1.45; }
+    .entity-title { font-size: 17px; font-weight: 700; fill: #20364B; }
+    .table-name { font-size: 15px; fill: #20364B; }
+    .key { font-size: 13px; font-weight: 700; fill: #36526D; }
+    .pk { font-weight: 700; text-decoration: underline; }
+    .divider { stroke: #8799AB; stroke-width: 1; }
+    .column { stroke: #D5DFE8; stroke-width: 1; }
+    .route, .marker { fill: none; stroke: #41576A; stroke-width: 1.5; stroke-linejoin: miter; }
+    .marker circle { fill: #FFFFFF; }
+    .annotation { fill: #FCFBF6; stroke: #B1A997; stroke-width: 1; }
+    .caption { font-size: 14px; font-weight: 700; }
+    .panel-frame { fill: #FBFCFE; stroke: #B1C1D1; stroke-width: 1.2; }
+    .panel-title { font-size: 17px; font-weight: 700; fill: #20364B; }
+  </style>
+  <rect width="2200" height="1360" fill="#FFFFFF" aria-hidden="true" />
+  <g id="heading">
+    <text x="44" y="66" class="headline" text-anchor="start">智慧林草系统｜全局逻辑 E-R 模型</text>
+    <text x="46" y="97" class="subtitle" text-anchor="start">18 张表 · 5 条业务线 + RBAC 安全底座</text>
+    <line x1="44" y1="113" x2="2156" y2="113" class="column" />
+  </g>
+  <g id="domain-0" class="domain" fill="#3A5875">
+    <rect x="44" y="134" width="1208" height="242" class="domain-frame" fill="#FBFCFE" rx="8" stroke="#B1C1D1" />
+    <text x="66" y="163" class="domain-title" text-anchor="start">域 0  公共安全与 RBAC</text>
+  </g>
+  <g id="domain-1" class="domain" fill="#2D567A">
+    <rect x="444" y="405" width="808" height="446" class="domain-frame" fill="#FAFCFF" rx="8" stroke="#A5BFDA" />
+    <text x="466" y="434" class="domain-title" text-anchor="start">域 1  环境监测</text>
+  </g>
+  <g id="domain-2" class="domain" fill="#804C3D">
+    <rect x="1370" y="134" width="786" height="520" class="domain-frame" fill="#FFFDFC" rx="8" stroke="#DBB8AC" />
+    <text x="1392" y="163" class="domain-title" text-anchor="start">域 2  灾害预警</text>
+  </g>
+  <g id="domain-3" class="domain" fill="#395D47">
+    <rect x="1370" y="689" width="786" height="266" class="domain-frame" fill="#FBFDFA" rx="8" stroke="#B2C8B4" />
+    <text x="1392" y="718" class="domain-title" text-anchor="start">域 3  资源管理</text>
+  </g>
+  <g id="domain-4" class="domain" fill="#34605E">
+    <rect x="444" y="883" width="808" height="437" class="domain-frame" fill="#FAFDFD" rx="8" stroke="#AAC8C5" />
+    <text x="466" y="912" class="domain-title" text-anchor="start">域 4  设备管理</text>
+  </g>
+  <g id="domain-5" class="domain" fill="#5A4874">
+    <rect x="44" y="438" width="352" height="809" class="domain-frame" fill="#FCFBFE" rx="8" stroke="#C5B8D6" />
+    <text x="66" y="467" class="domain-title" text-anchor="start">域 5  统计分析与公众服务</text>
+  </g>
+  <g id="relationships">
+    <g id="edge-role" class="relationship" data-fk="fk_user_role" data-source="sys_role" data-target="sys_user" data-column="role_id">
+      <polyline points="370,268 470,268" class="route" />
+      <g class="marker" transform="matrix(1 0 0 1 370 268)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(-1 0 0 -1 470 268)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-role" class="relationship-label">
+        <rect x="378" y="236" width="84" height="24" class="annotation" rx="2" />
+        <text x="420.0" y="253" class="caption" text-anchor="middle">分配角色</text>
+      </g>
+    </g>
+    <g id="edge-audit" class="relationship" data-fk="fk_audit_user" data-source="sys_user" data-target="sys_audit_log" data-column="user_id">
+      <polyline points="770,268 870,268" class="route" />
+      <g class="marker" transform="matrix(1 0 0 1 770 268)" data-marker="01"><path d="M 6 -6 V 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g class="marker" transform="matrix(-1 0 0 -1 870 268)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-audit" class="relationship-label">
+        <rect x="778" y="236" width="84" height="24" class="annotation" rx="2" />
+        <text x="820.0" y="253" class="caption" text-anchor="middle">审计留痕</text>
+      </g>
+    </g>
+    <g id="edge-tenure" class="relationship" data-fk="fk_tenure_region" data-source="forest_region" data-target="region_manager_tenure" data-column="region_id">
+      <polyline points="870,520 770,520" class="route" />
+      <g class="marker" transform="matrix(-1 0 0 -1 870 520)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(1 0 0 1 770 520)" data-marker="1n"><path d="M 1 -6 L 12 0 L 1 6 M 18 -6 V 6" /></g>
+      <g id="label-tenure" class="relationship-label">
+        <rect x="778" y="488" width="84" height="24" class="annotation" rx="2" />
+        <text x="820.0" y="505" class="caption" text-anchor="middle">任期追溯</text>
+      </g>
+    </g>
+    <g id="edge-deploy" class="relationship" data-fk="fk_sensor_region" data-source="forest_region" data-target="sensor" data-column="region_id">
+      <polyline points="1020,596 1020,665" class="route" />
+      <g class="marker" transform="matrix(0 1 -1 0 1020 596)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(0 -1 1 0 1020 665)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-deploy" class="relationship-label">
+        <rect x="1031" y="617" width="56" height="24" class="annotation" rx="2" />
+        <text x="1059.0" y="634" class="caption" text-anchor="middle">部署</text>
+      </g>
+    </g>
+    <g id="edge-specialize" class="relationship" data-fk="fk_sensor_device" data-source="device_archive" data-target="sensor" data-column="device_id">
+      <polyline points="1020,913 1020,833" class="route" />
+      <g class="marker" transform="matrix(0 -1 1 0 1020 913)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(0 1 -1 0 1020 833)" data-marker="01"><path d="M 6 -6 V 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-specialize" class="relationship-label">
+        <rect x="1031" y="855" width="112" height="24" class="annotation" rx="2" />
+        <text x="1087.0" y="872" class="caption" text-anchor="middle">1:1 ISA 特化</text>
+      </g>
+    </g>
+    <g id="edge-collect" class="relationship" data-fk="fk_env_sensor" data-source="sensor" data-target="env_monitor_data" data-column="sensor_id">
+      <polyline points="870,738 770,738" class="route" />
+      <g class="marker" transform="matrix(-1 0 0 -1 870 738)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(1 0 0 1 770 738)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-collect" class="relationship-label">
+        <rect x="792" y="706" width="56" height="24" class="annotation" rx="2" />
+        <text x="820.0" y="723" class="caption" text-anchor="middle">采集</text>
+      </g>
+    </g>
+    <g id="edge-trigger" class="relationship" data-fk="fk_alert_rule" data-source="alert_rule" data-target="alert_record" data-column="rule_id">
+      <polyline points="1828,281 1768,281 1768,466 1700,466" class="route" />
+      <g class="marker" transform="matrix(-1 0 0 -1 1828 281)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(1 0 0 1 1700 466)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-trigger" class="relationship-label">
+        <rect x="1740" y="249" width="56" height="24" class="annotation" rx="2" />
+        <text x="1768.0" y="266" class="caption" text-anchor="middle">触发</text>
+      </g>
+    </g>
+    <g id="edge-occur" class="relationship" data-fk="fk_alert_region" data-source="forest_region" data-target="alert_record" data-column="region_id">
+      <polyline points="1170,491 1400,491" class="route" />
+      <g class="marker" transform="matrix(1 0 0 1 1170 491)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(-1 0 0 -1 1400 491)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-occur" class="relationship-label">
+        <rect x="1258" y="459" width="104" height="24" class="annotation" rx="2" />
+        <text x="1310.0" y="476" class="caption" text-anchor="middle">发生于</text>
+      </g>
+    </g>
+    <g id="edge-upgrade" class="relationship" data-fk="fk_alert_parent" data-source="alert_record" data-target="alert_record" data-column="parent_alert_id">
+      <polyline points="1470,436 1470,390 1625,390 1625,436" class="route" />
+      <g class="marker" transform="matrix(0 -1 1 0 1470 436)" data-marker="01"><path d="M 6 -6 V 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g class="marker" transform="matrix(0 -1 1 0 1625 436)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-upgrade" class="relationship-label">
+        <rect x="1499" y="358" width="98" height="24" class="annotation" rx="2" />
+        <text x="1548.0" y="375" class="caption" text-anchor="middle">升级自关联</text>
+      </g>
+    </g>
+    <g id="edge-notify" class="relationship" data-fk="fk_notify_alert" data-source="alert_record" data-target="alert_notification" data-column="alert_id">
+      <polyline points="1700,550 1828,550" class="route" />
+      <g class="marker" transform="matrix(1 0 0 1 1700 550)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(-1 0 0 -1 1828 550)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-notify" class="relationship-label">
+        <rect x="1719" y="518" width="90" height="24" class="annotation" rx="2" />
+        <text x="1764.0" y="535" class="caption" text-anchor="middle">发送通知</text>
+      </g>
+    </g>
+    <g id="edge-resource" class="relationship" data-fk="fk_res_region" data-source="forest_region" data-target="forestry_resource" data-column="region_id">
+      <polyline points="1170,526 1322,526 1322,805 1400,805" class="route" />
+      <g class="marker" transform="matrix(1 0 0 1 1170 526)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(-1 0 0 -1 1400 805)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-resource" class="relationship-label">
+        <rect x="1190" y="535" width="58" height="24" class="annotation" rx="2" />
+        <text x="1219.0" y="552" class="caption" text-anchor="middle">分布于</text>
+      </g>
+    </g>
+    <g id="edge-change" class="relationship" data-fk="fk_rc_res_history" data-source="forestry_resource" data-target="resource_change_log" data-column="resource_id">
+      <polyline points="1700,826 1828,826" class="route" />
+      <g class="marker" transform="matrix(1 0 0 1 1700 826)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(-1 0 0 -1 1828 826)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-change" class="relationship-label">
+        <rect x="1719" y="794" width="90" height="24" class="annotation" rx="2" />
+        <text x="1764.0" y="811" class="caption" text-anchor="middle">变动留痕</text>
+      </g>
+    </g>
+    <g id="edge-install" class="relationship" data-fk="fk_dev_region" data-source="forest_region" data-target="device_archive" data-column="region_id">
+      <polyline points="1170,566 1280,566 1280,971 1170,971" class="route" />
+      <g class="marker" transform="matrix(1 0 0 1 1170 566)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(1 0 0 1 1170 971)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-install" class="relationship-label">
+        <rect x="1180" y="939" width="66" height="24" class="annotation" rx="2" />
+        <text x="1213.0" y="956" class="caption" text-anchor="middle">安装于</text>
+      </g>
+    </g>
+    <g id="edge-status" class="relationship" data-fk="fk_ds_device" data-source="device_archive" data-target="device_status_data" data-column="device_id">
+      <polyline points="870,1020 770,1020" class="route" />
+      <g class="marker" transform="matrix(-1 0 0 -1 870 1020)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(1 0 0 1 770 1020)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-status" class="relationship-label">
+        <rect x="778" y="988" width="84" height="24" class="annotation" rx="2" />
+        <text x="820.0" y="1005" class="caption" text-anchor="middle">小时上报</text>
+      </g>
+    </g>
+    <g id="edge-maintain" class="relationship" data-fk="fk_dm_device" data-source="device_archive" data-target="device_maintenance" data-column="device_id">
+      <polyline points="1020,1064 1020,1136" class="route" />
+      <g class="marker" transform="matrix(0 1 -1 0 1020 1064)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(0 -1 1 0 1020 1136)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-maintain" class="relationship-label">
+        <rect x="1031" y="1088" width="84" height="24" class="annotation" rx="2" />
+        <text x="1073.0" y="1105" class="caption" text-anchor="middle">维护留痕</text>
+      </g>
+    </g>
+    <g id="edge-feedback" class="relationship" data-fk="fk_fb_region" data-source="forest_region" data-target="public_feedback" data-column="region_id">
+      <polyline points="912,596 912,620 370,620" class="route" />
+      <g class="marker" transform="matrix(0 1 -1 0 912 596)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(1 0 0 1 370 620)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-feedback" class="relationship-label">
+        <rect x="550" y="627" width="84" height="24" class="annotation" rx="2" />
+        <text x="592.0" y="644" class="caption" text-anchor="middle">关联区域</text>
+      </g>
+    </g>
+    <g id="edge-report" class="relationship" data-fk="fk_rep_template" data-source="report_template" data-target="generated_report" data-column="template_id">
+      <polyline points="220,943 220,1035" class="route" />
+      <g class="marker" transform="matrix(0 1 -1 0 220 943)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+      <g class="marker" transform="matrix(0 -1 1 0 220 1035)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+      <g id="label-report" class="relationship-label">
+        <rect x="231" y="977" width="84" height="24" class="annotation" rx="2" />
+        <text x="273.0" y="994" class="caption" text-anchor="middle">周期生成</text>
+      </g>
+    </g>
+  </g>
+  <g id="sys_role" class="entity" data-domain="0">
+    <rect x="70" y="188" width="300" height="134" class="entity-frame" />
+    <rect x="70.75" y="188.75" width="298.5" height="44.25" class="" fill="#E8EFF7" />
+    <text x="220.0" y="207" class="entity-title" text-anchor="middle">系统角色</text>
+    <text x="220.0" y="225" class="table-name" text-anchor="middle">sys_role</text>
+    <line x1="70" y1="233" x2="370" y2="233" class="divider" />
+    <line x1="282" y1="233" x2="282" y2="322" class="column" />
+    <line x1="70" y1="250" x2="370" y2="250" class="divider" />
+    <g class="field" data-column="role_id" data-keys="PK">
+      <title>角色编号（代理主键）&#10;sys_role.role_id  BIGINT       NOT NULL AUTO_INCREMENT</title>
+      <text x="83" y="246" class="mono pk" text-anchor="start">role_id</text>
+      <text x="357" y="246" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="role_code" data-keys="UK">
+      <title>角色编码：ADMIN/DATA_ADMIN/RANGER/PUBLIC/SUPERVISOR&#10;sys_role.role_code  VARCHAR(32)  NOT NULL&#10;uk_role_code (role_code)</title>
+      <text x="83" y="263" class="mono" text-anchor="start">role_code</text>
+      <text x="357" y="263" class="key" text-anchor="end">UK</text>
+    </g>
+    <g class="field" data-column="role_name" data-keys="UK">
+      <title>角色中文名称&#10;sys_role.role_name  VARCHAR(50)  NOT NULL&#10;uk_role_name (role_name)</title>
+      <text x="83" y="280" class="mono" text-anchor="start">role_name</text>
+      <text x="357" y="280" class="key" text-anchor="end">UK</text>
+    </g>
+    <g class="field" data-column="description" data-keys="">
+      <title>角色职责描述&#10;sys_role.description  VARCHAR(200) DEFAULT NULL</title>
+      <text x="83" y="297" class="mono" text-anchor="start">description</text>
+    </g>
+    <g class="field" data-column="created_at" data-keys="">
+      <title>创建时间&#10;sys_role.created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP</title>
+      <text x="83" y="314" class="mono" text-anchor="start">created_at</text>
+    </g>
+  </g>
+  <g id="sys_user" class="entity" data-domain="0">
+    <rect x="470" y="188" width="300" height="168" class="entity-frame" />
+    <rect x="470.75" y="188.75" width="298.5" height="44.25" class="" fill="#E8EFF7" />
+    <text x="620.0" y="207" class="entity-title" text-anchor="middle">系统用户</text>
+    <text x="620.0" y="225" class="table-name" text-anchor="middle">sys_user</text>
+    <line x1="470" y1="233" x2="770" y2="233" class="divider" />
+    <line x1="682" y1="233" x2="682" y2="356" class="column" />
+    <line x1="470" y1="250" x2="770" y2="250" class="divider" />
+    <g class="field" data-column="user_id" data-keys="PK">
+      <title>用户编号&#10;sys_user.user_id  BIGINT       NOT NULL AUTO_INCREMENT</title>
+      <text x="483" y="246" class="mono pk" text-anchor="start">user_id</text>
+      <text x="757" y="246" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="role_id" data-keys="FK">
+      <title>所属角色编号（外码）&#10;sys_user.role_id  BIGINT       NOT NULL&#10;fk_user_role → sys_role.role_id</title>
+      <text x="483" y="263" class="mono" text-anchor="start">role_id</text>
+      <text x="757" y="263" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="username" data-keys="UK">
+      <title>登录账号&#10;sys_user.username  VARCHAR(50)  NOT NULL&#10;uk_user_username (username)</title>
+      <text x="483" y="280" class="mono" text-anchor="start">username</text>
+      <text x="757" y="280" class="key" text-anchor="end">UK</text>
+    </g>
+    <g class="field" data-column="phone" data-keys="UK">
+      <title>联系电话&#10;sys_user.phone  VARCHAR(20)  NOT NULL&#10;uk_user_phone (phone)</title>
+      <text x="483" y="297" class="mono" text-anchor="start">phone</text>
+      <text x="757" y="297" class="key" text-anchor="end">UK</text>
+    </g>
+    <g class="field" data-column="real_name" data-keys="">
+      <title>真实姓名&#10;sys_user.real_name  VARCHAR(50)  NOT NULL</title>
+      <text x="483" y="314" class="mono" text-anchor="start">real_name</text>
+    </g>
+    <g class="field" data-column="is_active" data-keys="">
+      <title>账号是否启用：1启用/0停用&#10;sys_user.is_active  TINYINT(1)   NOT NULL DEFAULT 1</title>
+      <text x="483" y="331" class="mono" text-anchor="start">is_active</text>
+    </g>
+    <g class="field" data-column="locked_until_at" data-keys="">
+      <title>账号锁定截止时间&#10;sys_user.locked_until_at  DATETIME     DEFAULT NULL</title>
+      <text x="483" y="348" class="mono" text-anchor="start">locked_until_at</text>
+    </g>
+  </g>
+  <g id="sys_audit_log" class="entity" data-domain="0">
+    <rect x="870" y="188" width="300" height="151" class="entity-frame" />
+    <rect x="870.75" y="188.75" width="298.5" height="44.25" class="" fill="#E8EFF7" />
+    <text x="1020.0" y="207" class="entity-title" text-anchor="middle">安全审计日志</text>
+    <text x="1020.0" y="225" class="table-name" text-anchor="middle">sys_audit_log</text>
+    <line x1="870" y1="233" x2="1170" y2="233" class="divider" />
+    <line x1="1082" y1="233" x2="1082" y2="339" class="column" />
+    <line x1="870" y1="250" x2="1170" y2="250" class="divider" />
+    <g class="field" data-column="audit_id" data-keys="PK">
+      <title>审计日志编号&#10;sys_audit_log.audit_id  BIGINT       NOT NULL AUTO_INCREMENT</title>
+      <text x="883" y="246" class="mono pk" text-anchor="start">audit_id</text>
+      <text x="1157" y="246" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="user_id" data-keys="FK">
+      <title>操作人编号（系统任务可空）&#10;sys_audit_log.user_id  BIGINT       DEFAULT NULL&#10;fk_audit_user → sys_user.user_id</title>
+      <text x="883" y="263" class="mono" text-anchor="start">user_id</text>
+      <text x="1157" y="263" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="action_type" data-keys="">
+      <title>事件类型：LOGIN_SUCCESS/LOGIN_FAIL/LOCKED/ACCESS_DENIED/DML_CHANGE/FAULT_ALERT/INVALID_DATA/BACKUP&#10;sys_audit_log.action_type  VARCHAR(32)  NOT NULL</title>
+      <text x="883" y="280" class="mono" text-anchor="start">action_type</text>
+    </g>
+    <g class="field" data-column="target_table" data-keys="">
+      <title>涉及数据表名&#10;sys_audit_log.target_table  VARCHAR(64)  DEFAULT NULL</title>
+      <text x="883" y="297" class="mono" text-anchor="start">target_table</text>
+    </g>
+    <g class="field" data-column="target_pk" data-keys="">
+      <title>涉及记录主键值&#10;sys_audit_log.target_pk  VARCHAR(64)  DEFAULT NULL</title>
+      <text x="883" y="314" class="mono" text-anchor="start">target_pk</text>
+    </g>
+    <g class="field" data-column="created_at" data-keys="">
+      <title>记录时间&#10;sys_audit_log.created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP</title>
+      <text x="883" y="331" class="mono" text-anchor="start">created_at</text>
+    </g>
+  </g>
+  <g id="forest_region" class="entity" data-domain="1">
+    <rect x="870" y="445" width="300" height="151" class="entity-frame" />
+    <rect x="870.75" y="445.75" width="298.5" height="44.25" class="" fill="#E6F0FA" />
+    <text x="1020.0" y="464" class="entity-title" text-anchor="middle">林草区域</text>
+    <text x="1020.0" y="482" class="table-name" text-anchor="middle">forest_region</text>
+    <line x1="870" y1="490" x2="1170" y2="490" class="divider" />
+    <line x1="1082" y1="490" x2="1082" y2="596" class="column" />
+    <line x1="870" y1="507" x2="1170" y2="507" class="divider" />
+    <g class="field" data-column="region_id" data-keys="PK">
+      <title>区域编号（如REG-F01）&#10;forest_region.region_id  VARCHAR(32)   NOT NULL</title>
+      <text x="883" y="503" class="mono pk" text-anchor="start">region_id</text>
+      <text x="1157" y="503" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="region_name" data-keys="UK">
+      <title>区域名称&#10;forest_region.region_name  VARCHAR(100)  NOT NULL&#10;uk_region_name (region_name)</title>
+      <text x="883" y="520" class="mono" text-anchor="start">region_name</text>
+      <text x="1157" y="520" class="key" text-anchor="end">UK</text>
+    </g>
+    <g class="field" data-column="manager_user_id" data-keys="FK">
+      <title>当前负责人ID（区域护林员）&#10;forest_region.manager_user_id  BIGINT        NOT NULL&#10;fk_region_mgr → sys_user.user_id</title>
+      <text x="883" y="537" class="mono" text-anchor="start">manager_user_id</text>
+      <text x="1157" y="537" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="region_type" data-keys="">
+      <title>区域类型：FOREST森林/GRASSLAND草地&#10;forest_region.region_type  VARCHAR(16)   NOT NULL</title>
+      <text x="883" y="554" class="mono" text-anchor="start">region_type</text>
+    </g>
+    <g class="field" data-column="area_hectares" data-keys="">
+      <title>区域面积（公顷）&#10;forest_region.area_hectares  DECIMAL(10,2) NOT NULL</title>
+      <text x="883" y="571" class="mono" text-anchor="start">area_hectares</text>
+    </g>
+    <g class="field" data-column="is_public_env" data-keys="">
+      <title>是否公开该区域非涉密环境日汇总&#10;forest_region.is_public_env  TINYINT(1)    NOT NULL DEFAULT 0</title>
+      <text x="883" y="588" class="mono" text-anchor="start">is_public_env</text>
+    </g>
+  </g>
+  <g id="region_manager_tenure" class="entity" data-domain="1">
+    <rect x="470" y="445" width="300" height="151" class="entity-frame" />
+    <rect x="470.75" y="445.75" width="298.5" height="44.25" class="" fill="#E6F0FA" />
+    <text x="620.0" y="464" class="entity-title" text-anchor="middle">任期历史</text>
+    <text x="620.0" y="482" class="table-name" text-anchor="middle">region_manager_tenure</text>
+    <line x1="470" y1="490" x2="770" y2="490" class="divider" />
+    <line x1="682" y1="490" x2="682" y2="596" class="column" />
+    <line x1="470" y1="507" x2="770" y2="507" class="divider" />
+    <g class="field" data-column="tenure_id" data-keys="PK">
+      <title>任期记录编号&#10;region_manager_tenure.tenure_id  BIGINT      NOT NULL AUTO_INCREMENT</title>
+      <text x="483" y="503" class="mono pk" text-anchor="start">tenure_id</text>
+      <text x="757" y="503" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="region_id" data-keys="FK / UK1">
+      <title>区域编号&#10;region_manager_tenure.region_id  VARCHAR(32) NOT NULL&#10;fk_tenure_region → forest_region.region_id&#10;uk_tenure_region_user_start (region_id, user_id, start_date)</title>
+      <text x="483" y="520" class="mono" text-anchor="start">region_id</text>
+      <text x="757" y="520" class="key" text-anchor="end">FK / UK1</text>
+    </g>
+    <g class="field" data-column="user_id" data-keys="FK / UK1">
+      <title>护林员用户ID&#10;region_manager_tenure.user_id  BIGINT      NOT NULL&#10;fk_tenure_user → sys_user.user_id&#10;uk_tenure_region_user_start (region_id, user_id, start_date)</title>
+      <text x="483" y="537" class="mono" text-anchor="start">user_id</text>
+      <text x="757" y="537" class="key" text-anchor="end">FK / UK1</text>
+    </g>
+    <g class="field" data-column="start_date" data-keys="UK1">
+      <title>任职开始日期&#10;region_manager_tenure.start_date  DATE        NOT NULL&#10;uk_tenure_region_user_start (region_id, user_id, start_date)</title>
+      <text x="483" y="554" class="mono" text-anchor="start">start_date</text>
+      <text x="757" y="554" class="key" text-anchor="end">UK1</text>
+    </g>
+    <g class="field" data-column="end_date" data-keys="">
+      <title>任职结束日期（在任为NULL）&#10;region_manager_tenure.end_date  DATE        DEFAULT NULL</title>
+      <text x="483" y="571" class="mono" text-anchor="start">end_date</text>
+    </g>
+    <g class="field" data-column="is_current" data-keys="">
+      <title>是否当前在任：1是/0否&#10;region_manager_tenure.is_current  TINYINT(1)  NOT NULL DEFAULT 1</title>
+      <text x="483" y="588" class="mono" text-anchor="start">is_current</text>
+    </g>
+  </g>
+  <g id="sensor" class="entity" data-domain="1">
+    <rect x="870" y="665" width="300" height="168" class="entity-frame" />
+    <rect x="870.75" y="665.75" width="298.5" height="44.25" class="" fill="#E6F0FA" />
+    <text x="1020.0" y="684" class="entity-title" text-anchor="middle">传感器</text>
+    <text x="1020.0" y="702" class="table-name" text-anchor="middle">sensor</text>
+    <line x1="870" y1="710" x2="1170" y2="710" class="divider" />
+    <line x1="1082" y1="710" x2="1082" y2="833" class="column" />
+    <line x1="870" y1="727" x2="1170" y2="727" class="divider" />
+    <g class="field" data-column="sensor_id" data-keys="PK">
+      <title>传感器编号&#10;sensor.sensor_id  VARCHAR(32) NOT NULL</title>
+      <text x="883" y="723" class="mono pk" text-anchor="start">sensor_id</text>
+      <text x="1157" y="723" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="device_id" data-keys="FK / UK">
+      <title>对应设备档案编号（1:1特化外键）&#10;sensor.device_id  VARCHAR(32) NOT NULL&#10;fk_sensor_device → device_archive.device_id&#10;uk_sensor_device (device_id)</title>
+      <text x="883" y="740" class="mono" text-anchor="start">device_id</text>
+      <text x="1157" y="740" class="key" text-anchor="end">FK / UK</text>
+    </g>
+    <g class="field" data-column="region_id" data-keys="FK">
+      <title>唯一部署区域编号&#10;sensor.region_id  VARCHAR(32) NOT NULL&#10;fk_sensor_region → forest_region.region_id</title>
+      <text x="883" y="757" class="mono" text-anchor="start">region_id</text>
+      <text x="1157" y="757" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="device_model" data-keys="">
+      <title>传感器型号&#10;sensor.device_model  VARCHAR(64) NOT NULL</title>
+      <text x="883" y="774" class="mono" text-anchor="start">device_model</text>
+    </g>
+    <g class="field" data-column="monitor_type" data-keys="">
+      <title>监测类型：TEMP/HUMIDITY/IMAGE/SMOKE/WIND&#10;sensor.monitor_type  VARCHAR(16) NOT NULL</title>
+      <text x="883" y="791" class="mono" text-anchor="start">monitor_type</text>
+    </g>
+    <g class="field" data-column="comm_protocol" data-keys="">
+      <title>通信协议：LoRa/NB-IoT/MQTT/4G&#10;sensor.comm_protocol  VARCHAR(32) NOT NULL</title>
+      <text x="883" y="808" class="mono" text-anchor="start">comm_protocol</text>
+    </g>
+    <g class="field" data-column="is_enabled" data-keys="">
+      <title>是否启用：1启用/0停用&#10;sensor.is_enabled  TINYINT(1)  NOT NULL DEFAULT 1</title>
+      <text x="883" y="825" class="mono" text-anchor="start">is_enabled</text>
+    </g>
+  </g>
+  <g id="env_monitor_data" class="entity" data-domain="1">
+    <rect x="470" y="665" width="300" height="168" class="entity-frame" />
+    <rect x="470.75" y="665.75" width="298.5" height="44.25" class="" fill="#E6F0FA" />
+    <text x="620.0" y="684" class="entity-title" text-anchor="middle">实时监测数据</text>
+    <text x="620.0" y="702" class="table-name" text-anchor="middle">env_monitor_data</text>
+    <line x1="470" y1="710" x2="770" y2="710" class="divider" />
+    <line x1="682" y1="710" x2="682" y2="833" class="column" />
+    <line x1="470" y1="727" x2="770" y2="727" class="divider" />
+    <g class="field" data-column="data_id" data-keys="PK">
+      <title>监测数据编号（代理主键）&#10;env_monitor_data.data_id  BIGINT        NOT NULL AUTO_INCREMENT</title>
+      <text x="483" y="723" class="mono pk" text-anchor="start">data_id</text>
+      <text x="757" y="723" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="sensor_id" data-keys="FK / UK1">
+      <title>传感器编号&#10;env_monitor_data.sensor_id  VARCHAR(32)   NOT NULL&#10;fk_env_sensor → sensor.sensor_id&#10;uk_env_sensor_time (sensor_id, collect_at)</title>
+      <text x="483" y="740" class="mono" text-anchor="start">sensor_id</text>
+      <text x="757" y="740" class="key" text-anchor="end">FK / UK1</text>
+    </g>
+    <g class="field" data-column="collect_at" data-keys="UK1">
+      <title>数据采集时间（分钟级）&#10;env_monitor_data.collect_at  DATETIME      NOT NULL&#10;uk_env_sensor_time (sensor_id, collect_at)</title>
+      <text x="483" y="757" class="mono" text-anchor="start">collect_at</text>
+      <text x="757" y="757" class="key" text-anchor="end">UK1</text>
+    </g>
+    <g class="field" data-column="monitor_type" data-keys="">
+      <title>监测类型：TEMP/HUMIDITY/IMAGE/SMOKE/WIND&#10;env_monitor_data.monitor_type  VARCHAR(16)   NOT NULL</title>
+      <text x="483" y="774" class="mono" text-anchor="start">monitor_type</text>
+    </g>
+    <g class="field" data-column="metric_value" data-keys="">
+      <title>监测数值（温度℃/湿度%/烟雾ppm/风速m/s）&#10;env_monitor_data.metric_value  DECIMAL(10,2) DEFAULT NULL</title>
+      <text x="483" y="791" class="mono" text-anchor="start">metric_value</text>
+    </g>
+    <g class="field" data-column="image_path" data-keys="">
+      <title>图像存储路径（原始文件单独归档）&#10;env_monitor_data.image_path  VARCHAR(255)  DEFAULT NULL</title>
+      <text x="483" y="808" class="mono" text-anchor="start">image_path</text>
+    </g>
+    <g class="field" data-column="data_status" data-keys="">
+      <title>数据状态：VALID有效/INVALID无效&#10;env_monitor_data.data_status  VARCHAR(16)   NOT NULL DEFAULT &#x27;VALID&#x27;</title>
+      <text x="483" y="825" class="mono" text-anchor="start">data_status</text>
+    </g>
+  </g>
+  <g id="alert_rule" class="entity" data-domain="2">
+    <rect x="1828" y="188" width="300" height="185" class="entity-frame" />
+    <rect x="1828.75" y="188.75" width="298.5" height="44.25" class="" fill="#F8EAE4" />
+    <text x="1978.0" y="207" class="entity-title" text-anchor="middle">预警规则</text>
+    <text x="1978.0" y="225" class="table-name" text-anchor="middle">alert_rule</text>
+    <line x1="1828" y1="233" x2="2128" y2="233" class="divider" />
+    <line x1="2040" y1="233" x2="2040" y2="373" class="column" />
+    <line x1="1828" y1="250" x2="2128" y2="250" class="divider" />
+    <g class="field" data-column="rule_id" data-keys="PK">
+      <title>规则编号&#10;alert_rule.rule_id  VARCHAR(32)   NOT NULL</title>
+      <text x="1841" y="246" class="mono pk" text-anchor="start">rule_id</text>
+      <text x="2115" y="246" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="alert_type" data-keys="">
+      <title>预警类型：FIRE火灾/DROUGHT旱情/PEST病虫害/STORM大风&#10;alert_rule.alert_type  VARCHAR(16)   NOT NULL</title>
+      <text x="1841" y="263" class="mono" text-anchor="start">alert_type</text>
+    </g>
+    <g class="field" data-column="monitor_type" data-keys="">
+      <title>关联监测类型&#10;alert_rule.monitor_type  VARCHAR(16)   NOT NULL</title>
+      <text x="1841" y="280" class="mono" text-anchor="start">monitor_type</text>
+    </g>
+    <g class="field" data-column="operator" data-keys="">
+      <title>比较运算符：&gt;=/&gt;/&lt;=/&lt;&#10;alert_rule.operator  VARCHAR(8)    NOT NULL</title>
+      <text x="1841" y="297" class="mono" text-anchor="start">operator</text>
+    </g>
+    <g class="field" data-column="threshold_value" data-keys="">
+      <title>触发阈值&#10;alert_rule.threshold_value  DECIMAL(10,2) NOT NULL</title>
+      <text x="1841" y="314" class="mono" text-anchor="start">threshold_value</text>
+    </g>
+    <g class="field" data-column="alert_level" data-keys="">
+      <title>预警级别：GENERAL/MODERATE/SEVERE/CRITICAL&#10;alert_rule.alert_level  VARCHAR(16)   NOT NULL</title>
+      <text x="1841" y="331" class="mono" text-anchor="start">alert_level</text>
+    </g>
+    <g class="field" data-column="response_limit_hours" data-keys="">
+      <title>规定响应时限（小时）&#10;alert_rule.response_limit_hours  INT           NOT NULL</title>
+      <text x="1841" y="348" class="mono" text-anchor="start">response_limit_hours</text>
+    </g>
+    <g class="field" data-column="is_enabled" data-keys="">
+      <title>是否生效：1启用/0禁用&#10;alert_rule.is_enabled  TINYINT(1)    NOT NULL DEFAULT 1</title>
+      <text x="1841" y="365" class="mono" text-anchor="start">is_enabled</text>
+    </g>
+  </g>
+  <g id="alert_record" class="entity" data-domain="2">
+    <rect x="1400" y="436" width="300" height="185" class="entity-frame" />
+    <rect x="1400.75" y="436.75" width="298.5" height="44.25" class="" fill="#F8EAE4" />
+    <text x="1550.0" y="455" class="entity-title" text-anchor="middle">预警记录</text>
+    <text x="1550.0" y="473" class="table-name" text-anchor="middle">alert_record</text>
+    <line x1="1400" y1="481" x2="1700" y2="481" class="divider" />
+    <line x1="1612" y1="481" x2="1612" y2="621" class="column" />
+    <line x1="1400" y1="498" x2="1700" y2="498" class="divider" />
+    <g class="field" data-column="alert_id" data-keys="PK">
+      <title>预警记录编号&#10;alert_record.alert_id  BIGINT       NOT NULL AUTO_INCREMENT</title>
+      <text x="1413" y="494" class="mono pk" text-anchor="start">alert_id</text>
+      <text x="1687" y="494" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="rule_id" data-keys="FK / UK1">
+      <title>触发规则编号（强关联）&#10;alert_record.rule_id  VARCHAR(32)  NOT NULL&#10;fk_alert_rule → alert_rule.rule_id&#10;uk_alert_dedup (rule_id, region_id, dedup_window)</title>
+      <text x="1413" y="511" class="mono" text-anchor="start">rule_id</text>
+      <text x="1687" y="511" class="key" text-anchor="end">FK / UK1</text>
+    </g>
+    <g class="field" data-column="region_id" data-keys="FK / UK1">
+      <title>涉及区域编号（强关联）&#10;alert_record.region_id  VARCHAR(32)  NOT NULL&#10;fk_alert_region → forest_region.region_id&#10;uk_alert_dedup (rule_id, region_id, dedup_window)</title>
+      <text x="1413" y="528" class="mono" text-anchor="start">region_id</text>
+      <text x="1687" y="528" class="key" text-anchor="end">FK / UK1</text>
+    </g>
+    <g class="field" data-column="parent_alert_id" data-keys="FK">
+      <title>上级预警编号（用于预警升级追踪）&#10;alert_record.parent_alert_id  BIGINT       DEFAULT NULL&#10;fk_alert_parent → alert_record.alert_id</title>
+      <text x="1413" y="545" class="mono" text-anchor="start">parent_alert_id</text>
+      <text x="1687" y="545" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="handler_user_id" data-keys="FK">
+      <title>处理人ID&#10;alert_record.handler_user_id  BIGINT       DEFAULT NULL&#10;fk_alert_handler → sys_user.user_id</title>
+      <text x="1413" y="562" class="mono" text-anchor="start">handler_user_id</text>
+      <text x="1687" y="562" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="dedup_window" data-keys="UK1">
+      <title>去重时间窗（如YYYY-MM-DD HH，防同条件重复触发）&#10;alert_record.dedup_window  VARCHAR(16)  NOT NULL&#10;uk_alert_dedup (rule_id, region_id, dedup_window)</title>
+      <text x="1413" y="579" class="mono" text-anchor="start">dedup_window</text>
+      <text x="1687" y="579" class="key" text-anchor="end">UK1</text>
+    </g>
+    <g class="field" data-column="upgrade_seq" data-keys="">
+      <title>升级序号（0表示首次触发）&#10;alert_record.upgrade_seq  INT          NOT NULL DEFAULT 0</title>
+      <text x="1413" y="596" class="mono" text-anchor="start">upgrade_seq</text>
+    </g>
+    <g class="field" data-column="handle_status" data-keys="">
+      <title>处理状态：PENDING/PROCESSING/CLOSED&#10;alert_record.handle_status  VARCHAR(16)  NOT NULL DEFAULT &#x27;PENDING&#x27;</title>
+      <text x="1413" y="613" class="mono" text-anchor="start">handle_status</text>
+    </g>
+  </g>
+  <g id="alert_notification" class="entity" data-domain="2">
+    <rect x="1828" y="448" width="300" height="151" class="entity-frame" />
+    <rect x="1828.75" y="448.75" width="298.5" height="44.25" class="" fill="#F8EAE4" />
+    <text x="1978.0" y="467" class="entity-title" text-anchor="middle">预警通知</text>
+    <text x="1978.0" y="485" class="table-name" text-anchor="middle">alert_notification</text>
+    <line x1="1828" y1="493" x2="2128" y2="493" class="divider" />
+    <line x1="2040" y1="493" x2="2040" y2="599" class="column" />
+    <line x1="1828" y1="510" x2="2128" y2="510" class="divider" />
+    <g class="field" data-column="notify_id" data-keys="PK">
+      <title>通知编号&#10;alert_notification.notify_id  BIGINT      NOT NULL AUTO_INCREMENT</title>
+      <text x="1841" y="506" class="mono pk" text-anchor="start">notify_id</text>
+      <text x="2115" y="506" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="alert_id" data-keys="FK">
+      <title>关联预警编号&#10;alert_notification.alert_id  BIGINT      NOT NULL&#10;fk_notify_alert → alert_record.alert_id</title>
+      <text x="1841" y="523" class="mono" text-anchor="start">alert_id</text>
+      <text x="2115" y="523" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="receiver_user_id" data-keys="FK">
+      <title>接收人ID&#10;alert_notification.receiver_user_id  BIGINT      NOT NULL&#10;fk_notify_user → sys_user.user_id</title>
+      <text x="1841" y="540" class="mono" text-anchor="start">receiver_user_id</text>
+      <text x="2115" y="540" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="notify_channel" data-keys="">
+      <title>通知方式：SMS短信/SYSTEM_MSG系统消息&#10;alert_notification.notify_channel  VARCHAR(16) NOT NULL</title>
+      <text x="1841" y="557" class="mono" text-anchor="start">notify_channel</text>
+    </g>
+    <g class="field" data-column="sent_at" data-keys="">
+      <title>发送时间&#10;alert_notification.sent_at  DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP</title>
+      <text x="1841" y="574" class="mono" text-anchor="start">sent_at</text>
+    </g>
+    <g class="field" data-column="receive_status" data-keys="">
+      <title>接收状态：SENT/DELIVERED/READ/FAILED&#10;alert_notification.receive_status  VARCHAR(16) NOT NULL DEFAULT &#x27;SENT&#x27;</title>
+      <text x="1841" y="591" class="mono" text-anchor="start">receive_status</text>
+    </g>
+  </g>
+  <g id="forestry_resource" class="entity" data-domain="3">
+    <rect x="1400" y="746" width="300" height="168" class="entity-frame" />
+    <rect x="1400.75" y="746.75" width="298.5" height="44.25" class="" fill="#E8F2E6" />
+    <text x="1550.0" y="765" class="entity-title" text-anchor="middle">林草资源</text>
+    <text x="1550.0" y="783" class="table-name" text-anchor="middle">forestry_resource</text>
+    <line x1="1400" y1="791" x2="1700" y2="791" class="divider" />
+    <line x1="1612" y1="791" x2="1612" y2="914" class="column" />
+    <line x1="1400" y1="808" x2="1700" y2="808" class="divider" />
+    <g class="field" data-column="resource_id" data-keys="PK">
+      <title>资源编号&#10;forestry_resource.resource_id  VARCHAR(32)   NOT NULL</title>
+      <text x="1413" y="804" class="mono pk" text-anchor="start">resource_id</text>
+      <text x="1687" y="804" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="region_id" data-keys="FK">
+      <title>所属区域编号&#10;forestry_resource.region_id  VARCHAR(32)   NOT NULL&#10;fk_res_region → forest_region.region_id</title>
+      <text x="1413" y="821" class="mono" text-anchor="start">region_id</text>
+      <text x="1687" y="821" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="resource_type" data-keys="">
+      <title>资源类型：TREE树木/GRASSLAND草地&#10;forestry_resource.resource_type  VARCHAR(16)   NOT NULL</title>
+      <text x="1413" y="838" class="mono" text-anchor="start">resource_type</text>
+    </g>
+    <g class="field" data-column="species_name" data-keys="">
+      <title>品种名称&#10;forestry_resource.species_name  VARCHAR(80)   NOT NULL</title>
+      <text x="1413" y="855" class="mono" text-anchor="start">species_name</text>
+    </g>
+    <g class="field" data-column="quantity_or_area" data-keys="">
+      <title>数量（株）或面积（公顷）&#10;forestry_resource.quantity_or_area  DECIMAL(12,2) NOT NULL</title>
+      <text x="1413" y="872" class="mono" text-anchor="start">quantity_or_area</text>
+    </g>
+    <g class="field" data-column="measure_unit" data-keys="">
+      <title>计量单位：树木为株、草地为公顷&#10;forestry_resource.measure_unit  VARCHAR(16)   NOT NULL</title>
+      <text x="1413" y="889" class="mono" text-anchor="start">measure_unit</text>
+    </g>
+    <g class="field" data-column="growth_stage" data-keys="">
+      <title>生长状态：SEEDLING幼苗/GROWING成长期/MATURE成熟期&#10;forestry_resource.growth_stage  VARCHAR(16)   NOT NULL</title>
+      <text x="1413" y="906" class="mono" text-anchor="start">growth_stage</text>
+    </g>
+  </g>
+  <g id="resource_change_log" class="entity" data-domain="3">
+    <rect x="1828" y="746" width="300" height="168" class="entity-frame" />
+    <rect x="1828.75" y="746.75" width="298.5" height="44.25" class="" fill="#E8F2E6" />
+    <text x="1978.0" y="765" class="entity-title" text-anchor="middle">资源变动留痕</text>
+    <text x="1978.0" y="783" class="table-name" text-anchor="middle">resource_change_log</text>
+    <line x1="1828" y1="791" x2="2128" y2="791" class="divider" />
+    <line x1="2040" y1="791" x2="2040" y2="914" class="column" />
+    <line x1="1828" y1="808" x2="2128" y2="808" class="divider" />
+    <g class="field" data-column="change_id" data-keys="PK">
+      <title>变动记录编号&#10;resource_change_log.change_id  BIGINT        NOT NULL AUTO_INCREMENT</title>
+      <text x="1841" y="804" class="mono pk" text-anchor="start">change_id</text>
+      <text x="2115" y="804" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="resource_id" data-keys="FK">
+      <title>资源编号&#10;resource_change_log.resource_id  VARCHAR(32)   NOT NULL&#10;fk_rc_res_history → forestry_resource.resource_id</title>
+      <text x="1841" y="821" class="mono" text-anchor="start">resource_id</text>
+      <text x="2115" y="821" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="operator_user_id" data-keys="FK">
+      <title>操作人ID&#10;resource_change_log.operator_user_id  BIGINT        NOT NULL&#10;fk_rc_user_history → sys_user.user_id</title>
+      <text x="1841" y="838" class="mono" text-anchor="start">operator_user_id</text>
+      <text x="2115" y="838" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="change_type" data-keys="">
+      <title>变动类型：ADD新增/REDUCE减少/STAGE_UPDATE状态更新&#10;resource_change_log.change_type  VARCHAR(16)   NOT NULL</title>
+      <text x="1841" y="855" class="mono" text-anchor="start">change_type</text>
+    </g>
+    <g class="field" data-column="before_value" data-keys="">
+      <title>变动前数值&#10;resource_change_log.before_value  DECIMAL(12,2) DEFAULT NULL</title>
+      <text x="1841" y="872" class="mono" text-anchor="start">before_value</text>
+    </g>
+    <g class="field" data-column="after_value" data-keys="">
+      <title>变动后数值&#10;resource_change_log.after_value  DECIMAL(12,2) DEFAULT NULL</title>
+      <text x="1841" y="889" class="mono" text-anchor="start">after_value</text>
+    </g>
+    <g class="field" data-column="changed_at" data-keys="">
+      <title>变动时间&#10;resource_change_log.changed_at  DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP</title>
+      <text x="1841" y="906" class="mono" text-anchor="start">changed_at</text>
+    </g>
+  </g>
+  <g id="device_archive" class="entity" data-domain="4">
+    <rect x="870" y="913" width="300" height="151" class="entity-frame" />
+    <rect x="870.75" y="913.75" width="298.5" height="44.25" class="" fill="#E4F1F0" />
+    <text x="1020.0" y="932" class="entity-title" text-anchor="middle">设备档案</text>
+    <text x="1020.0" y="950" class="table-name" text-anchor="middle">device_archive</text>
+    <line x1="870" y1="958" x2="1170" y2="958" class="divider" />
+    <line x1="1082" y1="958" x2="1082" y2="1064" class="column" />
+    <line x1="870" y1="975" x2="1170" y2="975" class="divider" />
+    <g class="field" data-column="device_id" data-keys="PK">
+      <title>设备编号（唯一标识）&#10;device_archive.device_id  VARCHAR(32)  NOT NULL</title>
+      <text x="883" y="971" class="mono pk" text-anchor="start">device_id</text>
+      <text x="1157" y="971" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="region_id" data-keys="FK">
+      <title>安装区域编号&#10;device_archive.region_id  VARCHAR(32)  NOT NULL&#10;fk_dev_region → forest_region.region_id</title>
+      <text x="883" y="988" class="mono" text-anchor="start">region_id</text>
+      <text x="1157" y="988" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="installer_user_id" data-keys="FK">
+      <title>安装人员ID&#10;device_archive.installer_user_id  BIGINT       NOT NULL&#10;fk_dev_install → sys_user.user_id</title>
+      <text x="883" y="1005" class="mono" text-anchor="start">installer_user_id</text>
+      <text x="1157" y="1005" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="device_name" data-keys="">
+      <title>设备名称&#10;device_archive.device_name  VARCHAR(100) NOT NULL</title>
+      <text x="883" y="1022" class="mono" text-anchor="start">device_name</text>
+    </g>
+    <g class="field" data-column="device_type" data-keys="">
+      <title>设备类型：SENSOR/CAMERA/ALARM&#10;device_archive.device_type  VARCHAR(16)  NOT NULL</title>
+      <text x="883" y="1039" class="mono" text-anchor="start">device_type</text>
+    </g>
+    <g class="field" data-column="current_status" data-keys="">
+      <title>当前状态：NORMAL/FAULT/OFFLINE&#10;device_archive.current_status  VARCHAR(16)  NOT NULL DEFAULT &#x27;NORMAL&#x27;</title>
+      <text x="883" y="1056" class="mono" text-anchor="start">current_status</text>
+    </g>
+  </g>
+  <g id="device_status_data" class="entity" data-domain="4">
+    <rect x="470" y="965" width="300" height="151" class="entity-frame" />
+    <rect x="470.75" y="965.75" width="298.5" height="44.25" class="" fill="#E4F1F0" />
+    <text x="620.0" y="984" class="entity-title" text-anchor="middle">设备状态数据</text>
+    <text x="620.0" y="1002" class="table-name" text-anchor="middle">device_status_data</text>
+    <line x1="470" y1="1010" x2="770" y2="1010" class="divider" />
+    <line x1="682" y1="1010" x2="682" y2="1116" class="column" />
+    <line x1="470" y1="1027" x2="770" y2="1027" class="divider" />
+    <g class="field" data-column="status_id" data-keys="PK">
+      <title>状态记录编号&#10;device_status_data.status_id  BIGINT      NOT NULL AUTO_INCREMENT</title>
+      <text x="483" y="1023" class="mono pk" text-anchor="start">status_id</text>
+      <text x="757" y="1023" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="device_id" data-keys="FK / UK1">
+      <title>设备编号&#10;device_status_data.device_id  VARCHAR(32) NOT NULL&#10;fk_ds_device → device_archive.device_id&#10;uk_dev_status_time (device_id, collect_at)</title>
+      <text x="483" y="1040" class="mono" text-anchor="start">device_id</text>
+      <text x="757" y="1040" class="key" text-anchor="end">FK / UK1</text>
+    </g>
+    <g class="field" data-column="collect_at" data-keys="UK1">
+      <title>采集时间（小时级）&#10;device_status_data.collect_at  DATETIME    NOT NULL&#10;uk_dev_status_time (device_id, collect_at)</title>
+      <text x="483" y="1057" class="mono" text-anchor="start">collect_at</text>
+      <text x="757" y="1057" class="key" text-anchor="end">UK1</text>
+    </g>
+    <g class="field" data-column="run_status" data-keys="">
+      <title>运行状态：NORMAL正常/FAULT故障/OFFLINE离线&#10;device_status_data.run_status  VARCHAR(16) NOT NULL</title>
+      <text x="483" y="1074" class="mono" text-anchor="start">run_status</text>
+    </g>
+    <g class="field" data-column="battery_pct" data-keys="">
+      <title>电池电量百分比（仅移动设备有效，0~100）&#10;device_status_data.battery_pct  TINYINT     DEFAULT NULL</title>
+      <text x="483" y="1091" class="mono" text-anchor="start">battery_pct</text>
+    </g>
+    <g class="field" data-column="signal_strength" data-keys="">
+      <title>信号强度（dBm，-120~0）&#10;device_status_data.signal_strength  SMALLINT    NOT NULL</title>
+      <text x="483" y="1108" class="mono" text-anchor="start">signal_strength</text>
+    </g>
+  </g>
+  <g id="device_maintenance" class="entity" data-domain="4">
+    <rect x="870" y="1136" width="300" height="168" class="entity-frame" />
+    <rect x="870.75" y="1136.75" width="298.5" height="44.25" class="" fill="#E4F1F0" />
+    <text x="1020.0" y="1155" class="entity-title" text-anchor="middle">设备维护记录</text>
+    <text x="1020.0" y="1173" class="table-name" text-anchor="middle">device_maintenance</text>
+    <line x1="870" y1="1181" x2="1170" y2="1181" class="divider" />
+    <line x1="1082" y1="1181" x2="1082" y2="1304" class="column" />
+    <line x1="870" y1="1198" x2="1170" y2="1198" class="divider" />
+    <g class="field" data-column="maintenance_id" data-keys="PK">
+      <title>维护编号&#10;device_maintenance.maintenance_id  BIGINT        NOT NULL AUTO_INCREMENT</title>
+      <text x="883" y="1194" class="mono pk" text-anchor="start">maintenance_id</text>
+      <text x="1157" y="1194" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="device_id" data-keys="FK">
+      <title>设备编号&#10;device_maintenance.device_id  VARCHAR(32)   NOT NULL&#10;fk_dm_device → device_archive.device_id</title>
+      <text x="883" y="1211" class="mono" text-anchor="start">device_id</text>
+      <text x="1157" y="1211" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="maintainer_user_id" data-keys="FK">
+      <title>维护人员ID&#10;device_maintenance.maintainer_user_id  BIGINT        NOT NULL&#10;fk_dm_user → sys_user.user_id</title>
+      <text x="883" y="1228" class="mono" text-anchor="start">maintainer_user_id</text>
+      <text x="1157" y="1228" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="maintenance_type" data-keys="">
+      <title>维护类型：INSPECT巡检/REPAIR维修/REPLACE更换&#10;device_maintenance.maintenance_type  VARCHAR(16)   NOT NULL</title>
+      <text x="883" y="1245" class="mono" text-anchor="start">maintenance_type</text>
+    </g>
+    <g class="field" data-column="maintained_at" data-keys="">
+      <title>维护完成时间&#10;device_maintenance.maintained_at  DATETIME      NOT NULL</title>
+      <text x="883" y="1262" class="mono" text-anchor="start">maintained_at</text>
+    </g>
+    <g class="field" data-column="before_status" data-keys="">
+      <title>维护前状态&#10;device_maintenance.before_status  VARCHAR(16)   NOT NULL</title>
+      <text x="883" y="1279" class="mono" text-anchor="start">before_status</text>
+    </g>
+    <g class="field" data-column="after_status" data-keys="">
+      <title>维护后状态&#10;device_maintenance.after_status  VARCHAR(16)   NOT NULL</title>
+      <text x="883" y="1296" class="mono" text-anchor="start">after_status</text>
+    </g>
+  </g>
+  <g id="report_template" class="entity" data-domain="5">
+    <rect x="70" y="775" width="300" height="168" class="entity-frame" />
+    <rect x="70.75" y="775.75" width="298.5" height="44.25" class="" fill="#EEE8F6" />
+    <text x="220.0" y="794" class="entity-title" text-anchor="middle">报表模板</text>
+    <text x="220.0" y="812" class="table-name" text-anchor="middle">report_template</text>
+    <line x1="70" y1="820" x2="370" y2="820" class="divider" />
+    <line x1="282" y1="820" x2="282" y2="943" class="column" />
+    <line x1="70" y1="837" x2="370" y2="837" class="divider" />
+    <g class="field" data-column="template_id" data-keys="PK">
+      <title>模板编号&#10;report_template.template_id  VARCHAR(32)  NOT NULL</title>
+      <text x="83" y="833" class="mono pk" text-anchor="start">template_id</text>
+      <text x="357" y="833" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="report_name" data-keys="UK">
+      <title>报表名称&#10;report_template.report_name  VARCHAR(100) NOT NULL&#10;uk_tpl_name (report_name)</title>
+      <text x="83" y="850" class="mono" text-anchor="start">report_name</text>
+      <text x="357" y="850" class="key" text-anchor="end">UK</text>
+    </g>
+    <g class="field" data-column="approver_user_id" data-keys="FK">
+      <title>审核人ID&#10;report_template.approver_user_id  BIGINT       DEFAULT NULL&#10;fk_tpl_approver → sys_user.user_id</title>
+      <text x="83" y="867" class="mono" text-anchor="start">approver_user_id</text>
+      <text x="357" y="867" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="stat_dimension" data-keys="">
+      <title>统计维度：REGION区域/TIME时间/TYPE类型&#10;report_template.stat_dimension  VARCHAR(32)  NOT NULL</title>
+      <text x="83" y="884" class="mono" text-anchor="start">stat_dimension</text>
+    </g>
+    <g class="field" data-column="stat_metric" data-keys="">
+      <title>统计指标说明&#10;report_template.stat_metric  VARCHAR(64)  NOT NULL</title>
+      <text x="83" y="901" class="mono" text-anchor="start">stat_metric</text>
+    </g>
+    <g class="field" data-column="generate_cycle" data-keys="">
+      <title>生成周期：DAILY日/WEEKLY周/MONTHLY月&#10;report_template.generate_cycle  VARCHAR(16)  NOT NULL</title>
+      <text x="83" y="918" class="mono" text-anchor="start">generate_cycle</text>
+    </g>
+    <g class="field" data-column="is_approved" data-keys="">
+      <title>是否经管理员审核通过：1是/0否&#10;report_template.is_approved  TINYINT(1)   NOT NULL DEFAULT 0</title>
+      <text x="83" y="935" class="mono" text-anchor="start">is_approved</text>
+    </g>
+  </g>
+  <g id="generated_report" class="entity" data-domain="5">
+    <rect x="70" y="1035" width="300" height="168" class="entity-frame" />
+    <rect x="70.75" y="1035.75" width="298.5" height="44.25" class="" fill="#EEE8F6" />
+    <text x="220.0" y="1054" class="entity-title" text-anchor="middle">生成报表</text>
+    <text x="220.0" y="1072" class="table-name" text-anchor="middle">generated_report</text>
+    <line x1="70" y1="1080" x2="370" y2="1080" class="divider" />
+    <line x1="282" y1="1080" x2="282" y2="1203" class="column" />
+    <line x1="70" y1="1097" x2="370" y2="1097" class="divider" />
+    <g class="field" data-column="report_id" data-keys="PK">
+      <title>报表编号&#10;generated_report.report_id  BIGINT       NOT NULL AUTO_INCREMENT</title>
+      <text x="83" y="1093" class="mono pk" text-anchor="start">report_id</text>
+      <text x="357" y="1093" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="template_id" data-keys="FK / UK1">
+      <title>所属模板编号（强关联不可删）&#10;generated_report.template_id  VARCHAR(32)  NOT NULL&#10;fk_rep_template → report_template.template_id&#10;uk_report_tpl_period (template_id, stat_period)</title>
+      <text x="83" y="1110" class="mono" text-anchor="start">template_id</text>
+      <text x="357" y="1110" class="key" text-anchor="end">FK / UK1</text>
+    </g>
+    <g class="field" data-column="stat_period" data-keys="UK1">
+      <title>统计周期（如2026-10/2026-W47）&#10;generated_report.stat_period  VARCHAR(32)  NOT NULL&#10;uk_report_tpl_period (template_id, stat_period)</title>
+      <text x="83" y="1127" class="mono" text-anchor="start">stat_period</text>
+      <text x="357" y="1127" class="key" text-anchor="end">UK1</text>
+    </g>
+    <g class="field" data-column="generator_user_id" data-keys="FK">
+      <title>生成人ID&#10;generated_report.generator_user_id  BIGINT       NOT NULL&#10;fk_rep_generator → sys_user.user_id</title>
+      <text x="83" y="1144" class="mono" text-anchor="start">generator_user_id</text>
+      <text x="357" y="1144" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="generated_at" data-keys="">
+      <title>生成时间&#10;generated_report.generated_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP</title>
+      <text x="83" y="1161" class="mono" text-anchor="start">generated_at</text>
+    </g>
+    <g class="field" data-column="published_at" data-keys="">
+      <title>首次发布时间（空表示待发布）&#10;generated_report.published_at  DATETIME     DEFAULT NULL</title>
+      <text x="83" y="1178" class="mono" text-anchor="start">published_at</text>
+    </g>
+    <g class="field" data-column="file_path" data-keys="">
+      <title>报表文件存储路径&#10;generated_report.file_path  VARCHAR(255) NOT NULL</title>
+      <text x="83" y="1195" class="mono" text-anchor="start">file_path</text>
+    </g>
+  </g>
+  <g id="public_feedback" class="entity" data-domain="5">
+    <rect x="70" y="512" width="300" height="168" class="entity-frame" />
+    <rect x="70.75" y="512.75" width="298.5" height="44.25" class="" fill="#EEE8F6" />
+    <text x="220.0" y="531" class="entity-title" text-anchor="middle">公众异常反馈</text>
+    <text x="220.0" y="549" class="table-name" text-anchor="middle">public_feedback</text>
+    <line x1="70" y1="557" x2="370" y2="557" class="divider" />
+    <line x1="282" y1="557" x2="282" y2="680" class="column" />
+    <line x1="70" y1="574" x2="370" y2="574" class="divider" />
+    <g class="field" data-column="feedback_id" data-keys="PK">
+      <title>反馈编号&#10;public_feedback.feedback_id  BIGINT       NOT NULL AUTO_INCREMENT</title>
+      <text x="83" y="570" class="mono pk" text-anchor="start">feedback_id</text>
+      <text x="357" y="570" class="key" text-anchor="end">PK</text>
+    </g>
+    <g class="field" data-column="region_id" data-keys="FK">
+      <title>涉及区域编号&#10;public_feedback.region_id  VARCHAR(32)  NOT NULL&#10;fk_fb_region → forest_region.region_id</title>
+      <text x="83" y="587" class="mono" text-anchor="start">region_id</text>
+      <text x="357" y="587" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="reporter_user_id" data-keys="FK">
+      <title>反馈公众用户ID&#10;public_feedback.reporter_user_id  BIGINT       NOT NULL&#10;fk_fb_user → sys_user.user_id</title>
+      <text x="83" y="604" class="mono" text-anchor="start">reporter_user_id</text>
+      <text x="357" y="604" class="key" text-anchor="end">FK</text>
+    </g>
+    <g class="field" data-column="feedback_type" data-keys="">
+      <title>反馈类型：FIRE_CLUE/PEST_CLUE/DAMAGE/OTHER&#10;public_feedback.feedback_type  VARCHAR(16)  NOT NULL</title>
+      <text x="83" y="621" class="mono" text-anchor="start">feedback_type</text>
+    </g>
+    <g class="field" data-column="description" data-keys="">
+      <title>异常情况描述&#10;public_feedback.description  VARCHAR(500) NOT NULL</title>
+      <text x="83" y="638" class="mono" text-anchor="start">description</text>
+    </g>
+    <g class="field" data-column="submitted_at" data-keys="">
+      <title>提交时间&#10;public_feedback.submitted_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP</title>
+      <text x="83" y="655" class="mono" text-anchor="start">submitted_at</text>
+    </g>
+    <g class="field" data-column="handle_status" data-keys="">
+      <title>处理状态：PENDING/VERIFIED/RESOLVED&#10;public_feedback.handle_status  VARCHAR(16)  NOT NULL DEFAULT &#x27;PENDING&#x27;</title>
+      <text x="83" y="672" class="mono" text-anchor="start">handle_status</text>
+    </g>
+  </g>
+  <g id="legend">
+    <rect x="1370" y="1008" width="370" height="312" class="panel-frame" rx="5" />
+    <text x="1390" y="1040" class="panel-title" text-anchor="start">IE 乌鸦脚与键标记</text>
+    <line x1="1390" y1="1055" x2="1720" y2="1055" class="column" />
+    <line x1="1392" y1="1081" x2="1436" y2="1081" class="route" />
+    <g class="marker" transform="matrix(-1 0 0 -1 1436 1081)" data-marker="11"><path d="M 6 -6 V 6 M 14 -6 V 6" /></g>
+    <text x="1453" y="1086" class="mono" text-anchor="start">||</text>
+    <text x="1493" y="1086" class="" text-anchor="start">(1,1) 恰好一条</text>
+    <line x1="1392" y1="1112" x2="1436" y2="1112" class="route" />
+    <g class="marker" transform="matrix(-1 0 0 -1 1436 1112)" data-marker="1n"><path d="M 1 -6 L 12 0 L 1 6 M 18 -6 V 6" /></g>
+    <text x="1453" y="1117" class="mono" text-anchor="start">|&lt;</text>
+    <text x="1493" y="1117" class="" text-anchor="start">(1,n) 一条或多条</text>
+    <line x1="1392" y1="1143" x2="1436" y2="1143" class="route" />
+    <g class="marker" transform="matrix(-1 0 0 -1 1436 1143)" data-marker="01"><path d="M 6 -6 V 6" /><circle cx="19" cy="0" r="4" /></g>
+    <text x="1453" y="1148" class="mono" text-anchor="start">|o</text>
+    <text x="1493" y="1148" class="" text-anchor="start">(0,1) 零或一条</text>
+    <line x1="1392" y1="1174" x2="1436" y2="1174" class="route" />
+    <g class="marker" transform="matrix(-1 0 0 -1 1436 1174)" data-marker="0n"><path d="M 1 -6 L 12 0 L 1 6" /><circle cx="19" cy="0" r="4" /></g>
+    <text x="1453" y="1179" class="mono" text-anchor="start">o&lt;</text>
+    <text x="1493" y="1179" class="" text-anchor="start">(0,n) 零或多条</text>
+    <line x1="1390" y1="1196" x2="1720" y2="1196" class="column" />
+    <text x="1392" y="1222" class="" text-anchor="start">PK 主码　　FK 外码　　UK 唯一键</text>
+    <text x="1392" y="1252" class="" text-anchor="start">同一表内，同号 UK 字段组成联合唯一键。</text>
+    <text x="1392" y="1282" class="" text-anchor="start">任期至少一条由业务规则约定。</text>
+  </g>
+  <g id="personnel-note">
+    <rect x="1760" y="1008" width="396" height="312" class="panel-frame" rx="5" />
+    <text x="1780" y="1040" class="panel-title" text-anchor="start">跨模块人员外键</text>
+    <line x1="1780" y1="1055" x2="2136" y2="1055" class="column" />
+    <text x="1780" y="1086" class="" text-anchor="start">各业务表指向 sys_user(user_id) 的</text>
+    <text x="1780" y="1114" class="" text-anchor="start">10 条人员角色外键均在对应实体内以 FK 标注。</text>
+    <line x1="1780" y1="1140" x2="2136" y2="1140" class="column" />
+    <text x="1780" y="1169" class="" text-anchor="start">负责人</text>
+    <text x="1960" y="1169" class="" text-anchor="start">维护人</text>
+    <text x="1780" y="1197" class="" text-anchor="start">安装人</text>
+    <text x="1960" y="1197" class="" text-anchor="start">反馈人</text>
+    <text x="1780" y="1225" class="" text-anchor="start">处理人</text>
+    <text x="1960" y="1225" class="" text-anchor="start">审核人</text>
+    <text x="1780" y="1253" class="" text-anchor="start">接收人</text>
+    <text x="1960" y="1253" class="" text-anchor="start">生成人</text>
+    <text x="1780" y="1281" class="" text-anchor="start">操作人</text>
+    <text x="1960" y="1281" class="" text-anchor="start">任期护林员</text>
+  </g>
+</svg>
+</body>
+</html>

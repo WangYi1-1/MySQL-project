@@ -1,4 +1,6 @@
 .env
+.idea/
+diagrams/_er_proto/
 __pycache__/
 *.pyc
 .pytest_cache/

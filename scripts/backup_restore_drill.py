@@ -140,7 +140,7 @@ def restore_dump_into(env_cfg: dict, dump_file: Path, target_db: str, proc_env: 
 
 
 def smoke_test_drill_routines(env_cfg: dict, drill_db: str) -> list[str]:
-    """Verify ALL 5 restored stored procedures are actually callable inside isolated drill DB."""
+    """Verify all 5 public entry SPs (which also invoke internal sp_match_env_alerts) are callable inside isolated drill DB."""
     conn = pymysql.connect(
         host=env_cfg["MYSQL_HOST"],
         port=int(env_cfg["MYSQL_PORT"]),
@@ -152,11 +152,16 @@ def smoke_test_drill_routines(env_cfg: dict, drill_db: str) -> list[str]:
     called: list[str] = []
     try:
         with conn.cursor() as cur:
-            # SP1
+            # SP1 (internally invokes sp_match_env_alerts for hour 2026-11-28 12)
+            cur.execute("SELECT COUNT(*) FROM alert_record WHERE dedup_window = '2026-11-28 12'")
+            before_sp1_alerts = cur.fetchone()[0]
             cur.execute("CALL sp_ingest_env_data('SEN-001', '2026-11-28 12:00:00', 'TEMP', 39.50, NULL, 'VALID')")
+            cur.execute("SELECT COUNT(*) FROM alert_record WHERE dedup_window = '2026-11-28 12'")
+            after_sp1_alerts = cur.fetchone()[0]
+            assert after_sp1_alerts > before_sp1_alerts, "Expected SP1 to trigger alerts via sp_match_env_alerts"
             called.append("sp_ingest_env_data")
-            # SP2
-            cur.execute("CALL sp_evaluate_and_trigger_alert('SEN-001', 'TEMP', 39.50, '2026-11-28 12:00:00', @cnt)")
+            # SP2 (evaluate in a distinct hour window 2026-11-28 13 so dedup does not mask creation)
+            cur.execute("CALL sp_evaluate_and_trigger_alert('SEN-001', 'TEMP', 39.50, '2026-11-28 13:00:00', @cnt)")
             cur.execute("SELECT @cnt")
             created = cur.fetchone()[0]
             assert created >= 2, f"Expected >=2 alerts created by restored SP2, got {created}"

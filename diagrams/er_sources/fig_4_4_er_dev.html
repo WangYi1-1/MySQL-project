@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图 4-4 设备管理业务线局部 E-R 图</title>
+  <style>
+    html, body { margin: 0; background: #FFFFFF; }
+    svg { display: block; width: 100%; height: auto; }
+    @page { size: A4 landscape; margin: 0; }
+    @media print {
+      svg { width: 100%; max-height: 210mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<svg viewBox="0 0 1520 920" width="1520" height="920" role="img" aria-labelledby="diagram-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="diagram-title">图 4-4 设备管理业务线局部 E-R 图</title>
+  <style>
+      svg { background: #FFFFFF; color: #202E3B; }
+      text { fill: #202E3B; font: 14px "Microsoft YaHei", "PingFang SC", "SimSun", sans-serif; }
+      .mono, .keys, .minmax { font-family: "Consolas", "JetBrains Mono", monospace; }
+      .mono { font-size: 13px; }
+      .keys { font-size: 12.5px; fill: #2C3E50; }
+      .title { font-size: 16px; font-weight: 700; fill: #20364B; }
+      .legend-title { font-size: 14px; font-weight: 700; fill: #20364B; }
+      .caption { font-size: 13px; font-weight: 700; }
+      .minmax { font-size: 12.5px; }
+      .small { font-size: 12px; }
+      .pk { text-decoration: underline; }
+      .frame { fill: #FFFFFF; stroke: #2C3E50; stroke-width: 1.4; }
+      .divider { stroke: #8B9BAA; stroke-width: 1; }
+      .column { stroke: #D8E0E8; stroke-width: 1; }
+      .route, .marker { fill: none; stroke: #41576A; stroke-width: 1.3; stroke-linejoin: miter; }
+      .annotation { fill: #FCFBF6; stroke: #8C979D; stroke-width: 1; }
+    </style>
+  <rect width="1520" height="920" fill="#FFFFFF" aria-hidden="true" />
+  <g id="relationships">
+    <g id="edge-install" data-source="forest_region" data-target="device_archive">
+      <polyline points="436,402 550,402" class="route" />
+      <g transform="matrix(1 0 0 1 436 402)" data-marker="11" class="marker">
+        <path d="M 6 -6 V 6" />
+        <path d="M 14 -6 V 6" />
+      </g>
+      <g transform="matrix(-1 0 0 -1 550 402)" data-marker="0n" class="marker">
+        <path d="M 1 -6 L 12 0 L 1 6" />
+        <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+      </g>
+      <g id="label-install">
+        <rect x="439" y="348" width="108" height="46" class="annotation" />
+        <text x="493" y="367" text-anchor="middle" class="caption">安装于 (1:N)</text>
+        <text x="468" y="384" text-anchor="middle" class="minmax">(1,1)</text>
+        <text x="518" y="384" text-anchor="middle" class="minmax">(0,n)</text>
+      </g>
+    </g>
+    <g id="edge-hourly" data-source="device_archive" data-target="device_status_data">
+      <polyline points="954,336 1011,336 1011,153 1068,153" class="route" />
+      <g transform="matrix(1 0 0 1 954 336)" data-marker="11" class="marker">
+        <path d="M 6 -6 V 6" />
+        <path d="M 14 -6 V 6" />
+      </g>
+      <g transform="matrix(-1 0 0 -1 1068 153)" data-marker="0n" class="marker">
+        <path d="M 1 -6 L 12 0 L 1 6" />
+        <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+      </g>
+      <g id="label-hourly">
+        <rect x="957" y="99" width="108" height="46" class="annotation" />
+        <text x="1011" y="118" text-anchor="middle" class="caption">小时上报 (1:N)</text>
+        <text x="986" y="135" text-anchor="middle" class="minmax">(1,1)</text>
+        <text x="1036" y="135" text-anchor="middle" class="minmax">(0,n)</text>
+      </g>
+    </g>
+    <g id="edge-maintenance" data-source="device_archive" data-target="device_maintenance">
+      <polyline points="954,463 1068,463" class="route" />
+      <g transform="matrix(1 0 0 1 954 463)" data-marker="11" class="marker">
+        <path d="M 6 -6 V 6" />
+        <path d="M 14 -6 V 6" />
+      </g>
+      <g transform="matrix(-1 0 0 -1 1068 463)" data-marker="0n" class="marker">
+        <path d="M 1 -6 L 12 0 L 1 6" />
+        <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+      </g>
+      <g id="label-maintenance">
+        <rect x="957" y="409" width="108" height="46" class="annotation" />
+        <text x="1011" y="428" text-anchor="middle" class="caption">维护留痕 (1:N)</text>
+        <text x="986" y="445" text-anchor="middle" class="minmax">(1,1)</text>
+        <text x="1036" y="445" text-anchor="middle" class="minmax">(0,n)</text>
+      </g>
+    </g>
+  </g>
+  <g id="forest_region" class="entity">
+    <rect x="32" y="261" width="404" height="282" class="frame" />
+    <rect x="32.7" y="261.7" width="402.6" height="39.3" fill="#E8F0F8" />
+    <line x1="32" y1="301" x2="436" y2="301" class="divider" />
+    <text x="234" y="287" text-anchor="middle" class="title">林草区域 (forest_region)</text>
+    <line x1="262" y1="301" x2="262" y2="543" class="column" />
+    <line x1="367" y1="301" x2="367" y2="543" class="column" />
+    <line x1="32" y1="332" x2="436" y2="332" class="divider" />
+    <g id="forest_region-region_id" data-column="region_id">
+      <title>区域编号（如REG-F01）
+forest_region.region_id  VARCHAR(32)
+NOT NULL</title>
+      <text x="44" y="324" text-anchor="start" class="pk">区域编号</text>
+      <text x="134" y="324" text-anchor="start" class="mono pk">region_id</text>
+      <text x="267" y="324" text-anchor="start" class="mono">VARCHAR(32)</text>
+      <text x="424" y="324" text-anchor="end" class="keys">PK,M</text>
+    </g>
+    <g id="forest_region-region_name" data-column="region_name">
+      <title>区域名称
+forest_region.region_name  VARCHAR(100)
+uk_region_name (region_name)
+NOT NULL</title>
+      <text x="44" y="350" text-anchor="start" class="field">区域名称</text>
+      <text x="134" y="350" text-anchor="start" class="mono">region_name</text>
+      <text x="267" y="350" text-anchor="start" class="mono">VARCHAR(100)</text>
+      <text x="424" y="350" text-anchor="end" class="keys">UK,M</text>
+    </g>
+    <g id="forest_region-region_type" data-column="region_type">
+      <title>区域类型：FOREST森林/GRASSLAND草地
+forest_region.region_type  VARCHAR(16)
+NOT NULL</title>
+      <text x="44" y="376" text-anchor="start" class="field">区域类型</text>
+      <text x="134" y="376" text-anchor="start" class="mono">region_type</text>
+      <text x="267" y="376" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="424" y="376" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="forest_region-longitude" data-column="longitude">
+      <title>中心经度（-180~180）
+forest_region.longitude  DECIMAL(10,6)
+NOT NULL</title>
+      <text x="44" y="402" text-anchor="start" class="field">中心经度</text>
+      <text x="134" y="402" text-anchor="start" class="mono">longitude</text>
+      <text x="267" y="402" text-anchor="start" class="mono">DECIMAL(10,6)</text>
+      <text x="424" y="402" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="forest_region-latitude" data-column="latitude">
+      <title>中心纬度（-90~90）
+forest_region.latitude  DECIMAL(10,6)
+NOT NULL</title>
+      <text x="44" y="428" text-anchor="start" class="field">中心纬度</text>
+      <text x="134" y="428" text-anchor="start" class="mono">latitude</text>
+      <text x="267" y="428" text-anchor="start" class="mono">DECIMAL(10,6)</text>
+      <text x="424" y="428" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="forest_region-area_hectares" data-column="area_hectares">
+      <title>区域面积（公顷）
+forest_region.area_hectares  DECIMAL(10,2)
+NOT NULL</title>
+      <text x="44" y="454" text-anchor="start" class="field">区域面积</text>
+      <text x="134" y="454" text-anchor="start" class="mono">area_hectares</text>
+      <text x="267" y="454" text-anchor="start" class="mono">DECIMAL(10,2)</text>
+      <text x="424" y="454" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="forest_region-manager_user_id" data-column="manager_user_id">
+      <title>当前负责人ID（区域护林员）
+forest_region.manager_user_id  BIGINT
+fk_region_mgr → sys_user.user_id
+NOT NULL</title>
+      <text x="44" y="480" text-anchor="start" class="field">当前负责人</text>
+      <text x="134" y="480" text-anchor="start" class="mono">manager_user_id</text>
+      <text x="267" y="480" text-anchor="start" class="mono">BIGINT</text>
+      <text x="424" y="480" text-anchor="end" class="keys">FK,M</text>
+    </g>
+    <g id="forest_region-is_public_env" data-column="is_public_env">
+      <title>是否公开该区域非涉密环境日汇总
+forest_region.is_public_env  TINYINT(1)
+NOT NULL DEFAULT 0</title>
+      <text x="44" y="506" text-anchor="start" class="field">公开环境汇总</text>
+      <text x="134" y="506" text-anchor="start" class="mono">is_public_env</text>
+      <text x="267" y="506" text-anchor="start" class="mono">TINYINT(1)</text>
+      <text x="424" y="506" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="forest_region-created_at" data-column="created_at">
+      <title>建档时间
+forest_region.created_at  DATETIME
+NOT NULL DEFAULT CURRENT_TIMESTAMP</title>
+      <text x="44" y="532" text-anchor="start" class="field">建档时间</text>
+      <text x="134" y="532" text-anchor="start" class="mono">created_at</text>
+      <text x="267" y="532" text-anchor="start" class="mono">DATETIME</text>
+      <text x="424" y="532" text-anchor="end" class="keys">M</text>
+    </g>
+  </g>
+  <g id="device_archive" class="entity">
+    <rect x="550" y="231" width="404" height="334" class="frame" />
+    <rect x="550.7" y="231.7" width="402.6" height="39.3" fill="#E8F0F8" />
+    <line x1="550" y1="271" x2="954" y2="271" class="divider" />
+    <text x="752" y="257" text-anchor="middle" class="title">设备档案 (device_archive)</text>
+    <line x1="780" y1="271" x2="780" y2="565" class="column" />
+    <line x1="885" y1="271" x2="885" y2="565" class="column" />
+    <line x1="550" y1="302" x2="954" y2="302" class="divider" />
+    <g id="device_archive-device_id" data-column="device_id">
+      <title>设备编号（唯一标识）
+device_archive.device_id  VARCHAR(32)
+NOT NULL</title>
+      <text x="562" y="294" text-anchor="start" class="pk">设备编号</text>
+      <text x="652" y="294" text-anchor="start" class="mono pk">device_id</text>
+      <text x="785" y="294" text-anchor="start" class="mono">VARCHAR(32)</text>
+      <text x="942" y="294" text-anchor="end" class="keys">PK,M</text>
+    </g>
+    <g id="device_archive-device_name" data-column="device_name">
+      <title>设备名称
+device_archive.device_name  VARCHAR(100)
+NOT NULL</title>
+      <text x="562" y="320" text-anchor="start" class="field">设备名称</text>
+      <text x="652" y="320" text-anchor="start" class="mono">device_name</text>
+      <text x="785" y="320" text-anchor="start" class="mono">VARCHAR(100)</text>
+      <text x="942" y="320" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_archive-device_type" data-column="device_type">
+      <title>设备类型：SENSOR/CAMERA/ALARM
+device_archive.device_type  VARCHAR(16)
+NOT NULL</title>
+      <text x="562" y="346" text-anchor="start" class="field">设备类型</text>
+      <text x="652" y="346" text-anchor="start" class="mono">device_type</text>
+      <text x="785" y="346" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="942" y="346" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_archive-model_spec" data-column="model_spec">
+      <title>型号规格
+device_archive.model_spec  VARCHAR(64)
+NOT NULL</title>
+      <text x="562" y="372" text-anchor="start" class="field">型号规格</text>
+      <text x="652" y="372" text-anchor="start" class="mono">model_spec</text>
+      <text x="785" y="372" text-anchor="start" class="mono">VARCHAR(64)</text>
+      <text x="942" y="372" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_archive-purchased_date" data-column="purchased_date">
+      <title>采购日期
+device_archive.purchased_date  DATE
+NOT NULL</title>
+      <text x="562" y="398" text-anchor="start" class="field">采购日期</text>
+      <text x="652" y="398" text-anchor="start" class="mono">purchased_date</text>
+      <text x="785" y="398" text-anchor="start" class="mono">DATE</text>
+      <text x="942" y="398" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_archive-region_id" data-column="region_id">
+      <title>安装区域编号
+device_archive.region_id  VARCHAR(32)
+fk_dev_region → forest_region.region_id
+NOT NULL</title>
+      <text x="562" y="424" text-anchor="start" class="field">安装区域编号</text>
+      <text x="652" y="424" text-anchor="start" class="mono">region_id</text>
+      <text x="785" y="424" text-anchor="start" class="mono">VARCHAR(32)</text>
+      <text x="942" y="424" text-anchor="end" class="keys">FK,M</text>
+    </g>
+    <g id="device_archive-installer_user_id" data-column="installer_user_id">
+      <title>安装人员ID
+device_archive.installer_user_id  BIGINT
+fk_dev_install → sys_user.user_id
+NOT NULL</title>
+      <text x="562" y="450" text-anchor="start" class="field">安装人员编号</text>
+      <text x="652" y="450" text-anchor="start" class="mono">installer_user_id</text>
+      <text x="785" y="450" text-anchor="start" class="mono">BIGINT</text>
+      <text x="942" y="450" text-anchor="end" class="keys">FK,M</text>
+    </g>
+    <g id="device_archive-warranty_months" data-column="warranty_months">
+      <title>质保期（月）
+device_archive.warranty_months  INT
+NOT NULL</title>
+      <text x="562" y="476" text-anchor="start" class="field">质保月数</text>
+      <text x="652" y="476" text-anchor="start" class="mono">warranty_months</text>
+      <text x="785" y="476" text-anchor="start" class="mono">INT</text>
+      <text x="942" y="476" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_archive-is_mobile" data-column="is_mobile">
+      <title>是否移动设备：1是/0否
+device_archive.is_mobile  TINYINT(1)
+NOT NULL DEFAULT 0</title>
+      <text x="562" y="502" text-anchor="start" class="field">是否移动设备</text>
+      <text x="652" y="502" text-anchor="start" class="mono">is_mobile</text>
+      <text x="785" y="502" text-anchor="start" class="mono">TINYINT(1)</text>
+      <text x="942" y="502" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_archive-current_status" data-column="current_status">
+      <title>当前状态：NORMAL/FAULT/OFFLINE
+device_archive.current_status  VARCHAR(16)
+NOT NULL DEFAULT 'NORMAL'</title>
+      <text x="562" y="528" text-anchor="start" class="field">当前状态</text>
+      <text x="652" y="528" text-anchor="start" class="mono">current_status</text>
+      <text x="785" y="528" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="942" y="528" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_archive-status_updated_at" data-column="status_updated_at">
+      <title>当前状态生效时间（防迟到心跳覆盖新维护结果）
+device_archive.status_updated_at  DATETIME
+DEFAULT NULL</title>
+      <text x="562" y="554" text-anchor="start" class="field">状态生效时间</text>
+      <text x="652" y="554" text-anchor="start" class="mono">status_updated_at</text>
+      <text x="785" y="554" text-anchor="start" class="mono">DATETIME</text>
+    </g>
+  </g>
+  <g id="device_status_data" class="entity">
+    <rect x="1068" y="48" width="420" height="204" class="frame" />
+    <rect x="1068.7" y="48.7" width="418.6" height="39.3" fill="#E8F0F8" />
+    <line x1="1068" y1="88" x2="1488" y2="88" class="divider" />
+    <text x="1278" y="74" text-anchor="middle" class="title">设备运行状态数据 (device_status_data)</text>
+    <line x1="1314" y1="88" x2="1314" y2="252" class="column" />
+    <line x1="1419" y1="88" x2="1419" y2="252" class="column" />
+    <line x1="1068" y1="119" x2="1488" y2="119" class="divider" />
+    <g id="device_status_data-status_id" data-column="status_id">
+      <title>状态记录编号
+device_status_data.status_id  BIGINT
+NOT NULL AUTO_INCREMENT</title>
+      <text x="1080" y="111" text-anchor="start" class="pk">状态记录编号</text>
+      <text x="1170" y="111" text-anchor="start" class="mono pk">status_id</text>
+      <text x="1319" y="111" text-anchor="start" class="mono">BIGINT</text>
+      <text x="1476" y="111" text-anchor="end" class="keys">PK,M</text>
+    </g>
+    <g id="device_status_data-device_id" data-column="device_id">
+      <title>设备编号
+device_status_data.device_id  VARCHAR(32)
+fk_ds_device → device_archive.device_id
+uk_dev_status_time (device_id, collect_at)
+NOT NULL</title>
+      <text x="1080" y="137" text-anchor="start" class="field">设备编号</text>
+      <text x="1170" y="137" text-anchor="start" class="mono">device_id</text>
+      <text x="1319" y="137" text-anchor="start" class="mono">VARCHAR(32)</text>
+      <text x="1476" y="137" text-anchor="end" class="keys">FK,UK1,M</text>
+    </g>
+    <g id="device_status_data-collect_at" data-column="collect_at">
+      <title>采集时间（小时级）
+device_status_data.collect_at  DATETIME
+uk_dev_status_time (device_id, collect_at)
+NOT NULL</title>
+      <text x="1080" y="163" text-anchor="start" class="field">采集时间</text>
+      <text x="1170" y="163" text-anchor="start" class="mono">collect_at</text>
+      <text x="1319" y="163" text-anchor="start" class="mono">DATETIME</text>
+      <text x="1476" y="163" text-anchor="end" class="keys">UK1,M</text>
+    </g>
+    <g id="device_status_data-run_status" data-column="run_status">
+      <title>运行状态：NORMAL正常/FAULT故障/OFFLINE离线
+device_status_data.run_status  VARCHAR(16)
+NOT NULL</title>
+      <text x="1080" y="189" text-anchor="start" class="field">运行状态</text>
+      <text x="1170" y="189" text-anchor="start" class="mono">run_status</text>
+      <text x="1319" y="189" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="1476" y="189" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_status_data-battery_pct" data-column="battery_pct">
+      <title>电池电量百分比（仅移动设备有效，0~100）
+device_status_data.battery_pct  TINYINT
+DEFAULT NULL</title>
+      <text x="1080" y="215" text-anchor="start" class="field">电池电量</text>
+      <text x="1170" y="215" text-anchor="start" class="mono">battery_pct</text>
+      <text x="1319" y="215" text-anchor="start" class="mono">TINYINT</text>
+    </g>
+    <g id="device_status_data-signal_strength" data-column="signal_strength">
+      <title>信号强度（dBm，-120~0）
+device_status_data.signal_strength  SMALLINT
+NOT NULL</title>
+      <text x="1080" y="241" text-anchor="start" class="field">信号强度</text>
+      <text x="1170" y="241" text-anchor="start" class="mono">signal_strength</text>
+      <text x="1319" y="241" text-anchor="start" class="mono">SMALLINT</text>
+      <text x="1476" y="241" text-anchor="end" class="keys">M</text>
+    </g>
+  </g>
+  <g id="device_maintenance" class="entity">
+    <rect x="1068" y="304" width="420" height="334" class="frame" />
+    <rect x="1068.7" y="304.7" width="418.6" height="39.3" fill="#E8F0F8" />
+    <line x1="1068" y1="344" x2="1488" y2="344" class="divider" />
+    <text x="1278" y="330" text-anchor="middle" class="title">设备维护记录 (device_maintenance)</text>
+    <line x1="1314" y1="344" x2="1314" y2="638" class="column" />
+    <line x1="1419" y1="344" x2="1419" y2="638" class="column" />
+    <line x1="1068" y1="375" x2="1488" y2="375" class="divider" />
+    <g id="device_maintenance-maintenance_id" data-column="maintenance_id">
+      <title>维护编号
+device_maintenance.maintenance_id  BIGINT
+NOT NULL AUTO_INCREMENT</title>
+      <text x="1080" y="367" text-anchor="start" class="pk">维护编号</text>
+      <text x="1170" y="367" text-anchor="start" class="mono pk">maintenance_id</text>
+      <text x="1319" y="367" text-anchor="start" class="mono">BIGINT</text>
+      <text x="1476" y="367" text-anchor="end" class="keys">PK,M</text>
+    </g>
+    <g id="device_maintenance-device_id" data-column="device_id">
+      <title>设备编号
+device_maintenance.device_id  VARCHAR(32)
+fk_dm_device → device_archive.device_id
+NOT NULL</title>
+      <text x="1080" y="393" text-anchor="start" class="field">设备编号</text>
+      <text x="1170" y="393" text-anchor="start" class="mono">device_id</text>
+      <text x="1319" y="393" text-anchor="start" class="mono">VARCHAR(32)</text>
+      <text x="1476" y="393" text-anchor="end" class="keys">FK,M</text>
+    </g>
+    <g id="device_maintenance-maintenance_type" data-column="maintenance_type">
+      <title>维护类型：INSPECT巡检/REPAIR维修/REPLACE更换
+device_maintenance.maintenance_type  VARCHAR(16)
+NOT NULL</title>
+      <text x="1080" y="419" text-anchor="start" class="field">维护类型</text>
+      <text x="1170" y="419" text-anchor="start" class="mono">maintenance_type</text>
+      <text x="1319" y="419" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="1476" y="419" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_maintenance-dispatched_at" data-column="dispatched_at">
+      <title>派单时间
+device_maintenance.dispatched_at  DATETIME
+NOT NULL</title>
+      <text x="1080" y="445" text-anchor="start" class="field">派单时间</text>
+      <text x="1170" y="445" text-anchor="start" class="mono">dispatched_at</text>
+      <text x="1319" y="445" text-anchor="start" class="mono">DATETIME</text>
+      <text x="1476" y="445" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_maintenance-maintained_at" data-column="maintained_at">
+      <title>维护完成时间
+device_maintenance.maintained_at  DATETIME
+NOT NULL</title>
+      <text x="1080" y="471" text-anchor="start" class="field">维护完成时间</text>
+      <text x="1170" y="471" text-anchor="start" class="mono">maintained_at</text>
+      <text x="1319" y="471" text-anchor="start" class="mono">DATETIME</text>
+      <text x="1476" y="471" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_maintenance-maintainer_user_id" data-column="maintainer_user_id">
+      <title>维护人员ID
+device_maintenance.maintainer_user_id  BIGINT
+fk_dm_user → sys_user.user_id
+NOT NULL</title>
+      <text x="1080" y="497" text-anchor="start" class="field">维护人员编号</text>
+      <text x="1170" y="497" text-anchor="start" class="mono">maintainer_user_id</text>
+      <text x="1319" y="497" text-anchor="start" class="mono">BIGINT</text>
+      <text x="1476" y="497" text-anchor="end" class="keys">FK,M</text>
+    </g>
+    <g id="device_maintenance-before_status" data-column="before_status">
+      <title>维护前状态
+device_maintenance.before_status  VARCHAR(16)
+NOT NULL</title>
+      <text x="1080" y="523" text-anchor="start" class="field">维护前状态</text>
+      <text x="1170" y="523" text-anchor="start" class="mono">before_status</text>
+      <text x="1319" y="523" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="1476" y="523" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_maintenance-after_status" data-column="after_status">
+      <title>维护后状态
+device_maintenance.after_status  VARCHAR(16)
+NOT NULL</title>
+      <text x="1080" y="549" text-anchor="start" class="field">维护后状态</text>
+      <text x="1170" y="549" text-anchor="start" class="mono">after_status</text>
+      <text x="1319" y="549" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="1476" y="549" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_maintenance-maintenance_cost" data-column="maintenance_cost">
+      <title>维护费用（元）
+device_maintenance.maintenance_cost  DECIMAL(10,2)
+NOT NULL DEFAULT 0.00</title>
+      <text x="1080" y="575" text-anchor="start" class="field">维护费用</text>
+      <text x="1170" y="575" text-anchor="start" class="mono">maintenance_cost</text>
+      <text x="1319" y="575" text-anchor="start" class="mono">DECIMAL(10,2)</text>
+      <text x="1476" y="575" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_maintenance-maintenance_content" data-column="maintenance_content">
+      <title>维护内容描述
+device_maintenance.maintenance_content  VARCHAR(500)
+NOT NULL</title>
+      <text x="1080" y="601" text-anchor="start" class="field">维护内容描述</text>
+      <text x="1170" y="601" text-anchor="start" class="mono">maintenance_content</text>
+      <text x="1319" y="601" text-anchor="start" class="mono">VARCHAR(500)</text>
+      <text x="1476" y="601" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="device_maintenance-maintenance_result" data-column="maintenance_result">
+      <title>维护结果
+device_maintenance.maintenance_result  VARCHAR(200)
+NOT NULL</title>
+      <text x="1080" y="627" text-anchor="start" class="field">维护结果</text>
+      <text x="1170" y="627" text-anchor="start" class="mono">maintenance_result</text>
+      <text x="1319" y="627" text-anchor="start" class="mono">VARCHAR(200)</text>
+      <text x="1476" y="627" text-anchor="end" class="keys">M</text>
+    </g>
+  </g>
+  <g id="legend">
+    <rect x="1084" y="692" width="404" height="170" class="frame" />
+    <rect x="1084.7" y="692.7" width="402.6" height="30.3" fill="#E8F0F8" />
+    <line x1="1084" y1="723" x2="1488" y2="723" class="divider" />
+    <text x="1096" y="713" text-anchor="start" class="legend-title">图例</text>
+    <text x="1096" y="742" text-anchor="start" class="mono pk">PK</text>
+    <text x="1122" y="742" text-anchor="start" class="small">主码</text>
+    <text x="1189" y="742" text-anchor="start" class="mono">FK</text>
+    <text x="1214" y="742" text-anchor="start" class="small">外码</text>
+    <text x="1282" y="742" text-anchor="start" class="mono">UK</text>
+    <text x="1308" y="742" text-anchor="start" class="small">唯一约束</text>
+    <text x="1403" y="742" text-anchor="start" class="mono">M</text>
+    <text x="1422" y="742" text-anchor="start" class="small">非空</text>
+    <text x="1096" y="764" text-anchor="start" class="mono">UK1 / UK2</text>
+    <text x="1174" y="764" text-anchor="start" class="small">同号字段合起来构成一个联合唯一键</text>
+    <line x1="1096" y1="774" x2="1476" y2="774" class="column" />
+    <line x1="1096" y1="793" x2="1131" y2="793" class="route" />
+    <g transform="matrix(-1 0 0 -1 1131 793)" data-marker="11" class="marker">
+      <path d="M 6 -6 V 6" />
+      <path d="M 14 -6 V 6" />
+    </g>
+    <text x="1142" y="797" text-anchor="start" class="mono">||</text>
+    <text x="1168" y="797" text-anchor="start" class="small">(1,1) 恰好一条</text>
+    <line x1="1296" y1="793" x2="1331" y2="793" class="route" />
+    <g transform="matrix(-1 0 0 -1 1331 793)" data-marker="01" class="marker">
+      <path d="M 6 -6 V 6" />
+      <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+    </g>
+    <text x="1342" y="797" text-anchor="start" class="mono">|o</text>
+    <text x="1368" y="797" text-anchor="start" class="small">(0,1) 零或一条</text>
+    <line x1="1096" y1="815" x2="1131" y2="815" class="route" />
+    <g transform="matrix(-1 0 0 -1 1131 815)" data-marker="1n" class="marker">
+      <path d="M 1 -6 L 12 0 L 1 6" />
+      <path d="M 18 -6 V 6" />
+    </g>
+    <text x="1142" y="819" text-anchor="start" class="mono">|&lt;</text>
+    <text x="1168" y="819" text-anchor="start" class="small">(1,n) 一条或多条</text>
+    <line x1="1296" y1="815" x2="1331" y2="815" class="route" />
+    <g transform="matrix(-1 0 0 -1 1331 815)" data-marker="0n" class="marker">
+      <path d="M 1 -6 L 12 0 L 1 6" />
+      <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+    </g>
+    <text x="1342" y="819" text-anchor="start" class="mono">o&lt;</text>
+    <text x="1368" y="819" text-anchor="start" class="small">(0,n) 零或多条</text>
+    <text x="1096" y="845" text-anchor="start" class="small">注：status_updated_at 防止迟到心跳覆盖维护状态。</text>
+  </g>
+</svg>
+</body>
+</html>

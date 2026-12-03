@@ -1,0 +1,832 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device" compressed="false">
+  <diagram id="fig-4-4-er-dev" name="图 4-4 设备管理业务线局部 E-R 图">
+    <mxGraphModel grid="0" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1520" pageHeight="920" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell parent="1" style="swimlane;horizontal=1;startSize=40;rounded=0;collapsible=0;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fontColor=#20364B;strokeColor=#2C3E50;strokeWidth=1.4;fillColor=#E8F0F8;swimlaneFillColor=#FFFFFF;pointerEvents=1;swimlaneLine=0;spacing=0;align=center;spacingLeft=0;container=1;recursiveResize=0;" vertex="1" connectable="1" id="forest_region" value="林草区域 (forest_region)">
+          <mxGeometry x="32" y="261" width="404" height="282" as="geometry" />
+        </mxCell>
+        <mxCell parent="forest_region" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="forest_region-heading-rule" value="">
+          <mxGeometry x="0.7" y="39.5" width="402.6" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="forest_region" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="forest_region-column-230" value="">
+          <mxGeometry x="229.5" y="40" width="1" height="241.3" as="geometry" />
+        </mxCell>
+        <mxCell parent="forest_region" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="forest_region-column-335" value="">
+          <mxGeometry x="334.5" y="40" width="1" height="241.3" as="geometry" />
+        </mxCell>
+        <mxCell parent="forest_region" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="forest_region-pk-rule" value="">
+          <mxGeometry x="0.7" y="70.5" width="402.6" height="1" as="geometry" />
+        </mxCell>
+        <object id="forest_region-region_id-cn" label="区域编号" tooltip="区域编号（如REG-F01） · forest_region.region_id  VARCHAR(32) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="45" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-region_id-name" label="region_id" tooltip="区域编号（如REG-F01） · forest_region.region_id  VARCHAR(32) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="45" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-region_id-type" value="VARCHAR(32)">
+          <mxGeometry x="235" y="45" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-region_id-keys" label="PK,M" tooltip="区域编号（如REG-F01） · forest_region.region_id  VARCHAR(32) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="45" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-region_name-cn" label="区域名称" tooltip="区域名称 · forest_region.region_name  VARCHAR(100) · uk_region_name (region_name) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="71" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-region_name-name" label="region_name" tooltip="区域名称 · forest_region.region_name  VARCHAR(100) · uk_region_name (region_name) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="71" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-region_name-type" value="VARCHAR(100)">
+          <mxGeometry x="235" y="71" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-region_name-keys" label="UK,M" tooltip="区域名称 · forest_region.region_name  VARCHAR(100) · uk_region_name (region_name) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="71" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-region_type-cn" label="区域类型" tooltip="区域类型：FOREST森林/GRASSLAND草地 · forest_region.region_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="97" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-region_type-name" label="region_type" tooltip="区域类型：FOREST森林/GRASSLAND草地 · forest_region.region_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="97" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-region_type-type" value="VARCHAR(16)">
+          <mxGeometry x="235" y="97" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-region_type-keys" label="M" tooltip="区域类型：FOREST森林/GRASSLAND草地 · forest_region.region_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="97" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-longitude-cn" label="中心经度" tooltip="中心经度（-180~180） · forest_region.longitude  DECIMAL(10,6) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="123" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-longitude-name" label="longitude" tooltip="中心经度（-180~180） · forest_region.longitude  DECIMAL(10,6) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="123" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-longitude-type" value="DECIMAL(10,6)">
+          <mxGeometry x="235" y="123" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-longitude-keys" label="M" tooltip="中心经度（-180~180） · forest_region.longitude  DECIMAL(10,6) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="123" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-latitude-cn" label="中心纬度" tooltip="中心纬度（-90~90） · forest_region.latitude  DECIMAL(10,6) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="149" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-latitude-name" label="latitude" tooltip="中心纬度（-90~90） · forest_region.latitude  DECIMAL(10,6) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="149" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-latitude-type" value="DECIMAL(10,6)">
+          <mxGeometry x="235" y="149" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-latitude-keys" label="M" tooltip="中心纬度（-90~90） · forest_region.latitude  DECIMAL(10,6) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="149" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-area_hectares-cn" label="区域面积" tooltip="区域面积（公顷） · forest_region.area_hectares  DECIMAL(10,2) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="175" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-area_hectares-name" label="area_hectares" tooltip="区域面积（公顷） · forest_region.area_hectares  DECIMAL(10,2) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="175" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-area_hectares-type" value="DECIMAL(10,2)">
+          <mxGeometry x="235" y="175" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-area_hectares-keys" label="M" tooltip="区域面积（公顷） · forest_region.area_hectares  DECIMAL(10,2) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="175" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-manager_user_id-cn" label="当前负责人" tooltip="当前负责人ID（区域护林员） · forest_region.manager_user_id  BIGINT · fk_region_mgr → sys_user.user_id · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="201" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-manager_user_id-name" label="manager_user_id" tooltip="当前负责人ID（区域护林员） · forest_region.manager_user_id  BIGINT · fk_region_mgr → sys_user.user_id · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="201" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-manager_user_id-type" value="BIGINT">
+          <mxGeometry x="235" y="201" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-manager_user_id-keys" label="FK,M" tooltip="当前负责人ID（区域护林员） · forest_region.manager_user_id  BIGINT · fk_region_mgr → sys_user.user_id · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="201" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-is_public_env-cn" label="公开环境汇总" tooltip="是否公开该区域非涉密环境日汇总 · forest_region.is_public_env  TINYINT(1) · NOT NULL DEFAULT 0">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="227" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-is_public_env-name" label="is_public_env" tooltip="是否公开该区域非涉密环境日汇总 · forest_region.is_public_env  TINYINT(1) · NOT NULL DEFAULT 0">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="227" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-is_public_env-type" value="TINYINT(1)">
+          <mxGeometry x="235" y="227" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-is_public_env-keys" label="M" tooltip="是否公开该区域非涉密环境日汇总 · forest_region.is_public_env  TINYINT(1) · NOT NULL DEFAULT 0">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="227" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-created_at-cn" label="建档时间" tooltip="建档时间 · forest_region.created_at  DATETIME · NOT NULL DEFAULT CURRENT_TIMESTAMP">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="253" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-created_at-name" label="created_at" tooltip="建档时间 · forest_region.created_at  DATETIME · NOT NULL DEFAULT CURRENT_TIMESTAMP">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="253" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-created_at-type" value="DATETIME">
+          <mxGeometry x="235" y="253" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-created_at-keys" label="M" tooltip="建档时间 · forest_region.created_at  DATETIME · NOT NULL DEFAULT CURRENT_TIMESTAMP">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="253" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="1" style="swimlane;horizontal=1;startSize=40;rounded=0;collapsible=0;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fontColor=#20364B;strokeColor=#2C3E50;strokeWidth=1.4;fillColor=#E8F0F8;swimlaneFillColor=#FFFFFF;pointerEvents=1;swimlaneLine=0;spacing=0;align=center;spacingLeft=0;container=1;recursiveResize=0;" vertex="1" connectable="1" id="device_archive" value="设备档案 (device_archive)">
+          <mxGeometry x="550" y="231" width="404" height="334" as="geometry" />
+        </mxCell>
+        <mxCell parent="device_archive" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="device_archive-heading-rule" value="">
+          <mxGeometry x="0.7" y="39.5" width="402.6" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="device_archive" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="device_archive-column-230" value="">
+          <mxGeometry x="229.5" y="40" width="1" height="293.3" as="geometry" />
+        </mxCell>
+        <mxCell parent="device_archive" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="device_archive-column-335" value="">
+          <mxGeometry x="334.5" y="40" width="1" height="293.3" as="geometry" />
+        </mxCell>
+        <mxCell parent="device_archive" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="device_archive-pk-rule" value="">
+          <mxGeometry x="0.7" y="70.5" width="402.6" height="1" as="geometry" />
+        </mxCell>
+        <object id="device_archive-device_id-cn" label="设备编号" tooltip="设备编号（唯一标识） · device_archive.device_id  VARCHAR(32) · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="45" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-device_id-name" label="device_id" tooltip="设备编号（唯一标识） · device_archive.device_id  VARCHAR(32) · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="45" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_archive-device_id-type" value="VARCHAR(32)">
+          <mxGeometry x="235" y="45" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_archive-device_id-keys" label="PK,M" tooltip="设备编号（唯一标识） · device_archive.device_id  VARCHAR(32) · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="45" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-device_name-cn" label="设备名称" tooltip="设备名称 · device_archive.device_name  VARCHAR(100) · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="71" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-device_name-name" label="device_name" tooltip="设备名称 · device_archive.device_name  VARCHAR(100) · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="71" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_archive-device_name-type" value="VARCHAR(100)">
+          <mxGeometry x="235" y="71" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_archive-device_name-keys" label="M" tooltip="设备名称 · device_archive.device_name  VARCHAR(100) · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="71" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-device_type-cn" label="设备类型" tooltip="设备类型：SENSOR/CAMERA/ALARM · device_archive.device_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="97" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-device_type-name" label="device_type" tooltip="设备类型：SENSOR/CAMERA/ALARM · device_archive.device_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="97" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_archive-device_type-type" value="VARCHAR(16)">
+          <mxGeometry x="235" y="97" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_archive-device_type-keys" label="M" tooltip="设备类型：SENSOR/CAMERA/ALARM · device_archive.device_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="97" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-model_spec-cn" label="型号规格" tooltip="型号规格 · device_archive.model_spec  VARCHAR(64) · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="123" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-model_spec-name" label="model_spec" tooltip="型号规格 · device_archive.model_spec  VARCHAR(64) · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="123" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_archive-model_spec-type" value="VARCHAR(64)">
+          <mxGeometry x="235" y="123" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_archive-model_spec-keys" label="M" tooltip="型号规格 · device_archive.model_spec  VARCHAR(64) · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="123" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-purchased_date-cn" label="采购日期" tooltip="采购日期 · device_archive.purchased_date  DATE · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="149" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-purchased_date-name" label="purchased_date" tooltip="采购日期 · device_archive.purchased_date  DATE · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="149" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_archive-purchased_date-type" value="DATE">
+          <mxGeometry x="235" y="149" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_archive-purchased_date-keys" label="M" tooltip="采购日期 · device_archive.purchased_date  DATE · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="149" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-region_id-cn" label="安装区域编号" tooltip="安装区域编号 · device_archive.region_id  VARCHAR(32) · fk_dev_region → forest_region.region_id · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="175" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-region_id-name" label="region_id" tooltip="安装区域编号 · device_archive.region_id  VARCHAR(32) · fk_dev_region → forest_region.region_id · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="175" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_archive-region_id-type" value="VARCHAR(32)">
+          <mxGeometry x="235" y="175" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_archive-region_id-keys" label="FK,M" tooltip="安装区域编号 · device_archive.region_id  VARCHAR(32) · fk_dev_region → forest_region.region_id · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="175" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-installer_user_id-cn" label="安装人员编号" tooltip="安装人员ID · device_archive.installer_user_id  BIGINT · fk_dev_install → sys_user.user_id · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="201" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-installer_user_id-name" label="installer_user_id" tooltip="安装人员ID · device_archive.installer_user_id  BIGINT · fk_dev_install → sys_user.user_id · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="201" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_archive-installer_user_id-type" value="BIGINT">
+          <mxGeometry x="235" y="201" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_archive-installer_user_id-keys" label="FK,M" tooltip="安装人员ID · device_archive.installer_user_id  BIGINT · fk_dev_install → sys_user.user_id · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="201" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-warranty_months-cn" label="质保月数" tooltip="质保期（月） · device_archive.warranty_months  INT · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="227" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-warranty_months-name" label="warranty_months" tooltip="质保期（月） · device_archive.warranty_months  INT · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="227" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_archive-warranty_months-type" value="INT">
+          <mxGeometry x="235" y="227" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_archive-warranty_months-keys" label="M" tooltip="质保期（月） · device_archive.warranty_months  INT · NOT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="227" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-is_mobile-cn" label="是否移动设备" tooltip="是否移动设备：1是/0否 · device_archive.is_mobile  TINYINT(1) · NOT NULL DEFAULT 0">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="253" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-is_mobile-name" label="is_mobile" tooltip="是否移动设备：1是/0否 · device_archive.is_mobile  TINYINT(1) · NOT NULL DEFAULT 0">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="253" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_archive-is_mobile-type" value="TINYINT(1)">
+          <mxGeometry x="235" y="253" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_archive-is_mobile-keys" label="M" tooltip="是否移动设备：1是/0否 · device_archive.is_mobile  TINYINT(1) · NOT NULL DEFAULT 0">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="253" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-current_status-cn" label="当前状态" tooltip="当前状态：NORMAL/FAULT/OFFLINE · device_archive.current_status  VARCHAR(16) · NOT NULL DEFAULT 'NORMAL'">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="279" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-current_status-name" label="current_status" tooltip="当前状态：NORMAL/FAULT/OFFLINE · device_archive.current_status  VARCHAR(16) · NOT NULL DEFAULT 'NORMAL'">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="279" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_archive-current_status-type" value="VARCHAR(16)">
+          <mxGeometry x="235" y="279" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_archive-current_status-keys" label="M" tooltip="当前状态：NORMAL/FAULT/OFFLINE · device_archive.current_status  VARCHAR(16) · NOT NULL DEFAULT 'NORMAL'">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="279" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-status_updated_at-cn" label="状态生效时间" tooltip="当前状态生效时间（防迟到心跳覆盖新维护结果） · device_archive.status_updated_at  DATETIME · DEFAULT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="305" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_archive-status_updated_at-name" label="status_updated_at" tooltip="当前状态生效时间（防迟到心跳覆盖新维护结果） · device_archive.status_updated_at  DATETIME · DEFAULT NULL">
+          <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="305" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_archive" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_archive-status_updated_at-type" value="DATETIME">
+          <mxGeometry x="235" y="305" width="100" height="26" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" style="swimlane;horizontal=1;startSize=40;rounded=0;collapsible=0;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fontColor=#20364B;strokeColor=#2C3E50;strokeWidth=1.4;fillColor=#E8F0F8;swimlaneFillColor=#FFFFFF;pointerEvents=1;swimlaneLine=0;spacing=0;align=center;spacingLeft=0;container=1;recursiveResize=0;" vertex="1" connectable="1" id="device_status_data" value="设备运行状态数据 (device_status_data)">
+          <mxGeometry x="1068" y="48" width="420" height="204" as="geometry" />
+        </mxCell>
+        <mxCell parent="device_status_data" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="device_status_data-heading-rule" value="">
+          <mxGeometry x="0.7" y="39.5" width="418.6" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="device_status_data" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="device_status_data-column-246" value="">
+          <mxGeometry x="245.5" y="40" width="1" height="163.3" as="geometry" />
+        </mxCell>
+        <mxCell parent="device_status_data" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="device_status_data-column-351" value="">
+          <mxGeometry x="350.5" y="40" width="1" height="163.3" as="geometry" />
+        </mxCell>
+        <mxCell parent="device_status_data" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="device_status_data-pk-rule" value="">
+          <mxGeometry x="0.7" y="70.5" width="418.6" height="1" as="geometry" />
+        </mxCell>
+        <object id="device_status_data-status_id-cn" label="状态记录编号" tooltip="状态记录编号 · device_status_data.status_id  BIGINT · NOT NULL AUTO_INCREMENT">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="45" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_status_data-status_id-name" label="status_id" tooltip="状态记录编号 · device_status_data.status_id  BIGINT · NOT NULL AUTO_INCREMENT">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="45" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_status_data-status_id-type" value="BIGINT">
+          <mxGeometry x="251" y="45" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_status_data-status_id-keys" label="PK,M" tooltip="状态记录编号 · device_status_data.status_id  BIGINT · NOT NULL AUTO_INCREMENT">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="45" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_status_data-device_id-cn" label="设备编号" tooltip="设备编号 · device_status_data.device_id  VARCHAR(32) · fk_ds_device → device_archive.device_id · uk_dev_status_time (device_id, collect_at) · NOT NULL">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="71" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_status_data-device_id-name" label="device_id" tooltip="设备编号 · device_status_data.device_id  VARCHAR(32) · fk_ds_device → device_archive.device_id · uk_dev_status_time (device_id, collect_at) · NOT NULL">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="71" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_status_data-device_id-type" value="VARCHAR(32)">
+          <mxGeometry x="251" y="71" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_status_data-device_id-keys" label="FK,UK1,M" tooltip="设备编号 · device_status_data.device_id  VARCHAR(32) · fk_ds_device → device_archive.device_id · uk_dev_status_time (device_id, collect_at) · NOT NULL">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="71" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_status_data-collect_at-cn" label="采集时间" tooltip="采集时间（小时级） · device_status_data.collect_at  DATETIME · uk_dev_status_time (device_id, collect_at) · NOT NULL">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="97" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_status_data-collect_at-name" label="collect_at" tooltip="采集时间（小时级） · device_status_data.collect_at  DATETIME · uk_dev_status_time (device_id, collect_at) · NOT NULL">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="97" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_status_data-collect_at-type" value="DATETIME">
+          <mxGeometry x="251" y="97" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_status_data-collect_at-keys" label="UK1,M" tooltip="采集时间（小时级） · device_status_data.collect_at  DATETIME · uk_dev_status_time (device_id, collect_at) · NOT NULL">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="97" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_status_data-run_status-cn" label="运行状态" tooltip="运行状态：NORMAL正常/FAULT故障/OFFLINE离线 · device_status_data.run_status  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="123" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_status_data-run_status-name" label="run_status" tooltip="运行状态：NORMAL正常/FAULT故障/OFFLINE离线 · device_status_data.run_status  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="123" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_status_data-run_status-type" value="VARCHAR(16)">
+          <mxGeometry x="251" y="123" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_status_data-run_status-keys" label="M" tooltip="运行状态：NORMAL正常/FAULT故障/OFFLINE离线 · device_status_data.run_status  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="123" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_status_data-battery_pct-cn" label="电池电量" tooltip="电池电量百分比（仅移动设备有效，0~100） · device_status_data.battery_pct  TINYINT · DEFAULT NULL">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="149" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_status_data-battery_pct-name" label="battery_pct" tooltip="电池电量百分比（仅移动设备有效，0~100） · device_status_data.battery_pct  TINYINT · DEFAULT NULL">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="149" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_status_data-battery_pct-type" value="TINYINT">
+          <mxGeometry x="251" y="149" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_status_data-signal_strength-cn" label="信号强度" tooltip="信号强度（dBm，-120~0） · device_status_data.signal_strength  SMALLINT · NOT NULL">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="175" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_status_data-signal_strength-name" label="signal_strength" tooltip="信号强度（dBm，-120~0） · device_status_data.signal_strength  SMALLINT · NOT NULL">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="175" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_status_data-signal_strength-type" value="SMALLINT">
+          <mxGeometry x="251" y="175" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_status_data-signal_strength-keys" label="M" tooltip="信号强度（dBm，-120~0） · device_status_data.signal_strength  SMALLINT · NOT NULL">
+          <mxCell parent="device_status_data" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="175" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="1" style="swimlane;horizontal=1;startSize=40;rounded=0;collapsible=0;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fontColor=#20364B;strokeColor=#2C3E50;strokeWidth=1.4;fillColor=#E8F0F8;swimlaneFillColor=#FFFFFF;pointerEvents=1;swimlaneLine=0;spacing=0;align=center;spacingLeft=0;container=1;recursiveResize=0;" vertex="1" connectable="1" id="device_maintenance" value="设备维护记录 (device_maintenance)">
+          <mxGeometry x="1068" y="304" width="420" height="334" as="geometry" />
+        </mxCell>
+        <mxCell parent="device_maintenance" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="device_maintenance-heading-rule" value="">
+          <mxGeometry x="0.7" y="39.5" width="418.6" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="device_maintenance" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="device_maintenance-column-246" value="">
+          <mxGeometry x="245.5" y="40" width="1" height="293.3" as="geometry" />
+        </mxCell>
+        <mxCell parent="device_maintenance" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="device_maintenance-column-351" value="">
+          <mxGeometry x="350.5" y="40" width="1" height="293.3" as="geometry" />
+        </mxCell>
+        <mxCell parent="device_maintenance" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="device_maintenance-pk-rule" value="">
+          <mxGeometry x="0.7" y="70.5" width="418.6" height="1" as="geometry" />
+        </mxCell>
+        <object id="device_maintenance-maintenance_id-cn" label="维护编号" tooltip="维护编号 · device_maintenance.maintenance_id  BIGINT · NOT NULL AUTO_INCREMENT">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="45" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-maintenance_id-name" label="maintenance_id" tooltip="维护编号 · device_maintenance.maintenance_id  BIGINT · NOT NULL AUTO_INCREMENT">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="45" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_maintenance-maintenance_id-type" value="BIGINT">
+          <mxGeometry x="251" y="45" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_maintenance-maintenance_id-keys" label="PK,M" tooltip="维护编号 · device_maintenance.maintenance_id  BIGINT · NOT NULL AUTO_INCREMENT">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="45" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-device_id-cn" label="设备编号" tooltip="设备编号 · device_maintenance.device_id  VARCHAR(32) · fk_dm_device → device_archive.device_id · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="71" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-device_id-name" label="device_id" tooltip="设备编号 · device_maintenance.device_id  VARCHAR(32) · fk_dm_device → device_archive.device_id · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="71" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_maintenance-device_id-type" value="VARCHAR(32)">
+          <mxGeometry x="251" y="71" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_maintenance-device_id-keys" label="FK,M" tooltip="设备编号 · device_maintenance.device_id  VARCHAR(32) · fk_dm_device → device_archive.device_id · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="71" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-maintenance_type-cn" label="维护类型" tooltip="维护类型：INSPECT巡检/REPAIR维修/REPLACE更换 · device_maintenance.maintenance_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="97" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-maintenance_type-name" label="maintenance_type" tooltip="维护类型：INSPECT巡检/REPAIR维修/REPLACE更换 · device_maintenance.maintenance_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="97" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_maintenance-maintenance_type-type" value="VARCHAR(16)">
+          <mxGeometry x="251" y="97" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_maintenance-maintenance_type-keys" label="M" tooltip="维护类型：INSPECT巡检/REPAIR维修/REPLACE更换 · device_maintenance.maintenance_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="97" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-dispatched_at-cn" label="派单时间" tooltip="派单时间 · device_maintenance.dispatched_at  DATETIME · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="123" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-dispatched_at-name" label="dispatched_at" tooltip="派单时间 · device_maintenance.dispatched_at  DATETIME · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="123" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_maintenance-dispatched_at-type" value="DATETIME">
+          <mxGeometry x="251" y="123" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_maintenance-dispatched_at-keys" label="M" tooltip="派单时间 · device_maintenance.dispatched_at  DATETIME · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="123" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-maintained_at-cn" label="维护完成时间" tooltip="维护完成时间 · device_maintenance.maintained_at  DATETIME · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="149" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-maintained_at-name" label="maintained_at" tooltip="维护完成时间 · device_maintenance.maintained_at  DATETIME · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="149" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_maintenance-maintained_at-type" value="DATETIME">
+          <mxGeometry x="251" y="149" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_maintenance-maintained_at-keys" label="M" tooltip="维护完成时间 · device_maintenance.maintained_at  DATETIME · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="149" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-maintainer_user_id-cn" label="维护人员编号" tooltip="维护人员ID · device_maintenance.maintainer_user_id  BIGINT · fk_dm_user → sys_user.user_id · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="175" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-maintainer_user_id-name" label="maintainer_user_id" tooltip="维护人员ID · device_maintenance.maintainer_user_id  BIGINT · fk_dm_user → sys_user.user_id · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="175" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_maintenance-maintainer_user_id-type" value="BIGINT">
+          <mxGeometry x="251" y="175" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_maintenance-maintainer_user_id-keys" label="FK,M" tooltip="维护人员ID · device_maintenance.maintainer_user_id  BIGINT · fk_dm_user → sys_user.user_id · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="175" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-before_status-cn" label="维护前状态" tooltip="维护前状态 · device_maintenance.before_status  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="201" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-before_status-name" label="before_status" tooltip="维护前状态 · device_maintenance.before_status  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="201" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_maintenance-before_status-type" value="VARCHAR(16)">
+          <mxGeometry x="251" y="201" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_maintenance-before_status-keys" label="M" tooltip="维护前状态 · device_maintenance.before_status  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="201" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-after_status-cn" label="维护后状态" tooltip="维护后状态 · device_maintenance.after_status  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="227" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-after_status-name" label="after_status" tooltip="维护后状态 · device_maintenance.after_status  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="227" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_maintenance-after_status-type" value="VARCHAR(16)">
+          <mxGeometry x="251" y="227" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_maintenance-after_status-keys" label="M" tooltip="维护后状态 · device_maintenance.after_status  VARCHAR(16) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="227" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-maintenance_cost-cn" label="维护费用" tooltip="维护费用（元） · device_maintenance.maintenance_cost  DECIMAL(10,2) · NOT NULL DEFAULT 0.00">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="253" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-maintenance_cost-name" label="maintenance_cost" tooltip="维护费用（元） · device_maintenance.maintenance_cost  DECIMAL(10,2) · NOT NULL DEFAULT 0.00">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="253" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_maintenance-maintenance_cost-type" value="DECIMAL(10,2)">
+          <mxGeometry x="251" y="253" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_maintenance-maintenance_cost-keys" label="M" tooltip="维护费用（元） · device_maintenance.maintenance_cost  DECIMAL(10,2) · NOT NULL DEFAULT 0.00">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="253" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-maintenance_content-cn" label="维护内容描述" tooltip="维护内容描述 · device_maintenance.maintenance_content  VARCHAR(500) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="279" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-maintenance_content-name" label="maintenance_content" tooltip="维护内容描述 · device_maintenance.maintenance_content  VARCHAR(500) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="279" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_maintenance-maintenance_content-type" value="VARCHAR(500)">
+          <mxGeometry x="251" y="279" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_maintenance-maintenance_content-keys" label="M" tooltip="维护内容描述 · device_maintenance.maintenance_content  VARCHAR(500) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="279" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-maintenance_result-cn" label="维护结果" tooltip="维护结果 · device_maintenance.maintenance_result  VARCHAR(200) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="305" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="device_maintenance-maintenance_result-name" label="maintenance_result" tooltip="维护结果 · device_maintenance.maintenance_result  VARCHAR(200) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="305" width="144" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="device_maintenance-maintenance_result-type" value="VARCHAR(200)">
+          <mxGeometry x="251" y="305" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="device_maintenance-maintenance_result-keys" label="M" tooltip="维护结果 · device_maintenance.maintenance_result  VARCHAR(200) · NOT NULL">
+          <mxCell parent="device_maintenance" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="352" y="305" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="edge-install" value="&lt;div style=&quot;width:106px;height:44px;border:1px solid #8C979D;background-color:#FCFBF6;text-align:center;white-space:nowrap;&quot;&gt;&lt;div style=&quot;font-family:Microsoft YaHei,sans-serif;font-size:13px;font-weight:bold;line-height:22px;&quot;&gt;安装于 (1:N)&lt;/div&gt;&lt;div style=&quot;font-family:Consolas,monospace;font-size:12.5px;line-height:17px;&quot;&gt;(1,1)&amp;nbsp;&amp;nbsp;&amp;nbsp;(0,n)&lt;/div&gt;&lt;/div&gt;" parent="1" edge="1" style="edgeStyle=segmentEdgeStyle;orthogonal=1;rounded=0;html=1;spacing=0;strokeWidth=1.3;strokeColor=#41576A;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;startFill=1;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.511976047904;entryPerimeter=0;" source="forest_region" target="device_archive">
+          <mxGeometry x="0" y="31" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-hourly" value="&lt;div style=&quot;width:106px;height:44px;border:1px solid #8C979D;background-color:#FCFBF6;text-align:center;white-space:nowrap;&quot;&gt;&lt;div style=&quot;font-family:Microsoft YaHei,sans-serif;font-size:13px;font-weight:bold;line-height:22px;&quot;&gt;小时上报 (1:N)&lt;/div&gt;&lt;div style=&quot;font-family:Consolas,monospace;font-size:12.5px;line-height:17px;&quot;&gt;(1,1)&amp;nbsp;&amp;nbsp;&amp;nbsp;(0,n)&lt;/div&gt;&lt;/div&gt;" parent="1" edge="1" style="edgeStyle=segmentEdgeStyle;orthogonal=1;rounded=0;html=1;spacing=0;strokeWidth=1.3;strokeColor=#41576A;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;startFill=1;endFill=1;exitX=1;exitY=0.314371257485;exitPerimeter=0;entryX=0;entryY=0.514705882353;entryPerimeter=0;" source="device_archive" target="device_status_data">
+          <mxGeometry x="0.808080808081" y="31" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1011" y="336" />
+              <mxPoint x="1011" y="153" />
+            </Array>
+            <mxPoint x="-28.5" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-maintenance" value="&lt;div style=&quot;width:106px;height:44px;border:1px solid #8C979D;background-color:#FCFBF6;text-align:center;white-space:nowrap;&quot;&gt;&lt;div style=&quot;font-family:Microsoft YaHei,sans-serif;font-size:13px;font-weight:bold;line-height:22px;&quot;&gt;维护留痕 (1:N)&lt;/div&gt;&lt;div style=&quot;font-family:Consolas,monospace;font-size:12.5px;line-height:17px;&quot;&gt;(1,1)&amp;nbsp;&amp;nbsp;&amp;nbsp;(0,n)&lt;/div&gt;&lt;/div&gt;" parent="1" edge="1" style="edgeStyle=segmentEdgeStyle;orthogonal=1;rounded=0;html=1;spacing=0;strokeWidth=1.3;strokeColor=#41576A;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;startFill=1;endFill=1;exitX=1;exitY=0.694610778443;exitPerimeter=0;entryX=0;entryY=0.476047904192;entryPerimeter=0;" source="device_archive" target="device_maintenance">
+          <mxGeometry x="0" y="31" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" style="swimlane;horizontal=1;startSize=31;rounded=0;collapsible=0;html=0;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#20364B;strokeColor=#2C3E50;strokeWidth=1.4;fillColor=#E8F0F8;swimlaneFillColor=#FFFFFF;pointerEvents=1;swimlaneLine=0;spacing=0;align=left;spacingLeft=12;container=1;recursiveResize=0;" vertex="1" connectable="0" id="legend" value="图例">
+          <mxGeometry x="1084" y="692" width="404" height="170" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="legend-heading-rule" value="">
+          <mxGeometry x="0.7" y="30.5" width="402.6" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-PK" value="PK">
+          <mxGeometry x="12" y="34" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-name-PK" value="主码">
+          <mxGeometry x="38" y="34" width="66" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-FK" value="FK">
+          <mxGeometry x="105" y="34" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-name-FK" value="外码">
+          <mxGeometry x="130" y="34" width="66" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-UK" value="UK">
+          <mxGeometry x="198" y="34" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-name-UK" value="唯一约束">
+          <mxGeometry x="224" y="34" width="66" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-M" value="M">
+          <mxGeometry x="319" y="34" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-name-M" value="非空">
+          <mxGeometry x="338" y="34" width="66" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-uk-group" value="UK1 / UK2">
+          <mxGeometry x="12" y="56" width="75" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-uk-explanation" value="同号字段合起来构成一个联合唯一键">
+          <mxGeometry x="90" y="56" width="300" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="legend-divider" value="">
+          <mxGeometry x="12" y="81.5" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-symbol-11" parent="legend" edge="1" style="startArrow=none;endArrow=ERmandOne;endFill=1;endSize=9;strokeWidth=1.3;strokeColor=#41576A;movable=0;editable=0;bendable=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="12" y="101" as="sourcePoint" />
+            <mxPoint x="47" y="101" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-pattern-11" value="||">
+          <mxGeometry x="58" y="91" width="24" height="20" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-meaning-11" value="(1,1) 恰好一条">
+          <mxGeometry x="84" y="91" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-symbol-01" parent="legend" edge="1" style="startArrow=none;endArrow=ERzeroToOne;endFill=1;endSize=9;strokeWidth=1.3;strokeColor=#41576A;movable=0;editable=0;bendable=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="212" y="101" as="sourcePoint" />
+            <mxPoint x="247" y="101" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-pattern-01" value="|o">
+          <mxGeometry x="258" y="91" width="24" height="20" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-meaning-01" value="(0,1) 零或一条">
+          <mxGeometry x="284" y="91" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-symbol-1n" parent="legend" edge="1" style="startArrow=none;endArrow=ERoneToMany;endFill=1;endSize=9;strokeWidth=1.3;strokeColor=#41576A;movable=0;editable=0;bendable=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="12" y="123" as="sourcePoint" />
+            <mxPoint x="47" y="123" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-pattern-1n" value="|&lt;">
+          <mxGeometry x="58" y="113" width="24" height="20" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-meaning-1n" value="(1,n) 一条或多条">
+          <mxGeometry x="84" y="113" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-symbol-0n" parent="legend" edge="1" style="startArrow=none;endArrow=ERzeroToMany;endFill=1;endSize=9;strokeWidth=1.3;strokeColor=#41576A;movable=0;editable=0;bendable=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="212" y="123" as="sourcePoint" />
+            <mxPoint x="247" y="123" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-pattern-0n" value="o&lt;">
+          <mxGeometry x="258" y="113" width="24" height="20" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-meaning-0n" value="(0,n) 零或多条">
+          <mxGeometry x="284" y="113" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-tenure-note" value="注：status_updated_at 防止迟到心跳覆盖维护状态。">
+          <mxGeometry x="12" y="138" width="380" height="23" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

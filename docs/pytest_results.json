@@ -1,83 +1,83 @@
 {
-  "timestamp": "2026-12-02 23:00:03",
-  "isolated_test_db": "smart_forestry_pytest_813c588b5048",
+  "timestamp": "2026-12-03 15:27:27",
+  "isolated_test_db": "smart_forestry_pytest_f56c532b5556",
   "exitstatus": 0,
   "total": 14,
   "passed": 14,
   "failed": 0,
   "errors": 0,
   "skipped": 0,
-  "duration_seconds": 7.83,
+  "duration_seconds": 14.54,
   "tests": [
     {
       "nodeid": "tests/test_persistence.py::test_01_list_regions_normal",
       "outcome": "passed",
-      "duration_sec": 0.0889
+      "duration_sec": 0.2413
     },
     {
       "nodeid": "tests/test_persistence.py::test_02_ingest_and_idempotent_alert_trigger",
       "outcome": "passed",
-      "duration_sec": 0.065
+      "duration_sec": 0.1265
     },
     {
       "nodeid": "tests/test_persistence.py::test_03_monitoring_validation_and_dirty_rollback",
       "outcome": "passed",
-      "duration_sec": 0.0288
+      "duration_sec": 0.0549
     },
     {
       "nodeid": "tests/test_persistence.py::test_04_resource_update_rollback_and_trg3",
       "outcome": "passed",
-      "duration_sec": 0.0332
+      "duration_sec": 0.0697
     },
     {
       "nodeid": "tests/test_persistence.py::test_05_device_maintenance_and_trg4_monotonic",
       "outcome": "passed",
-      "duration_sec": 0.0651
+      "duration_sec": 0.0881
     },
     {
       "nodeid": "tests/test_persistence.py::test_06_salted_hash_and_sqli_defense",
       "outcome": "passed",
-      "duration_sec": 0.0829
+      "duration_sec": 0.2165
     },
     {
       "nodeid": "tests/test_persistence.py::test_07_lockout_expiry_reset_timeout_and_independent_audit",
       "outcome": "passed",
-      "duration_sec": 0.5975
+      "duration_sec": 1.9388
     },
     {
       "nodeid": "tests/test_persistence.py::test_08_authorized_service_rbac_and_row_scope",
       "outcome": "passed",
-      "duration_sec": 0.3359
+      "duration_sec": 1.1714
     },
     {
       "nodeid": "tests/test_persistence.py::test_09_all_5_stored_procedures_and_15_views",
       "outcome": "passed",
-      "duration_sec": 0.1109
+      "duration_sec": 0.1171
     },
     {
       "nodeid": "tests/test_workflows.py::test_01_compound_alert_and_recipient_inbox",
       "outcome": "passed",
-      "duration_sec": 0.5323
+      "duration_sec": 1.7262
     },
     {
       "nodeid": "tests/test_workflows.py::test_02_hourly_fault_reminder_and_resume",
       "outcome": "passed",
-      "duration_sec": 0.2661
+      "duration_sec": 0.721
     },
     {
       "nodeid": "tests/test_workflows.py::test_03_batch_rollback_append_only_and_supervisor_review",
       "outcome": "passed",
-      "duration_sec": 0.3435
+      "duration_sec": 1.0393
     },
     {
       "nodeid": "tests/test_workflows.py::test_04_role_views_and_account_changes",
       "outcome": "passed",
-      "duration_sec": 0.3733
+      "duration_sec": 1.1007
     },
     {
       "nodeid": "tests/test_workflows.py::test_05_report_generation_publication_and_http_download",
       "outcome": "passed",
-      "duration_sec": 0.7351
+      "duration_sec": 1.9523
     }
   ]
 }

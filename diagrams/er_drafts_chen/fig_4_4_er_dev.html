@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图 4-4 设备管理业务线局部 E-R 图</title>
+  <style>
+    html, body {
+      margin: 0;
+      background: #FDFDFB;
+    }
+
+    #diagram {
+      display: block;
+      width: 100%;
+      max-width: 1600px;
+      height: auto;
+      margin: 0 auto;
+      font-family: "KaiTi", "STKaiti", "FangSong", "Microsoft YaHei", serif;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .entity-label { font-size: 18px; font-weight: 700; }
+    .relationship-label { font-size: 15px; font-weight: 700; }
+    .attribute-label { font-size: 14px; }
+    .cardinality { font-size: 16px; font-weight: 700; fill: #9E3A26; }
+  </style>
+</head>
+<body>
+  <svg id="diagram" xmlns="http://www.w3.org/2000/svg" width="1600" height="940"
+       viewBox="0 0 1600 940" role="img" aria-labelledby="title description">
+    <title id="title">图 4-4 设备管理业务线局部 E-R 图</title>
+    <desc id="description">林草区域与设备档案通过安装于建立一对多联系。设备档案通过小时上报关联多条设备状态记录，通过维护留痕关联多条维护记录。带下划线的属性为实体的主码。</desc>
+  </svg>
+  <script>
+    'use strict';
+
+    const entities = [
+      {
+        id: 'region', label: '林草区域', x: 260, y: 470, width: 140,
+        attributes: [
+          ['区域编号', 112, 298, 110],
+          ['区域名称', 378, 284, 108],
+          ['区域类型', 110, 640, 110],
+          ['负责人编号', 365, 655, 126],
+        ],
+      },
+      {
+        id: 'archive', label: '设备档案', x: 705, y: 470, width: 140,
+        attributes: [
+          ['设备编号', 562, 238, 110],
+          ['设备名称', 635, 97, 108],
+          ['设备类型', 775, 97, 110],
+          ['型号规格', 830, 238, 110],
+          ['采购日期', 556, 705, 108],
+          ['质保月数', 614, 842, 108],
+          ['当前状态', 755, 842, 110],
+          ['状态生效时间', 815, 703, 144],
+        ],
+      },
+      {
+        id: 'status', label: '设备状态', x: 1242, y: 270, width: 140,
+        attributes: [
+          ['状态编号', 1089, 142, 110],
+          ['采集时间', 1242, 83, 108],
+          ['运行状态', 1395, 142, 110],
+          ['电池电量', 1190, 400, 108],
+          ['信号强度', 1424, 380, 110],
+        ],
+      },
+      {
+        id: 'maintenance', label: '维护记录', x: 1242, y: 670, width: 140,
+        attributes: [
+          ['维护编号', 1122, 531, 110],
+          ['维护类型', 1260, 500, 110],
+          ['派单时间', 1410, 521, 108],
+          ['完成时间', 1055, 797, 108],
+          ['维护前状态', 1170, 864, 126],
+          ['维护后状态', 1314, 864, 126],
+          ['维护费用', 1465, 801, 110],
+        ],
+      },
+    ];
+
+    const relationships = [
+      { id: 'install', label: '安装于', x: 482, y: 470, width: 112,
+        ends: [['region', '1'], ['archive', 'N']] },
+      { id: 'report', label: '小时上报', x: 971, y: 270, width: 128,
+        ends: [['archive', '1'], ['status', 'N']] },
+      { id: 'maintain', label: '维护留痕', x: 971, y: 670, width: 128,
+        ends: [['archive', '1'], ['maintenance', 'N']] },
+    ];
+
+    const svg = document.getElementById('diagram');
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const ink = '#22252A';
+    const paper = '#FDFDFB';
+    const fills = { entity: '#F2F7FC', relationship: '#FDF8EA', attribute: '#FFFFFF' };
+    const widths = { entity: 1.9, relationship: 1.8, attribute: 1.55, connector: 1.35 };
+
+    function addSvg(parent, name, attributes, content) {
+      const element = document.createElementNS(svgNamespace, name);
+      for (const [key, value] of Object.entries(attributes)) {
+        element.setAttribute(key, value);
+      }
+      if (content !== undefined) element.textContent = content;
+      parent.appendChild(element);
+      return element;
+    }
+
+    function markNode(kind, spec) {
+      const height = { entity: 55, relationship: 62, attribute: 44 }[kind];
+      return { ...spec, kind, height, ports: [] };
+    }
+
+    function portOn(node, toward) {
+      const dx = toward.x - node.x;
+      const dy = toward.y - node.y;
+      const u = dx / (node.width / 2);
+      const v = dy / (node.height / 2);
+      const radius = {
+        entity: Math.max(Math.abs(u), Math.abs(v)),
+        relationship: Math.abs(u) + Math.abs(v),
+        attribute: Math.hypot(u, v),
+      }[node.kind];
+      const port = { x: node.x + dx / radius, y: node.y + dy / radius };
+      node.ports.push(port);
+      return port;
+    }
+
+    const entityNodes = new Map(entities.map(spec => [spec.id, markNode('entity', spec)]));
+    const relationshipNodes = relationships.map(spec => markNode('relationship', spec));
+    const attributeNodes = [];
+    const connectors = [];
+    const cardinalities = [];
+
+    function connect(from, to) {
+      const start = portOn(from, to);
+      const end = portOn(to, from);
+      connectors.push({ from: from.id, to: to.id, start, end });
+      return start;
+    }
+
+    for (const entity of entityNodes.values()) {
+      entity.attributes.forEach(([label, x, y, width], index) => {
+        const attribute = markNode('attribute', {
+          id: `${entity.id}-${index + 1}`, label, x, y, width, primaryKey: index === 0,
+        });
+        attributeNodes.push(attribute);
+        connect(entity, attribute);
+      });
+    }
+
+    for (const relationship of relationshipNodes) {
+      for (const [entityId, label] of relationship.ends) {
+        const entity = entityNodes.get(entityId);
+        const start = connect(entity, relationship);
+        const horizontal = entity.y === relationship.y;
+        cardinalities.push({
+          label,
+          x: start.x + (horizontal ? 25 * Math.sign(relationship.x - entity.x) : 21),
+          y: start.y + (horizontal ? -19 : 33 * Math.sign(relationship.y - entity.y)),
+          entity: entityId,
+          relationship: relationship.id,
+        });
+      }
+    }
+
+    // Each mark has its own seed so reloading the page never changes the pen strokes.
+    function seededNoise(key) {
+      let state = 2166136261;
+      for (const character of key) {
+        state = Math.imul(state ^ character.charCodeAt(0), 16777619);
+      }
+      return () => {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        return state / 4294967296 * 2 - 1;
+      };
+    }
+
+    const coordinates = ({ x, y }) => `${x.toFixed(2)} ${y.toFixed(2)}`;
+
+    function cubicSegments(points, closed = false) {
+      const count = points.length;
+      const at = index => closed
+        ? points[(index + count) % count]
+        : points[Math.max(0, Math.min(count - 1, index))];
+      let path = '';
+      for (let index = 0; index < (closed ? count : count - 1); index++) {
+        const before = at(index - 1);
+        const start = at(index);
+        const end = at(index + 1);
+        const after = at(index + 2);
+        const control1 = {
+          x: start.x + (end.x - before.x) / 6,
+          y: start.y + (end.y - before.y) / 6,
+        };
+        const control2 = {
+          x: end.x - (after.x - start.x) / 6,
+          y: end.y - (after.y - start.y) / 6,
+        };
+        path += ` C ${coordinates(control1)} ${coordinates(control2)} ${coordinates(end)}`;
+      }
+      return path;
+    }
+
+    function penSegment(start, end, noise, amplitude) {
+      const dx = end.x - start.x;
+      const dy = end.y - start.y;
+      const length = Math.hypot(dx, dy);
+      const steps = Math.max(1, Math.ceil(length / 27));
+      const points = [start];
+      for (let index = 1; index < steps; index++) {
+        const t = index / steps;
+        const offset = amplitude * noise() * Math.sin(Math.PI * t);
+        points.push({ x: start.x + dx * t - dy / length * offset,
+                      y: start.y + dy * t + dx / length * offset });
+      }
+      points.push(end);
+      return cubicSegments(points);
+    }
+
+    function polygonOutline(node, noise, amplitude) {
+      const left = node.x - node.width / 2;
+      const right = node.x + node.width / 2;
+      const top = node.y - node.height / 2;
+      const bottom = node.y + node.height / 2;
+      const vertices = node.kind === 'entity'
+        ? [{ x: left, y: top }, { x: right, y: top }, { x: right, y: bottom }, { x: left, y: bottom }]
+        : [{ x: node.x, y: top }, { x: right, y: node.y },
+           { x: node.x, y: bottom }, { x: left, y: node.y }];
+      let path = `M ${coordinates(vertices[0])}`;
+      for (let index = 0; index < vertices.length; index++) {
+        const start = vertices[index];
+        const end = vertices[(index + 1) % vertices.length];
+        const dx = end.x - start.x;
+        const dy = end.y - start.y;
+        // Keep each connection point fixed while the pen wanders between points.
+        const pins = node.ports
+          .filter(port => Math.abs((port.x - start.x) * dy - (port.y - start.y) * dx) < 0.01)
+          .map(port => ({ port, t: ((port.x - start.x) * dx + (port.y - start.y) * dy) / (dx * dx + dy * dy) }))
+          .filter(({ t }) => t > 0.0001 && t < 0.9999)
+          .sort((first, second) => first.t - second.t);
+        let previous = start;
+        for (const next of [...pins.map(({ port }) => port), end]) {
+          path += penSegment(previous, next, noise, amplitude);
+          previous = next;
+        }
+      }
+      return path + ' Z';
+    }
+
+    function ellipseOutline(node, noise, amplitude) {
+      const rx = node.width / 2;
+      const ry = node.height / 2;
+      const port = node.ports[0];
+      const firstAngle = Math.atan2((port.y - node.y) / ry, (port.x - node.x) / rx);
+      const points = [port];
+      const steps = 24;
+      for (let index = 1; index < steps; index++) {
+        const angle = firstAngle + 2 * Math.PI * index / steps;
+        const offset = amplitude * (0.68 * Math.sin(3 * angle + 0.5) + 0.32 * noise());
+        points.push({ x: node.x + (rx + offset) * Math.cos(angle),
+                      y: node.y + (ry + offset) * Math.sin(angle) });
+      }
+      return `M ${coordinates(port)}${cubicSegments(points, true)} Z`;
+    }
+
+    function drawInk(parent, key, outline, fill, width) {
+      addSvg(parent, 'path', {
+        d: outline(seededNoise(key), 1.25), fill, stroke: ink,
+        'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+      });
+      addSvg(parent, 'path', {
+        d: outline(seededNoise(key + '-second'), 1.75), fill: 'none', stroke: ink,
+        'stroke-width': 0.66, opacity: 0.29, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+      });
+    }
+
+    function drawLine(parent, key, start, end, width) {
+      drawInk(parent, key, (noise, amplitude) =>
+        `M ${coordinates(start)}${penSegment(start, end, noise, amplitude)}`, 'none', width);
+    }
+
+    addSvg(svg, 'rect', { width: 1600, height: 940, fill: paper, 'aria-hidden': 'true' });
+    const lineLayer = addSvg(svg, 'g', { id: 'connectors' });
+    for (const { from, to, start, end } of connectors) {
+      const group = addSvg(lineLayer, 'g', { 'data-from': from, 'data-to': to });
+      drawLine(group, `${from}-${to}`, start, end, widths.connector);
+    }
+
+    const shapeLayer = addSvg(svg, 'g', { id: 'shapes', fill: ink });
+    for (const node of [...entityNodes.values(), ...relationshipNodes, ...attributeNodes]) {
+      const group = addSvg(shapeLayer, 'g', { 'data-node': node.id, 'data-kind': node.kind });
+      const outline = node.kind === 'attribute' ? ellipseOutline : polygonOutline;
+      drawInk(group, node.id, (noise, amplitude) => outline(node, noise, amplitude),
+        fills[node.kind], widths[node.kind]);
+      addSvg(group, 'text', { x: node.x, y: node.y, class: `${node.kind}-label` }, node.label);
+      if (node.primaryKey) {
+        const halfWidth = 7 * [...node.label].length + 1;
+        drawLine(group, node.id + '-underline',
+          { x: node.x - halfWidth, y: node.y + 11.5 },
+          { x: node.x + halfWidth, y: node.y + 11.5 }, 1.2);
+      }
+    }
+
+    const cardinalityLayer = addSvg(svg, 'g', { id: 'cardinalities' });
+    for (const { label, x, y, entity, relationship } of cardinalities) {
+      addSvg(cardinalityLayer, 'text', {
+        x, y, class: 'cardinality', 'data-entity': entity, 'data-relationship': relationship,
+      }, label);
+    }
+  </script>
+</body>
+</html>

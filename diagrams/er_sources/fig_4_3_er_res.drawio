@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device" compressed="false">
+  <diagram id="fig-4-3-er-res" name="图 4-3 资源管理业务线局部 E-R 图">
+    <mxGraphModel grid="0" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1520" pageHeight="660" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell parent="1" style="swimlane;horizontal=1;startSize=40;rounded=0;collapsible=0;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fontColor=#20364B;strokeColor=#2C3E50;strokeWidth=1.4;fillColor=#E8F0F8;swimlaneFillColor=#FFFFFF;pointerEvents=1;swimlaneLine=0;spacing=0;align=center;spacingLeft=0;container=1;recursiveResize=0;" vertex="1" connectable="1" id="forest_region" value="林草区域 (forest_region)">
+          <mxGeometry x="36" y="92" width="404" height="282" as="geometry" />
+        </mxCell>
+        <mxCell parent="forest_region" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="forest_region-heading-rule" value="">
+          <mxGeometry x="0.7" y="39.5" width="402.6" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="forest_region" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="forest_region-column-230" value="">
+          <mxGeometry x="229.5" y="40" width="1" height="241.3" as="geometry" />
+        </mxCell>
+        <mxCell parent="forest_region" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="forest_region-column-335" value="">
+          <mxGeometry x="334.5" y="40" width="1" height="241.3" as="geometry" />
+        </mxCell>
+        <mxCell parent="forest_region" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="forest_region-pk-rule" value="">
+          <mxGeometry x="0.7" y="70.5" width="402.6" height="1" as="geometry" />
+        </mxCell>
+        <object id="forest_region-region_id-cn" label="区域编号" tooltip="区域编号（如REG-F01） · forest_region.region_id  VARCHAR(32) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="45" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-region_id-name" label="region_id" tooltip="区域编号（如REG-F01） · forest_region.region_id  VARCHAR(32) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="45" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-region_id-type" value="VARCHAR(32)">
+          <mxGeometry x="235" y="45" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-region_id-keys" label="PK,M" tooltip="区域编号（如REG-F01） · forest_region.region_id  VARCHAR(32) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="45" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-region_name-cn" label="区域名称" tooltip="区域名称 · forest_region.region_name  VARCHAR(100) · uk_region_name (region_name) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="71" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-region_name-name" label="region_name" tooltip="区域名称 · forest_region.region_name  VARCHAR(100) · uk_region_name (region_name) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="71" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-region_name-type" value="VARCHAR(100)">
+          <mxGeometry x="235" y="71" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-region_name-keys" label="UK,M" tooltip="区域名称 · forest_region.region_name  VARCHAR(100) · uk_region_name (region_name) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="71" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-region_type-cn" label="区域类型" tooltip="区域类型：FOREST森林/GRASSLAND草地 · forest_region.region_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="97" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-region_type-name" label="region_type" tooltip="区域类型：FOREST森林/GRASSLAND草地 · forest_region.region_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="97" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-region_type-type" value="VARCHAR(16)">
+          <mxGeometry x="235" y="97" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-region_type-keys" label="M" tooltip="区域类型：FOREST森林/GRASSLAND草地 · forest_region.region_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="97" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-longitude-cn" label="中心经度" tooltip="中心经度（-180~180） · forest_region.longitude  DECIMAL(10,6) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="123" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-longitude-name" label="longitude" tooltip="中心经度（-180~180） · forest_region.longitude  DECIMAL(10,6) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="123" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-longitude-type" value="DECIMAL(10,6)">
+          <mxGeometry x="235" y="123" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-longitude-keys" label="M" tooltip="中心经度（-180~180） · forest_region.longitude  DECIMAL(10,6) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="123" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-latitude-cn" label="中心纬度" tooltip="中心纬度（-90~90） · forest_region.latitude  DECIMAL(10,6) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="149" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-latitude-name" label="latitude" tooltip="中心纬度（-90~90） · forest_region.latitude  DECIMAL(10,6) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="149" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-latitude-type" value="DECIMAL(10,6)">
+          <mxGeometry x="235" y="149" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-latitude-keys" label="M" tooltip="中心纬度（-90~90） · forest_region.latitude  DECIMAL(10,6) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="149" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-area_hectares-cn" label="区域面积" tooltip="区域面积（公顷） · forest_region.area_hectares  DECIMAL(10,2) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="175" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-area_hectares-name" label="area_hectares" tooltip="区域面积（公顷） · forest_region.area_hectares  DECIMAL(10,2) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="175" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-area_hectares-type" value="DECIMAL(10,2)">
+          <mxGeometry x="235" y="175" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-area_hectares-keys" label="M" tooltip="区域面积（公顷） · forest_region.area_hectares  DECIMAL(10,2) · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="175" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-manager_user_id-cn" label="当前负责人" tooltip="当前负责人ID（区域护林员） · forest_region.manager_user_id  BIGINT · fk_region_mgr → sys_user.user_id · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="201" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-manager_user_id-name" label="manager_user_id" tooltip="当前负责人ID（区域护林员） · forest_region.manager_user_id  BIGINT · fk_region_mgr → sys_user.user_id · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="201" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-manager_user_id-type" value="BIGINT">
+          <mxGeometry x="235" y="201" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-manager_user_id-keys" label="FK,M" tooltip="当前负责人ID（区域护林员） · forest_region.manager_user_id  BIGINT · fk_region_mgr → sys_user.user_id · NOT NULL">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="201" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-is_public_env-cn" label="公开环境汇总" tooltip="是否公开该区域非涉密环境日汇总 · forest_region.is_public_env  TINYINT(1) · NOT NULL DEFAULT 0">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="227" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-is_public_env-name" label="is_public_env" tooltip="是否公开该区域非涉密环境日汇总 · forest_region.is_public_env  TINYINT(1) · NOT NULL DEFAULT 0">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="227" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-is_public_env-type" value="TINYINT(1)">
+          <mxGeometry x="235" y="227" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-is_public_env-keys" label="M" tooltip="是否公开该区域非涉密环境日汇总 · forest_region.is_public_env  TINYINT(1) · NOT NULL DEFAULT 0">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="227" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-created_at-cn" label="建档时间" tooltip="建档时间 · forest_region.created_at  DATETIME · NOT NULL DEFAULT CURRENT_TIMESTAMP">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="253" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forest_region-created_at-name" label="created_at" tooltip="建档时间 · forest_region.created_at  DATETIME · NOT NULL DEFAULT CURRENT_TIMESTAMP">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="253" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forest_region-created_at-type" value="DATETIME">
+          <mxGeometry x="235" y="253" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forest_region-created_at-keys" label="M" tooltip="建档时间 · forest_region.created_at  DATETIME · NOT NULL DEFAULT CURRENT_TIMESTAMP">
+          <mxCell parent="forest_region" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="253" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="1" style="swimlane;horizontal=1;startSize=40;rounded=0;collapsible=0;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fontColor=#20364B;strokeColor=#2C3E50;strokeWidth=1.4;fillColor=#E8F0F8;swimlaneFillColor=#FFFFFF;pointerEvents=1;swimlaneLine=0;spacing=0;align=center;spacingLeft=0;container=1;recursiveResize=0;" vertex="1" connectable="1" id="forestry_resource" value="林草资源 (forestry_resource)">
+          <mxGeometry x="558" y="92" width="404" height="282" as="geometry" />
+        </mxCell>
+        <mxCell parent="forestry_resource" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="forestry_resource-heading-rule" value="">
+          <mxGeometry x="0.7" y="39.5" width="402.6" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="forestry_resource" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="forestry_resource-column-230" value="">
+          <mxGeometry x="229.5" y="40" width="1" height="241.3" as="geometry" />
+        </mxCell>
+        <mxCell parent="forestry_resource" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="forestry_resource-column-335" value="">
+          <mxGeometry x="334.5" y="40" width="1" height="241.3" as="geometry" />
+        </mxCell>
+        <mxCell parent="forestry_resource" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="forestry_resource-pk-rule" value="">
+          <mxGeometry x="0.7" y="70.5" width="402.6" height="1" as="geometry" />
+        </mxCell>
+        <object id="forestry_resource-resource_id-cn" label="资源编号" tooltip="资源编号 · forestry_resource.resource_id  VARCHAR(32) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="45" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-resource_id-name" label="resource_id" tooltip="资源编号 · forestry_resource.resource_id  VARCHAR(32) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="45" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forestry_resource-resource_id-type" value="VARCHAR(32)">
+          <mxGeometry x="235" y="45" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forestry_resource-resource_id-keys" label="PK,M" tooltip="资源编号 · forestry_resource.resource_id  VARCHAR(32) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="45" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-resource_type-cn" label="资源类型" tooltip="资源类型：TREE树木/GRASSLAND草地 · forestry_resource.resource_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="71" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-resource_type-name" label="resource_type" tooltip="资源类型：TREE树木/GRASSLAND草地 · forestry_resource.resource_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="71" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forestry_resource-resource_type-type" value="VARCHAR(16)">
+          <mxGeometry x="235" y="71" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forestry_resource-resource_type-keys" label="M" tooltip="资源类型：TREE树木/GRASSLAND草地 · forestry_resource.resource_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="71" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-region_id-cn" label="所属区域编号" tooltip="所属区域编号 · forestry_resource.region_id  VARCHAR(32) · fk_res_region → forest_region.region_id · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="97" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-region_id-name" label="region_id" tooltip="所属区域编号 · forestry_resource.region_id  VARCHAR(32) · fk_res_region → forest_region.region_id · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="97" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forestry_resource-region_id-type" value="VARCHAR(32)">
+          <mxGeometry x="235" y="97" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forestry_resource-region_id-keys" label="FK,M" tooltip="所属区域编号 · forestry_resource.region_id  VARCHAR(32) · fk_res_region → forest_region.region_id · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="97" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-species_name-cn" label="品种名称" tooltip="品种名称 · forestry_resource.species_name  VARCHAR(80) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="123" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-species_name-name" label="species_name" tooltip="品种名称 · forestry_resource.species_name  VARCHAR(80) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="123" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forestry_resource-species_name-type" value="VARCHAR(80)">
+          <mxGeometry x="235" y="123" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forestry_resource-species_name-keys" label="M" tooltip="品种名称 · forestry_resource.species_name  VARCHAR(80) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="123" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-quantity_or_area-cn" label="数量或面积" tooltip="数量（株）或面积（公顷） · forestry_resource.quantity_or_area  DECIMAL(12,2) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="149" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-quantity_or_area-name" label="quantity_or_area" tooltip="数量（株）或面积（公顷） · forestry_resource.quantity_or_area  DECIMAL(12,2) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="149" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forestry_resource-quantity_or_area-type" value="DECIMAL(12,2)">
+          <mxGeometry x="235" y="149" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forestry_resource-quantity_or_area-keys" label="M" tooltip="数量（株）或面积（公顷） · forestry_resource.quantity_or_area  DECIMAL(12,2) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="149" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-measure_unit-cn" label="计量单位" tooltip="计量单位：树木为株、草地为公顷 · forestry_resource.measure_unit  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="175" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-measure_unit-name" label="measure_unit" tooltip="计量单位：树木为株、草地为公顷 · forestry_resource.measure_unit  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="175" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forestry_resource-measure_unit-type" value="VARCHAR(16)">
+          <mxGeometry x="235" y="175" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forestry_resource-measure_unit-keys" label="M" tooltip="计量单位：树木为株、草地为公顷 · forestry_resource.measure_unit  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="175" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-growth_stage-cn" label="生长状态" tooltip="生长状态：SEEDLING幼苗/GROWING成长期/MATURE成熟期 · forestry_resource.growth_stage  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="201" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-growth_stage-name" label="growth_stage" tooltip="生长状态：SEEDLING幼苗/GROWING成长期/MATURE成熟期 · forestry_resource.growth_stage  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="201" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forestry_resource-growth_stage-type" value="VARCHAR(16)">
+          <mxGeometry x="235" y="201" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forestry_resource-growth_stage-keys" label="M" tooltip="生长状态：SEEDLING幼苗/GROWING成长期/MATURE成熟期 · forestry_resource.growth_stage  VARCHAR(16) · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="201" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-planted_date-cn" label="种植日期" tooltip="种植日期 · forestry_resource.planted_date  DATE · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="227" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-planted_date-name" label="planted_date" tooltip="种植日期 · forestry_resource.planted_date  DATE · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="227" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forestry_resource-planted_date-type" value="DATE">
+          <mxGeometry x="235" y="227" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forestry_resource-planted_date-keys" label="M" tooltip="种植日期 · forestry_resource.planted_date  DATE · NOT NULL">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="227" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-updated_at-cn" label="最近更新时间" tooltip="最近更新时间 · forestry_resource.updated_at  DATETIME · NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="253" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="forestry_resource-updated_at-name" label="updated_at" tooltip="最近更新时间 · forestry_resource.updated_at  DATETIME · NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="253" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="forestry_resource-updated_at-type" value="DATETIME">
+          <mxGeometry x="235" y="253" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="forestry_resource-updated_at-keys" label="M" tooltip="最近更新时间 · forestry_resource.updated_at  DATETIME · NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP">
+          <mxCell parent="forestry_resource" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="253" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="1" style="swimlane;horizontal=1;startSize=40;rounded=0;collapsible=0;html=0;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fontColor=#20364B;strokeColor=#2C3E50;strokeWidth=1.4;fillColor=#E8F0F8;swimlaneFillColor=#FFFFFF;pointerEvents=1;swimlaneLine=0;spacing=0;align=center;spacingLeft=0;container=1;recursiveResize=0;" vertex="1" connectable="1" id="resource_change_log" value="资源变动留痕 (resource_change_log)">
+          <mxGeometry x="1080" y="92" width="404" height="308" as="geometry" />
+        </mxCell>
+        <mxCell parent="resource_change_log" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="resource_change_log-heading-rule" value="">
+          <mxGeometry x="0.7" y="39.5" width="402.6" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="resource_change_log" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="resource_change_log-column-230" value="">
+          <mxGeometry x="229.5" y="40" width="1" height="267.3" as="geometry" />
+        </mxCell>
+        <mxCell parent="resource_change_log" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="resource_change_log-column-335" value="">
+          <mxGeometry x="334.5" y="40" width="1" height="267.3" as="geometry" />
+        </mxCell>
+        <mxCell parent="resource_change_log" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="resource_change_log-pk-rule" value="">
+          <mxGeometry x="0.7" y="70.5" width="402.6" height="1" as="geometry" />
+        </mxCell>
+        <object id="resource_change_log-change_id-cn" label="变动记录编号" tooltip="变动记录编号 · resource_change_log.change_id  BIGINT · NOT NULL AUTO_INCREMENT">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="45" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-change_id-name" label="change_id" tooltip="变动记录编号 · resource_change_log.change_id  BIGINT · NOT NULL AUTO_INCREMENT">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="45" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="resource_change_log-change_id-type" value="BIGINT">
+          <mxGeometry x="235" y="45" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="resource_change_log-change_id-keys" label="PK,M" tooltip="变动记录编号 · resource_change_log.change_id  BIGINT · NOT NULL AUTO_INCREMENT">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="45" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-resource_id-cn" label="资源编号" tooltip="资源编号 · resource_change_log.resource_id  VARCHAR(32) · fk_rc_res_history → forestry_resource.resource_id · NOT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="71" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-resource_id-name" label="resource_id" tooltip="资源编号 · resource_change_log.resource_id  VARCHAR(32) · fk_rc_res_history → forestry_resource.resource_id · NOT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="71" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="resource_change_log-resource_id-type" value="VARCHAR(32)">
+          <mxGeometry x="235" y="71" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="resource_change_log-resource_id-keys" label="FK,M" tooltip="资源编号 · resource_change_log.resource_id  VARCHAR(32) · fk_rc_res_history → forestry_resource.resource_id · NOT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="71" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-change_type-cn" label="变动类型" tooltip="变动类型：ADD新增/REDUCE减少/STAGE_UPDATE状态更新 · resource_change_log.change_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="97" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-change_type-name" label="change_type" tooltip="变动类型：ADD新增/REDUCE减少/STAGE_UPDATE状态更新 · resource_change_log.change_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="97" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="resource_change_log-change_type-type" value="VARCHAR(16)">
+          <mxGeometry x="235" y="97" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="resource_change_log-change_type-keys" label="M" tooltip="变动类型：ADD新增/REDUCE减少/STAGE_UPDATE状态更新 · resource_change_log.change_type  VARCHAR(16) · NOT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="97" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-before_value-cn" label="变动前数值" tooltip="变动前数值 · resource_change_log.before_value  DECIMAL(12,2) · DEFAULT NULL · ck_rc_direction 要求变动前后数值均非空">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="123" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-before_value-name" label="before_value" tooltip="变动前数值 · resource_change_log.before_value  DECIMAL(12,2) · DEFAULT NULL · ck_rc_direction 要求变动前后数值均非空">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="123" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="resource_change_log-before_value-type" value="DECIMAL(12,2)">
+          <mxGeometry x="235" y="123" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="resource_change_log-before_value-keys" label="" tooltip="变动前数值 · resource_change_log.before_value  DECIMAL(12,2) · DEFAULT NULL · ck_rc_direction 要求变动前后数值均非空">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="123" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-after_value-cn" label="变动后数值" tooltip="变动后数值 · resource_change_log.after_value  DECIMAL(12,2) · DEFAULT NULL · ck_rc_direction 要求变动前后数值均非空">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="149" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-after_value-name" label="after_value" tooltip="变动后数值 · resource_change_log.after_value  DECIMAL(12,2) · DEFAULT NULL · ck_rc_direction 要求变动前后数值均非空">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="149" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="resource_change_log-after_value-type" value="DECIMAL(12,2)">
+          <mxGeometry x="235" y="149" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="resource_change_log-after_value-keys" label="" tooltip="变动后数值 · resource_change_log.after_value  DECIMAL(12,2) · DEFAULT NULL · ck_rc_direction 要求变动前后数值均非空">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="149" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-before_stage-cn" label="变动前阶段" tooltip="变动前生长阶段（新建资源和历史记录可空） · resource_change_log.before_stage  VARCHAR(16) · DEFAULT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="175" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-before_stage-name" label="before_stage" tooltip="变动前生长阶段（新建资源和历史记录可空） · resource_change_log.before_stage  VARCHAR(16) · DEFAULT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="175" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="resource_change_log-before_stage-type" value="VARCHAR(16)">
+          <mxGeometry x="235" y="175" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="resource_change_log-before_stage-keys" label="" tooltip="变动前生长阶段（新建资源和历史记录可空） · resource_change_log.before_stage  VARCHAR(16) · DEFAULT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="175" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-after_stage-cn" label="变动后阶段" tooltip="变动后生长阶段（旧记录可空） · resource_change_log.after_stage  VARCHAR(16) · DEFAULT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="201" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-after_stage-name" label="after_stage" tooltip="变动后生长阶段（旧记录可空） · resource_change_log.after_stage  VARCHAR(16) · DEFAULT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="201" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="resource_change_log-after_stage-type" value="VARCHAR(16)">
+          <mxGeometry x="235" y="201" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="resource_change_log-after_stage-keys" label="" tooltip="变动后生长阶段（旧记录可空） · resource_change_log.after_stage  VARCHAR(16) · DEFAULT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="201" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-change_reason-cn" label="变动原因" tooltip="变动原因说明 · resource_change_log.change_reason  VARCHAR(300) · NOT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="227" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-change_reason-name" label="change_reason" tooltip="变动原因说明 · resource_change_log.change_reason  VARCHAR(300) · NOT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="227" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="resource_change_log-change_reason-type" value="VARCHAR(300)">
+          <mxGeometry x="235" y="227" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="resource_change_log-change_reason-keys" label="M" tooltip="变动原因说明 · resource_change_log.change_reason  VARCHAR(300) · NOT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="227" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-changed_at-cn" label="变动时间" tooltip="变动时间 · resource_change_log.changed_at  DATETIME · NOT NULL DEFAULT CURRENT_TIMESTAMP">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="253" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-changed_at-name" label="changed_at" tooltip="变动时间 · resource_change_log.changed_at  DATETIME · NOT NULL DEFAULT CURRENT_TIMESTAMP">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="253" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="resource_change_log-changed_at-type" value="DATETIME">
+          <mxGeometry x="235" y="253" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="resource_change_log-changed_at-keys" label="M" tooltip="变动时间 · resource_change_log.changed_at  DATETIME · NOT NULL DEFAULT CURRENT_TIMESTAMP">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="253" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-operator_user_id-cn" label="操作人编号" tooltip="操作人ID · resource_change_log.operator_user_id  BIGINT · fk_rc_user_history → sys_user.user_id · NOT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="12" y="279" width="90" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resource_change_log-operator_user_id-name" label="operator_user_id" tooltip="操作人ID · resource_change_log.operator_user_id  BIGINT · fk_rc_user_history → sys_user.user_id · NOT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="102" y="279" width="128" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="resource_change_log-operator_user_id-type" value="BIGINT">
+          <mxGeometry x="235" y="279" width="100" height="26" as="geometry" />
+        </mxCell>
+        <object id="resource_change_log-operator_user_id-keys" label="FK,M" tooltip="操作人ID · resource_change_log.operator_user_id  BIGINT · fk_rc_user_history → sys_user.user_id · NOT NULL">
+          <mxCell parent="resource_change_log" style="shape=text;html=0;spacing=0;align=right;verticalAlign=middle;fontFamily=Consolas;fontSize=12.5;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0">
+            <mxGeometry x="336" y="279" width="56" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="edge-distribute" value="&lt;div style=&quot;width:106px;height:44px;border:1px solid #8C979D;background-color:#FCFBF6;text-align:center;white-space:nowrap;&quot;&gt;&lt;div style=&quot;font-family:Microsoft YaHei,sans-serif;font-size:13px;font-weight:bold;line-height:22px;&quot;&gt;分布于 (1:N)&lt;/div&gt;&lt;div style=&quot;font-family:Consolas,monospace;font-size:12.5px;line-height:17px;&quot;&gt;(1,1)&amp;nbsp;&amp;nbsp;&amp;nbsp;(0,n)&lt;/div&gt;&lt;/div&gt;" parent="1" edge="1" source="forest_region" target="forestry_resource" style="edgeStyle=segmentEdgeStyle;orthogonal=1;rounded=0;html=1;spacing=0;strokeWidth=1.3;strokeColor=#41576A;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;startFill=1;endFill=1;exitX=1.0;exitY=0.3829787234042553;exitPerimeter=0;entryX=0.0;entryY=0.3829787234042553;entryPerimeter=0;">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0.0" y="-31.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-record-change" value="&lt;div style=&quot;width:106px;height:44px;border:1px solid #8C979D;background-color:#FCFBF6;text-align:center;white-space:nowrap;&quot;&gt;&lt;div style=&quot;font-family:Microsoft YaHei,sans-serif;font-size:13px;font-weight:bold;line-height:22px;&quot;&gt;产生变动 (1:N)&lt;/div&gt;&lt;div style=&quot;font-family:Consolas,monospace;font-size:12.5px;line-height:17px;&quot;&gt;(1,1)&amp;nbsp;&amp;nbsp;&amp;nbsp;(0,n)&lt;/div&gt;&lt;/div&gt;" parent="1" edge="1" source="forestry_resource" target="resource_change_log" style="edgeStyle=segmentEdgeStyle;orthogonal=1;rounded=0;html=1;spacing=0;strokeWidth=1.3;strokeColor=#41576A;startArrow=ERmandOne;endArrow=ERzeroToMany;startSize=9;endSize=9;startFill=1;endFill=1;exitX=1.0;exitY=0.3829787234042553;exitPerimeter=0;entryX=0.0;entryY=0.35064935064935066;entryPerimeter=0;">
+          <mxGeometry x="0" y="0" relative="1" as="geometry">
+            <mxPoint x="0.0" y="-31.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="1" style="swimlane;horizontal=1;startSize=31;rounded=0;collapsible=0;html=0;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#20364B;strokeColor=#2C3E50;strokeWidth=1.4;fillColor=#E8F0F8;swimlaneFillColor=#FFFFFF;pointerEvents=1;swimlaneLine=0;spacing=0;align=left;spacingLeft=12;container=1;recursiveResize=0;" vertex="1" connectable="0" id="legend" value="图例">
+          <mxGeometry x="1080" y="486" width="404" height="130" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=rectangle;strokeColor=none;fillColor=#8B9BAA;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="legend-heading-rule" value="">
+          <mxGeometry x="0.7" y="30.5" width="402.6" height="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=4;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-PK" value="PK">
+          <mxGeometry x="12" y="34" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-name-PK" value="主码">
+          <mxGeometry x="38" y="34" width="66" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-FK" value="FK">
+          <mxGeometry x="105" y="34" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-name-FK" value="外码">
+          <mxGeometry x="130" y="34" width="66" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-UK" value="UK">
+          <mxGeometry x="198" y="34" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-name-UK" value="唯一约束">
+          <mxGeometry x="224" y="34" width="66" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-M" value="M">
+          <mxGeometry x="319" y="34" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-key-name-M" value="非空">
+          <mxGeometry x="338" y="34" width="66" height="23" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=rectangle;strokeColor=none;fillColor=#D8E0E8;movable=0;resizable=0;rotatable=0;points=[];" vertex="1" connectable="0" id="legend-divider" value="">
+          <mxGeometry x="12" y="59.5" width="380" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-symbol-11" parent="legend" edge="1" style="startArrow=none;endArrow=ERmandOne;endFill=1;endSize=9;strokeWidth=1.3;strokeColor=#41576A;movable=0;editable=0;bendable=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="12" y="79" as="sourcePoint" />
+            <mxPoint x="47" y="79" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-pattern-11" value="||">
+          <mxGeometry x="58" y="69" width="24" height="20" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-meaning-11" value="(1,1) 恰好一条">
+          <mxGeometry x="84" y="69" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-symbol-0n" parent="legend" edge="1" style="startArrow=none;endArrow=ERzeroToMany;endFill=1;endSize=9;strokeWidth=1.3;strokeColor=#41576A;movable=0;editable=0;bendable=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="212" y="79" as="sourcePoint" />
+            <mxPoint x="247" y="79" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-pattern-0n" value="o&lt;">
+          <mxGeometry x="258" y="69" width="24" height="20" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-meaning-0n" value="(0,n) 零或多条">
+          <mxGeometry x="284" y="69" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell parent="legend" style="shape=text;html=0;spacing=0;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#202E3B;strokeColor=none;fillColor=none;whiteSpace=nowrap;points=[];resizable=0;movable=0;rotatable=0;" vertex="1" connectable="0" id="legend-history-note" value="ON DELETE RESTRICT 永久留痕">
+          <mxGeometry x="12" y="94" width="380" height="23" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -134,6 +134,8 @@ def main():
     bench_res = json.loads((DOCS_DIR / "real_benchmark_results.json").read_text(encoding="utf-8"))
     backup_res = json.loads((DOCS_DIR / "backup_drill_result.json").read_text(encoding="utf-8"))
     pytest_res = json.loads((DOCS_DIR / "pytest_results.json").read_text(encoding="utf-8"))
+    pitr_res = json.loads((DOCS_DIR / "pitr_verification.json").read_text(encoding="utf-8"))
+    pitr_rows = sum(pitr_res["table_counts"].values())
 
     q1 = bench_res["q1"]
     q2 = bench_res["q2"]
@@ -164,7 +166,7 @@ def main():
     add_text(s1, 0.85, 1.95, 8.6, 1.35, "智慧林草系统\n数据库设计与工程实现",
              size=44, bold=True, color=C_WHITE, line_spacing=1.18)
     add_text(s1, 0.85, 3.65, 8.4, 0.85,
-             "5 条业务线 · 18 张规范化表（含 3 处受控反规范）· 15 业务视图 · 10 过程/触发器\nMySQL 8.0.46 + Python SQLAlchemy 隔离全链路实测闭环",
+             "5 条业务线 · 18 张规范化表（158 列 · 含 3 处受控反规范）· 15 业务视图 · 6 过程 + 7 触发器\nMySQL 8.0.46 + Python SQLAlchemy 隔离全链路实测与 PITR 恢复闭环",
              size=15.5, color=RGBColor(0xD8, 0xF3, 0xDC), line_spacing=1.4)
 
     add_box(s1, 0.85, 5.15, 7.9, 1.55, fc=RGBColor(0x14, 0x33, 0x26), ec=C_MOSS, rounded=True, line_pt=1.0)
@@ -184,8 +186,8 @@ def main():
     add_slide_header(s2, "01 · 项目总览与分工", "业务闭环全景与 3 人小组交叉复核分工", 2)
 
     kpis = [
-        ("18", "规范化数据表（151列）", "5 业务线 + RBAC 与安全审计"),
-        ("15 + 10", "视图与自动化逻辑", "含公众/通知脱敏视图 + 5过程 + 5触发器"),
+        ("18", "规范化数据表（158列）", "5 业务线 + RBAC 与安全审计"),
+        ("15 + 13", "视图与自动化逻辑", "含公众/通知脱敏视图 + 6过程 + 7触发器"),
         (f"{schema_ver['ab_pairs_equal']} / {schema_ver['ab_pairs_total']}", "组 A/B 等价 SQL", "30 条查询列名与结果集 100% 一致"),
         (f"{q2['speedup']}x", "实测最高查询加速", "隔离库 6 万监测 + 1 万预警实测"),
     ]
@@ -198,11 +200,11 @@ def main():
 
     members = [
         ("朱家纬（组长）", "主责：环境监测 + 灾害预警 + RBAC 安全",
-         "• 10 张表（83列）、全局 E-R 合并、6 视图\n• 2 精确 1062 过程 + 2 无递归触发器\n• 行锁锁定、行级权限服务入口与独立审计\n• AI 日志 #1–#5、#12、#13；复核詹孜晨"),
+         "• 10 张表（87列）、全局 E-R 合并、6 视图\n• 3 过程（含双条件匹配）+ 2 无递归触发器\n• 行锁锁定、行级权限服务入口与实时 Web 台\n• AI 日志 #1–#5、#12–#14；复核詹孜晨"),
         ("詹孜晨（组员）", "主责：资源管理 + 统计分析 + 扩展推演",
-         "• 4 张表（32列）、6 统计与公众脱敏视图\n• 增量行锁过程 SP3、精确幂等归档 SP5\n• 3NF 异常反例论证与 15 组等价 SQL 契约\n• AI 日志 #6、#7、#11、#13；复核陈奕夫"),
+         "• 4 张表（35列）、6 统计与公众脱敏视图\n• 2 过程（增量行锁/幂等归档）+ 4 防删改触发器\n• 3NF 异常反例论证与 15 组等价 SQL 契约\n• AI 日志 #6、#7、#11、#13–#14；复核陈奕夫"),
         ("陈奕夫（组员）", "主责：设备管理 + 隔离压测 + 质量运维",
-         f"• 4 张表（36列）、3 运维视图、TRG4 防旧心跳\n• {dirty_cnt} 组脏数据精确断言、隔离 {pt_pass}/{pt_tot} pytest\n• 隔离 Q1 四组压测、Q2 Top20 与快照恢复演练\n• AI 日志 #8–#10、#13；复核朱家纬"),
+         f"• 4 张表（36列）、3 运维视图、TRG4 防旧心跳\n• {dirty_cnt} 组脏数据精确断言、隔离 {pt_pass}/{pt_tot} pytest\n• 隔离 Q1/Q2 压测与全量+PITR 指定时点恢复\n• AI 日志 #8–#10、#13–#14；复核朱家纬"),
     ]
     for i, (name, role, bullets) in enumerate(members):
         x = 0.65 + i * 4.08
@@ -260,7 +262,7 @@ def main():
     pic4 = s4.shapes.add_picture(str(DIAG_DIR / "fig_4_6_er_global.png"), Inches(0), Inches(1.52), height=Inches(5.34))
     pic4.left = int((prs.slide_width - pic4.width) / 2)
 
-    add_notes(s4, "【詹孜晨，约30秒】这是我们合并定稿的 18 表全局 E-R 架构图，按公共安全与 5 条业务线清晰分区，全库 151 列严格遵循小写下划线、表名_id、is_、_at/_date 命名规范。")
+    add_notes(s4, "【詹孜晨，约30秒】这是我们用标准工程绘图工具 draw.io 遵循 PowerDesigner/Visio IE 乌鸦脚规范重绘的 18 表全局逻辑 E-R 关键属性总览图，6 大业务域 17 条主干联系零交叉，完整 158 列与 27 条外键与建表脚本 100% 一致。")
 
     # =========================================================================
     # SLIDE 5: Logical Design, 3NF Counterexample & 3 Controlled Denormalizations
@@ -385,22 +387,22 @@ def main():
             style_table_cell(t.cell(ri, ci), v, size=9.8, bold=(ci == 2), color=col, bg=bg)
 
     add_box(s7, 8.22, 1.92, 4.48, 2.30, fc=C_SAGE_TINT, ec=C_BORDER, rounded=True)
-    add_text(s7, 8.44, 2.02, 4.05, 0.34, "隔离库持久层与过程自动化测试", size=13.0, bold=True, color=C_FOREST_DARK)
+    add_text(s7, 8.44, 2.02, 4.05, 0.34, "隔离库持久层与端到端工作流测试", size=13.0, bold=True, color=C_FOREST_DARK)
     add_text(s7, 8.44, 2.40, 4.05, 1.72,
-             f"• pytest（smart_forestry_pytest）：{pt_pass} / {pt_tot} PASSED ({pt_sec}s)\n"
-             "• 2 条主键行锁路径（资源/维护）+ 监测唯一键 1062 去重\n"
-             "• 覆盖下游 FK 回滚、TRG4 防迟到心跳、行级 RBAC 与 5 个存储过程真实 CALL",
+             f"• pytest（隔离库）：{pt_pass} / {pt_tot} PASSED ({pt_sec}s)\n"
+             "• 覆盖双条件预警、站内信回执、批量行锁回滚与报表下载\n"
+             "• 全覆盖行级 RBAC、6 存储过程真实调用与 7 防删改/审计触发器",
              size=10.8, color=C_TEXT_DARK, line_spacing=1.30)
 
     add_box(s7, 8.22, 4.38, 4.48, 2.36, fc=C_SOFT_GRAY, ec=C_BORDER, rounded=True)
-    add_text(s7, 8.44, 4.48, 4.05, 0.34, "全量逻辑快照隔离恢复演练", size=13.0, bold=True, color=C_FOREST_DARK)
+    add_text(s7, 8.44, 4.48, 4.05, 0.34, "周全量 + 日增量 binlog + PITR 实测", size=13.0, bold=True, color=C_FOREST_DARK)
     add_text(s7, 8.44, 4.86, 4.05, 1.80,
-             f"• 源库只读导出：{backup_res['backup_size_kb']} KB（含 18 表/15 视图/10 例程）\n"
-             f"• 隔离库模拟清空 public_feedback 至 0 行，耗时 {backup_res['restore_elapsed_seconds']}s 恢复\n"
-             f"• 校验：18/18 表共 {backup_res['total_rows']} 行与 SHA-256 摘要 100% 一致，15 视图 + 5 过程均可调用",
-             size=10.8, color=C_TEXT_DARK, line_spacing=1.30)
+             f"• 全量演练：{backup_res['restore_elapsed_seconds']}s 恢复 {backup_res['total_rows']} 行、6 过程 7 触发器与 18 表 SHA-256 一致\n"
+             f"• 双实例 PITR：校验 {pitr_res['verified_binlogs']} 份离线 binlog 按位点重放，保留截点前/剔除故障后\n"
+             f"• 核验一致：PITR 精确还原基线 18/18 表共 {pitr_rows} 行与 15 视图",
+             size=10.6, color=C_TEXT_DARK, line_spacing=1.28)
 
-    add_notes(s7, f"【陈奕夫，约45秒】质量验证分三层且全部隔离不伤源库：7 组脏数据包含防 NULL 绕过测试全部精确匹配错误码；隔离库 pytest {pt_pass} 项全绿通过，覆盖 2 条行锁路径、唯一键去重、行级 RBAC 与 5 个存储过程真实调用；全量逻辑快照在隔离库耗时 {backup_res['restore_elapsed_seconds']} 秒完成恢复并核对 SHA-256 摘要完全一致。")
+    add_notes(s7, f"【陈奕夫，约45秒】质量验证分三层且全部隔离不伤源库：7 组脏数据包含防 NULL 绕过全部精确匹配错误码；隔离库 pytest {pt_pass} 项全绿通过，覆盖双条件预警、站内信回执、批量行锁、行级 RBAC 与 6 过程 7 触发器；容灾已完成周全量+日增量 binlog 与指定时点恢复 PITR 实测，18 表 {pitr_rows} 行精确一致。")
 
     # =========================================================================
     # SLIDE 8: Security, RBAC & Scalability / Extension Roadmap
@@ -414,8 +416,8 @@ def main():
     sec_items = [
         ("口令防泄露与防爆破", "PBKDF2-SHA256 独立盐哈希；行锁 5 次失败锁 15 分钟（锁期入审计、过期清零）"),
         ("进程内会话与实时撤销", "满 30 分钟（>=30min）超时；仅授权后才续期；实时回库核查停用态与最新角色"),
-        ("RBAC + 行级范围隔离", "AuthorizedForestryService 统一鉴权：护林员限本人辖区，公众仅限公开概览与本人反馈"),
-        ("独立审计与防注入递归", "拒绝审计走独立事务绝不提交业务改写；参数化防注入；5 触发器零递归且防迟到心跳"),
+        ("RBAC + 行级范围隔离", "AuthorizedForestryService：护林员限本人辖区；公众限公开概览、授权区温湿度日均与本人反馈"),
+        ("独立审计与防注入递归", "拒绝审计走独立事务绝不提交业务改写；参数化防注入；7 触发器零递归且防删改与迟到心跳"),
     ]
     for idx, (st, sd) in enumerate(sec_items):
         y = 2.34 + idx * 1.05
@@ -447,8 +449,8 @@ def main():
     add_slide_header(s9, "08 · AI 使用说明（任务书专页）", "有判断 · 有核验 · 有留痕：AI 辅助设计与跨模型复盘", 9)
 
     pills = [
-        ("全程留痕", "13 条 AI 日志覆盖全部 6 个设计环节与跨模型审计整改"),
-        ("合规边界", "零上传真实隐私与密码，全部结论经 MySQL 8.0 实测验证"),
+        ("全程留痕", "14 条 AI 日志覆盖全部 6 个设计环节与多轮审计增强"),
+        ("合规边界", "零上传密码与真实隐私，全部结论经 MySQL 8.0 实测核验"),
         ("独立裁决", "采纳高价值线索并明确否决不合理 AI 建议 5 项"),
     ]
     for i, (pt_t, pt_d) in enumerate(pills):
@@ -458,21 +460,20 @@ def main():
         add_text(s9, x + 0.18, 2.02, 3.5, 0.60, pt_d, size=10.8, color=C_TEXT_DARK, line_spacing=1.24)
 
     add_box(s9, 0.65, 2.95, 5.85, 3.72, fc=C_SOFT_GRAY, ec=C_MOSS, rounded=True, line_pt=1.5)
-    add_text(s9, 0.90, 3.12, 5.35, 0.40, "AI 与跨模型复核帮我们发现的高价值问题", size=15.0, bold=True, color=C_FOREST_DARK)
+    add_text(s9, 0.90, 3.12, 5.35, 0.40, "AI 发现的“最有价值的一个问题”与复核成果", size=14.5, bold=True, color=C_FOREST_DARK)
     add_text(s9, 0.90, 3.60, 5.35, 2.95,
-             "1. 遗漏实体与合并冲突：发现“公众异常反馈”缺表（新增 public_feedback）及“传感器 vs 设备档案”重叠，促成 1:1 特化。\n\n"
-             "2. 跨模型只读深度审计（日志#13）：精准暴露演练脚本改写源库、RBAC 未接业务路径、CHECK 对 NULL 三值逻辑放行、15 组 A/B 口径漂移与 Q2 造数空结果等深层隐患，全组逐项闭环修复并通过实测。",
-             size=11.6, color=C_TEXT_DARK, line_spacing=1.35)
+             "★【最有价值的问题】精准识破“传感器 vs 设备档案”实体重叠与“护林员换防/预警防抖”隐藏边界，促成 1:1 ISA 特化、任期历史表与小时窗精确 1062 去重（并发现遗漏实体 public_feedback）。\n\n"
+             "• 跨模型只读深度审计（日志#13–#14）：暴露脚本改写源库、CHECK 对 NULL 三值逻辑放行、15 组 A/B 口径漂移与 PITR 恢复缺口，全组逐项闭环实测通过。",
+             size=11.4, color=C_TEXT_DARK, line_spacing=1.34)
 
     add_box(s9, 6.80, 2.95, 5.88, 3.72, fc=RGBColor(0xFF, 0xF5, 0xF5), ec=C_RED, rounded=True, line_pt=1.5)
-    add_text(s9, 7.05, 3.12, 5.38, 0.40, "人工识破并否决的最危险 AI 错误", size=15.0, bold=True, color=C_RED)
+    add_text(s9, 7.05, 3.12, 5.38, 0.40, "AI 犯的“最危险的一个错误”与 5 项否决纠偏", size=14.5, bold=True, color=C_RED)
     add_text(s9, 7.05, 3.60, 5.38, 2.95,
-             "1. 【最危险】审计表误配 CASCADE：AI 初稿在 resource_change_log 写了 ON DELETE CASCADE，会破坏永久留痕链——人工改为 RESTRICT + TRG3！\n\n"
-             f"2. 【实测打假】仅加覆盖索引反慢（{fac['no_idx_orig']}→{fac['with_idx_orig']} ms）及固定设备误填电量——均经实测与任务书修正！\n\n"
-             "3. 【规范纠偏】否决“林权交易”扩范围、EAV 属性表及在带外键表上直接套用 MySQL 原生 RANGE 分区。",
-             size=11.6, color=C_TEXT_DARK, line_spacing=1.35)
+             "★【最危险的错误】审计表误配 ON DELETE CASCADE：AI 初稿在 resource_change_log 上级联删除，一旦误删主档将彻底摧毁不可删除的合规审计链——人工果断否决，改为 RESTRICT + TRG3/TRG3b 防删改双触发器！\n\n"
+             f"•【实测纠偏】否决固定设备误填电量、低基数单列索引及在带外键表直接套用原生 RANGE 分区；实证 Q1 仅建索引反慢（{fac['no_idx_orig']}→{fac['with_idx_orig']} ms），须加 CTE 才加速 {q1['speedup']}x。",
+             size=11.4, color=C_TEXT_DARK, line_spacing=1.34)
 
-    add_notes(s9, "【朱家纬，约45秒】最后汇报我们的 AI 使用与复核闭环。我们留下 13 条可追溯日志，不仅用 AI 梳理需求冲突，还引入跨模型只读审计主动找出了演练隔离、行级权限、NULL 绕过和 SQL 等价性等深层缺陷并全部修复验证，同时否决了审计表级联删除、直接套用原生分区等 5 项危险建议。")
+    add_notes(s9, "【朱家纬，约45秒】最后汇报我们的 AI 使用与复核闭环。我们留下 14 条可追溯日志，不仅用 AI 梳理需求冲突、规范重绘全章 E-R 图并留存修改对照，还引入跨模型只读审计主动找出了演练隔离、行级权限、NULL 绕过和 PITR 恢复缺口并全部实测修复，同时否决了审计表级联删除、低基数单列索引和直接套用原生分区等 5 项危险建议。")
 
     # =========================================================================
     # SLIDE 10: Dark Forest Closing / Q&A Slide
@@ -489,12 +490,12 @@ def main():
     add_text(s10, 1.2, 3.35, 10.9, 0.75, "欢迎老师批评指正与提问交流", size=22,
              color=RGBColor(0xB7, 0xE4, 0xC7), align=PP_ALIGN.CENTER)
 
-    add_box(s10, 2.4, 4.68, 8.53, 1.42, fc=RGBColor(0x14, 0x33, 0x26), ec=C_MOSS, rounded=True)
-    add_text(s10, 2.6, 4.82, 8.13, 1.15,
+    add_box(s10, 1.55, 4.66, 10.23, 1.48, fc=RGBColor(0x14, 0x33, 0x26), ec=C_MOSS, rounded=True)
+    add_text(s10, 1.75, 4.82, 9.83, 1.18,
              "AAA数据库一组 · 朱家纬（组长，240411107）、詹孜晨（241002305）、陈奕夫（241002312）\n"
              "全部 DDL、持久层代码、隔离测试/压测/恢复脚本与实证均已归档可现场复现\n"
              "GitHub 仓库：https://github.com/WangYi1-1/MySQL-project",
-             size=13.5, color=C_WHITE, align=PP_ALIGN.CENTER, line_spacing=1.38)
+             size=13.0, color=C_WHITE, align=PP_ALIGN.CENTER, line_spacing=1.34)
 
     add_notes(s10, "【全员，约10秒】以上是我们小组的全部汇报内容，谢谢各位老师，欢迎老师提问指正！")
 

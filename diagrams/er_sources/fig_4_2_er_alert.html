@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图 4-2 灾害预警业务线局部 E-R 图</title>
+  <style>
+    html, body { margin: 0; background: #FFFFFF; }
+    svg { display: block; width: 100%; height: auto; }
+    @page { size: A4 landscape; margin: 0; }
+    @media print {
+      svg { width: 100%; max-height: 210mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<svg viewBox="0 0 1560 1020" width="1560" height="1020" role="img" aria-labelledby="diagram-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="diagram-title">图 4-2 灾害预警业务线局部 E-R 图</title>
+  <style>
+      svg { background: #FFFFFF; color: #202E3B; }
+      text { fill: #202E3B; font: 14px "Microsoft YaHei", "PingFang SC", "SimSun", sans-serif; }
+      .mono, .keys, .minmax { font-family: "Consolas", "JetBrains Mono", monospace; }
+      .mono { font-size: 13px; }
+      .keys { font-size: 12.5px; fill: #2C3E50; }
+      .title { font-size: 16px; font-weight: 700; fill: #20364B; }
+      .legend-title { font-size: 14px; font-weight: 700; fill: #20364B; }
+      .caption { font-size: 13px; font-weight: 700; }
+      .minmax { font-size: 12.5px; }
+      .small { font-size: 12px; }
+      .pk { text-decoration: underline; }
+      .frame { fill: #FFFFFF; stroke: #2C3E50; stroke-width: 1.4; }
+      .divider { stroke: #8B9BAA; stroke-width: 1; }
+      .column { stroke: #D8E0E8; stroke-width: 1; }
+      .route, .marker { fill: none; stroke: #41576A; stroke-width: 1.3; stroke-linejoin: miter; }
+      .annotation { fill: #FCFBF6; stroke: #8C979D; stroke-width: 1; }
+    </style>
+  <rect width="1560" height="1020" fill="#FFFFFF" aria-hidden="true" />
+  <g id="relationships">
+    <g id="edge-trigger" data-source="alert_rule" data-target="alert_record">
+      <polyline points="506,376 628,376" class="route" />
+      <g transform="matrix(1 0 0 1 506 376)" data-marker="11" class="marker">
+        <path d="M 6 -6 V 6" />
+        <path d="M 14 -6 V 6" />
+      </g>
+      <g transform="matrix(-1 0 0 -1 628 376)" data-marker="0n" class="marker">
+        <path d="M 1 -6 L 12 0 L 1 6" />
+        <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+      </g>
+      <g id="label-trigger">
+        <rect x="513" y="322" width="108" height="46" class="annotation" />
+        <text x="567.0" y="341" text-anchor="middle" class="caption">触发 (1:N)</text>
+        <text x="542.0" y="358" text-anchor="middle" class="minmax">(1,1)</text>
+        <text x="592.0" y="358" text-anchor="middle" class="minmax">(0,n)</text>
+      </g>
+    </g>
+    <g id="edge-occur" data-source="forest_region" data-target="alert_record">
+      <polyline points="440,724 570,724 570,552 628,552" class="route" />
+      <g transform="matrix(1 0 0 1 440 724)" data-marker="11" class="marker">
+        <path d="M 6 -6 V 6" />
+        <path d="M 14 -6 V 6" />
+      </g>
+      <g transform="matrix(-1 0 0 -1 628 552)" data-marker="0n" class="marker">
+        <path d="M 1 -6 L 12 0 L 1 6" />
+        <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+      </g>
+      <g id="label-occur">
+        <rect x="451" y="670" width="108" height="46" class="annotation" />
+        <text x="505.0" y="689" text-anchor="middle" class="caption">发生于 (1:N)</text>
+        <text x="480.0" y="706" text-anchor="middle" class="minmax">(1,1)</text>
+        <text x="530.0" y="706" text-anchor="middle" class="minmax">(0,n)</text>
+      </g>
+    </g>
+    <g id="edge-upgrade" data-source="alert_record" data-target="alert_record">
+      <polyline points="726,272 726,170 934,170 934,272" class="route" />
+      <g transform="matrix(0 -1 1 0 726 272)" data-marker="01" class="marker">
+        <path d="M 6 -6 V 6" />
+        <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+      </g>
+      <g transform="matrix(0 -1 1 0 934 272)" data-marker="0n" class="marker">
+        <path d="M 1 -6 L 12 0 L 1 6" />
+        <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+      </g>
+      <g id="label-upgrade">
+        <rect x="770" y="116" width="120" height="46" class="annotation" />
+        <text x="830.0" y="135" text-anchor="middle" class="caption">升级自关联 (1:N)</text>
+        <text x="805.0" y="152" text-anchor="middle" class="minmax">(0,1)</text>
+        <text x="855.0" y="152" text-anchor="middle" class="minmax">(0,n)</text>
+      </g>
+    </g>
+    <g id="edge-notify" data-source="alert_record" data-target="alert_notification">
+      <polyline points="1032,498 1150,498" class="route" />
+      <g transform="matrix(1 0 0 1 1032 498)" data-marker="11" class="marker">
+        <path d="M 6 -6 V 6" />
+        <path d="M 14 -6 V 6" />
+      </g>
+      <g transform="matrix(-1 0 0 -1 1150 498)" data-marker="0n" class="marker">
+        <path d="M 1 -6 L 12 0 L 1 6" />
+        <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+      </g>
+      <g id="label-notify">
+        <rect x="1037" y="444" width="108" height="46" class="annotation" />
+        <text x="1091.0" y="463" text-anchor="middle" class="caption">发送通知 (1:N)</text>
+        <text x="1066.0" y="480" text-anchor="middle" class="minmax">(1,1)</text>
+        <text x="1116.0" y="480" text-anchor="middle" class="minmax">(0,n)</text>
+      </g>
+    </g>
+  </g>
+  <g id="alert_rule" class="entity">
+    <rect x="36" y="86" width="470" height="386" class="frame" />
+    <rect x="36.7" y="86.7" width="468.6" height="39.3" fill="#E8F0F8" />
+    <line x1="36" y1="126" x2="506" y2="126" class="divider" />
+    <text x="271.0" y="112" text-anchor="middle" class="title">预警规则 (alert_rule)</text>
+    <line x1="354" y1="126" x2="354" y2="472" class="column" />
+    <line x1="459" y1="126" x2="459" y2="472" class="column" />
+    <line x1="36" y1="157" x2="506" y2="157" class="divider" />
+    <g id="alert_rule-rule_id" data-column="rule_id">
+      <title>规则编号
+alert_rule.rule_id  VARCHAR(32)
+NOT NULL</title>
+      <text x="48" y="149" text-anchor="start" class="pk">规则编号</text>
+      <text x="166" y="149" text-anchor="start" class="mono pk">rule_id</text>
+      <text x="359" y="149" text-anchor="start" class="mono">VARCHAR(32)</text>
+      <text x="494" y="149" text-anchor="end" class="keys">PK,M</text>
+    </g>
+    <g id="alert_rule-alert_type" data-column="alert_type">
+      <title>预警类型：FIRE火灾/DROUGHT旱情/PEST病虫害/STORM大风
+alert_rule.alert_type  VARCHAR(16)
+NOT NULL</title>
+      <text x="48" y="175" text-anchor="start" class="field">预警类型</text>
+      <text x="166" y="175" text-anchor="start" class="mono">alert_type</text>
+      <text x="359" y="175" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="494" y="175" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_rule-monitor_type" data-column="monitor_type">
+      <title>关联监测类型
+alert_rule.monitor_type  VARCHAR(16)
+NOT NULL</title>
+      <text x="48" y="201" text-anchor="start" class="field">关联监测类型</text>
+      <text x="166" y="201" text-anchor="start" class="mono">monitor_type</text>
+      <text x="359" y="201" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="494" y="201" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_rule-operator" data-column="operator">
+      <title>比较运算符：&gt;=/&gt;/&lt;=/&lt;
+alert_rule.operator  VARCHAR(8)
+NOT NULL</title>
+      <text x="48" y="227" text-anchor="start" class="field">比较运算符</text>
+      <text x="166" y="227" text-anchor="start" class="mono">operator</text>
+      <text x="359" y="227" text-anchor="start" class="mono">VARCHAR(8)</text>
+      <text x="494" y="227" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_rule-threshold_value" data-column="threshold_value">
+      <title>触发阈值
+alert_rule.threshold_value  DECIMAL(10,2)
+NOT NULL</title>
+      <text x="48" y="253" text-anchor="start" class="field">触发阈值</text>
+      <text x="166" y="253" text-anchor="start" class="mono">threshold_value</text>
+      <text x="359" y="253" text-anchor="start" class="mono">DECIMAL(10,2)</text>
+      <text x="494" y="253" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_rule-secondary_monitor_type" data-column="secondary_monitor_type">
+      <title>同区同分钟需同时命中的第二监测类型
+alert_rule.secondary_monitor_type  VARCHAR(16)
+DEFAULT NULL</title>
+      <text x="48" y="279" text-anchor="start" class="field">第二监测类型</text>
+      <text x="166" y="279" text-anchor="start" class="mono">secondary_monitor_type</text>
+      <text x="359" y="279" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="494" y="279" text-anchor="end" class="keys" />
+    </g>
+    <g id="alert_rule-secondary_operator" data-column="secondary_operator">
+      <title>第二条件比较运算符
+alert_rule.secondary_operator  VARCHAR(8)
+DEFAULT NULL</title>
+      <text x="48" y="305" text-anchor="start" class="field">第二条件运算符</text>
+      <text x="166" y="305" text-anchor="start" class="mono">secondary_operator</text>
+      <text x="359" y="305" text-anchor="start" class="mono">VARCHAR(8)</text>
+      <text x="494" y="305" text-anchor="end" class="keys" />
+    </g>
+    <g id="alert_rule-secondary_threshold_value" data-column="secondary_threshold_value">
+      <title>第二条件触发阈值
+alert_rule.secondary_threshold_value  DECIMAL(10,2)
+DEFAULT NULL</title>
+      <text x="48" y="331" text-anchor="start" class="field">第二触发阈值</text>
+      <text x="166" y="331" text-anchor="start" class="mono">secondary_threshold_value</text>
+      <text x="359" y="331" text-anchor="start" class="mono">DECIMAL(10,2)</text>
+      <text x="494" y="331" text-anchor="end" class="keys" />
+    </g>
+    <g id="alert_rule-condition_expr" data-column="condition_expr">
+      <title>可读触发条件说明
+alert_rule.condition_expr  VARCHAR(200)
+NOT NULL</title>
+      <text x="48" y="357" text-anchor="start" class="field">触发条件说明</text>
+      <text x="166" y="357" text-anchor="start" class="mono">condition_expr</text>
+      <text x="359" y="357" text-anchor="start" class="mono">VARCHAR(200)</text>
+      <text x="494" y="357" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_rule-alert_level" data-column="alert_level">
+      <title>预警级别：GENERAL/MODERATE/SEVERE/CRITICAL
+alert_rule.alert_level  VARCHAR(16)
+NOT NULL</title>
+      <text x="48" y="383" text-anchor="start" class="field">预警级别</text>
+      <text x="166" y="383" text-anchor="start" class="mono">alert_level</text>
+      <text x="359" y="383" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="494" y="383" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_rule-response_limit_hours" data-column="response_limit_hours">
+      <title>规定响应时限（小时）
+alert_rule.response_limit_hours  INT
+NOT NULL</title>
+      <text x="48" y="409" text-anchor="start" class="field">响应时限（小时）</text>
+      <text x="166" y="409" text-anchor="start" class="mono">response_limit_hours</text>
+      <text x="359" y="409" text-anchor="start" class="mono">INT</text>
+      <text x="494" y="409" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_rule-is_enabled" data-column="is_enabled">
+      <title>是否生效：1启用/0禁用
+alert_rule.is_enabled  TINYINT(1)
+NOT NULL DEFAULT 1</title>
+      <text x="48" y="435" text-anchor="start" class="field">是否生效</text>
+      <text x="166" y="435" text-anchor="start" class="mono">is_enabled</text>
+      <text x="359" y="435" text-anchor="start" class="mono">TINYINT(1)</text>
+      <text x="494" y="435" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_rule-created_at" data-column="created_at">
+      <title>创建时间
+alert_rule.created_at  DATETIME
+NOT NULL DEFAULT CURRENT_TIMESTAMP</title>
+      <text x="48" y="461" text-anchor="start" class="field">创建时间</text>
+      <text x="166" y="461" text-anchor="start" class="mono">created_at</text>
+      <text x="359" y="461" text-anchor="start" class="mono">DATETIME</text>
+      <text x="494" y="461" text-anchor="end" class="keys">M</text>
+    </g>
+  </g>
+  <g id="forest_region" class="entity" transform="translate(0 564)">
+    <rect x="36" y="48" width="404" height="282" class="frame" />
+    <rect x="36.7" y="48.7" width="402.6" height="39.3" fill="#E8F0F8" />
+    <line x1="36" y1="88" x2="440" y2="88" class="divider" />
+    <text x="238.0" y="74" text-anchor="middle" class="title">林草区域 (forest_region)</text>
+    <line x1="266" y1="88" x2="266" y2="330" class="column" />
+    <line x1="371" y1="88" x2="371" y2="330" class="column" />
+    <line x1="36" y1="119" x2="440" y2="119" class="divider" />
+    <g id="forest_region-region_id" data-column="region_id">
+      <title>区域编号（如REG-F01）
+forest_region.region_id  VARCHAR(32)
+NOT NULL</title>
+      <text x="48" y="111" text-anchor="start" class="pk">区域编号</text>
+      <text x="138" y="111" text-anchor="start" class="mono pk">region_id</text>
+      <text x="271" y="111" text-anchor="start" class="mono">VARCHAR(32)</text>
+      <text x="428" y="111" text-anchor="end" class="keys">PK,M</text>
+    </g>
+    <g id="forest_region-region_name" data-column="region_name">
+      <title>区域名称
+forest_region.region_name  VARCHAR(100)
+uk_region_name (region_name)
+NOT NULL</title>
+      <text x="48" y="137" text-anchor="start" class="field">区域名称</text>
+      <text x="138" y="137" text-anchor="start" class="mono">region_name</text>
+      <text x="271" y="137" text-anchor="start" class="mono">VARCHAR(100)</text>
+      <text x="428" y="137" text-anchor="end" class="keys">UK,M</text>
+    </g>
+    <g id="forest_region-region_type" data-column="region_type">
+      <title>区域类型：FOREST森林/GRASSLAND草地
+forest_region.region_type  VARCHAR(16)
+NOT NULL</title>
+      <text x="48" y="163" text-anchor="start" class="field">区域类型</text>
+      <text x="138" y="163" text-anchor="start" class="mono">region_type</text>
+      <text x="271" y="163" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="428" y="163" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="forest_region-longitude" data-column="longitude">
+      <title>中心经度（-180~180）
+forest_region.longitude  DECIMAL(10,6)
+NOT NULL</title>
+      <text x="48" y="189" text-anchor="start" class="field">中心经度</text>
+      <text x="138" y="189" text-anchor="start" class="mono">longitude</text>
+      <text x="271" y="189" text-anchor="start" class="mono">DECIMAL(10,6)</text>
+      <text x="428" y="189" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="forest_region-latitude" data-column="latitude">
+      <title>中心纬度（-90~90）
+forest_region.latitude  DECIMAL(10,6)
+NOT NULL</title>
+      <text x="48" y="215" text-anchor="start" class="field">中心纬度</text>
+      <text x="138" y="215" text-anchor="start" class="mono">latitude</text>
+      <text x="271" y="215" text-anchor="start" class="mono">DECIMAL(10,6)</text>
+      <text x="428" y="215" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="forest_region-area_hectares" data-column="area_hectares">
+      <title>区域面积（公顷）
+forest_region.area_hectares  DECIMAL(10,2)
+NOT NULL</title>
+      <text x="48" y="241" text-anchor="start" class="field">区域面积</text>
+      <text x="138" y="241" text-anchor="start" class="mono">area_hectares</text>
+      <text x="271" y="241" text-anchor="start" class="mono">DECIMAL(10,2)</text>
+      <text x="428" y="241" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="forest_region-manager_user_id" data-column="manager_user_id">
+      <title>当前负责人ID（区域护林员）
+forest_region.manager_user_id  BIGINT
+fk_region_mgr → sys_user.user_id
+NOT NULL</title>
+      <text x="48" y="267" text-anchor="start" class="field">当前负责人</text>
+      <text x="138" y="267" text-anchor="start" class="mono">manager_user_id</text>
+      <text x="271" y="267" text-anchor="start" class="mono">BIGINT</text>
+      <text x="428" y="267" text-anchor="end" class="keys">FK,M</text>
+    </g>
+    <g id="forest_region-is_public_env" data-column="is_public_env">
+      <title>是否公开该区域非涉密环境日汇总
+forest_region.is_public_env  TINYINT(1)
+NOT NULL DEFAULT 0</title>
+      <text x="48" y="293" text-anchor="start" class="field">公开环境汇总</text>
+      <text x="138" y="293" text-anchor="start" class="mono">is_public_env</text>
+      <text x="271" y="293" text-anchor="start" class="mono">TINYINT(1)</text>
+      <text x="428" y="293" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="forest_region-created_at" data-column="created_at">
+      <title>建档时间
+forest_region.created_at  DATETIME
+NOT NULL DEFAULT CURRENT_TIMESTAMP</title>
+      <text x="48" y="319" text-anchor="start" class="field">建档时间</text>
+      <text x="138" y="319" text-anchor="start" class="mono">created_at</text>
+      <text x="271" y="319" text-anchor="start" class="mono">DATETIME</text>
+      <text x="428" y="319" text-anchor="end" class="keys">M</text>
+    </g>
+  </g>
+  <g id="alert_record" class="entity">
+    <rect x="628" y="272" width="404" height="360" class="frame" />
+    <rect x="628.7" y="272.7" width="402.6" height="39.3" fill="#E8F0F8" />
+    <line x1="628" y1="312" x2="1032" y2="312" class="divider" />
+    <text x="830.0" y="298" text-anchor="middle" class="title">预警记录 (alert_record)</text>
+    <line x1="858" y1="312" x2="858" y2="632" class="column" />
+    <line x1="963" y1="312" x2="963" y2="632" class="column" />
+    <line x1="628" y1="343" x2="1032" y2="343" class="divider" />
+    <g id="alert_record-alert_id" data-column="alert_id">
+      <title>预警记录编号
+alert_record.alert_id  BIGINT
+NOT NULL AUTO_INCREMENT</title>
+      <text x="640" y="335" text-anchor="start" class="pk">预警编号</text>
+      <text x="730" y="335" text-anchor="start" class="mono pk">alert_id</text>
+      <text x="863" y="335" text-anchor="start" class="mono">BIGINT</text>
+      <text x="1020" y="335" text-anchor="end" class="keys">PK,M</text>
+    </g>
+    <g id="alert_record-rule_id" data-column="rule_id">
+      <title>触发规则编号（强关联）
+alert_record.rule_id  VARCHAR(32)
+fk_alert_rule → alert_rule.rule_id
+uk_alert_dedup (rule_id, region_id, dedup_window)
+NOT NULL</title>
+      <text x="640" y="361" text-anchor="start" class="field">触发规则编号</text>
+      <text x="730" y="361" text-anchor="start" class="mono">rule_id</text>
+      <text x="863" y="361" text-anchor="start" class="mono">VARCHAR(32)</text>
+      <text x="1020" y="361" text-anchor="end" class="keys">FK,UK1,M</text>
+    </g>
+    <g id="alert_record-region_id" data-column="region_id">
+      <title>涉及区域编号（强关联）
+alert_record.region_id  VARCHAR(32)
+fk_alert_region → forest_region.region_id
+uk_alert_dedup (rule_id, region_id, dedup_window)
+NOT NULL</title>
+      <text x="640" y="387" text-anchor="start" class="field">涉及区域编号</text>
+      <text x="730" y="387" text-anchor="start" class="mono">region_id</text>
+      <text x="863" y="387" text-anchor="start" class="mono">VARCHAR(32)</text>
+      <text x="1020" y="387" text-anchor="end" class="keys">FK,UK1,M</text>
+    </g>
+    <g id="alert_record-parent_alert_id" data-column="parent_alert_id">
+      <title>上级预警编号（用于预警升级追踪）
+alert_record.parent_alert_id  BIGINT
+fk_alert_parent → alert_record.alert_id
+DEFAULT NULL</title>
+      <text x="640" y="413" text-anchor="start" class="field">上级预警编号</text>
+      <text x="730" y="413" text-anchor="start" class="mono">parent_alert_id</text>
+      <text x="863" y="413" text-anchor="start" class="mono">BIGINT</text>
+      <text x="1020" y="413" text-anchor="end" class="keys">FK</text>
+    </g>
+    <g id="alert_record-upgrade_seq" data-column="upgrade_seq">
+      <title>升级序号（0表示首次触发）
+alert_record.upgrade_seq  INT
+NOT NULL DEFAULT 0</title>
+      <text x="640" y="439" text-anchor="start" class="field">升级序号</text>
+      <text x="730" y="439" text-anchor="start" class="mono">upgrade_seq</text>
+      <text x="863" y="439" text-anchor="start" class="mono">INT</text>
+      <text x="1020" y="439" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_record-triggered_at" data-column="triggered_at">
+      <title>触发时间
+alert_record.triggered_at  DATETIME
+NOT NULL</title>
+      <text x="640" y="465" text-anchor="start" class="field">触发时间</text>
+      <text x="730" y="465" text-anchor="start" class="mono">triggered_at</text>
+      <text x="863" y="465" text-anchor="start" class="mono">DATETIME</text>
+      <text x="1020" y="465" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_record-dedup_window" data-column="dedup_window">
+      <title>去重时间窗（如YYYY-MM-DD HH，防同条件重复触发）
+alert_record.dedup_window  VARCHAR(16)
+uk_alert_dedup (rule_id, region_id, dedup_window)
+NOT NULL</title>
+      <text x="640" y="491" text-anchor="start" class="field">去重时间窗</text>
+      <text x="730" y="491" text-anchor="start" class="mono">dedup_window</text>
+      <text x="863" y="491" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="1020" y="491" text-anchor="end" class="keys">UK1,M</text>
+    </g>
+    <g id="alert_record-alert_content" data-column="alert_content">
+      <title>预警内容详情
+alert_record.alert_content  VARCHAR(500)
+NOT NULL</title>
+      <text x="640" y="517" text-anchor="start" class="field">预警内容</text>
+      <text x="730" y="517" text-anchor="start" class="mono">alert_content</text>
+      <text x="863" y="517" text-anchor="start" class="mono">VARCHAR(500)</text>
+      <text x="1020" y="517" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_record-handle_status" data-column="handle_status">
+      <title>处理状态：PENDING/PROCESSING/CLOSED
+alert_record.handle_status  VARCHAR(16)
+NOT NULL DEFAULT 'PENDING'</title>
+      <text x="640" y="543" text-anchor="start" class="field">处理状态</text>
+      <text x="730" y="543" text-anchor="start" class="mono">handle_status</text>
+      <text x="863" y="543" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="1020" y="543" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_record-handler_user_id" data-column="handler_user_id">
+      <title>处理人ID
+alert_record.handler_user_id  BIGINT
+fk_alert_handler → sys_user.user_id
+DEFAULT NULL</title>
+      <text x="640" y="569" text-anchor="start" class="field">处理人编号</text>
+      <text x="730" y="569" text-anchor="start" class="mono">handler_user_id</text>
+      <text x="863" y="569" text-anchor="start" class="mono">BIGINT</text>
+      <text x="1020" y="569" text-anchor="end" class="keys">FK</text>
+    </g>
+    <g id="alert_record-handled_at" data-column="handled_at">
+      <title>处理/结案时间
+alert_record.handled_at  DATETIME
+DEFAULT NULL</title>
+      <text x="640" y="595" text-anchor="start" class="field">结案时间</text>
+      <text x="730" y="595" text-anchor="start" class="mono">handled_at</text>
+      <text x="863" y="595" text-anchor="start" class="mono">DATETIME</text>
+      <text x="1020" y="595" text-anchor="end" class="keys" />
+    </g>
+    <g id="alert_record-handle_result" data-column="handle_result">
+      <title>处理结果反馈
+alert_record.handle_result  VARCHAR(500)
+DEFAULT NULL</title>
+      <text x="640" y="621" text-anchor="start" class="field">处理结果</text>
+      <text x="730" y="621" text-anchor="start" class="mono">handle_result</text>
+      <text x="863" y="621" text-anchor="start" class="mono">VARCHAR(500)</text>
+      <text x="1020" y="621" text-anchor="end" class="keys" />
+    </g>
+  </g>
+  <g id="alert_notification" class="entity">
+    <rect x="1150" y="413" width="374" height="230" class="frame" />
+    <rect x="1150.7" y="413.7" width="372.6" height="39.3" fill="#E8F0F8" />
+    <line x1="1150" y1="453" x2="1524" y2="453" class="divider" />
+    <text x="1337.0" y="439" text-anchor="middle" class="title">预警通知记录 (alert_notification)</text>
+    <line x1="1380" y1="453" x2="1380" y2="643" class="column" />
+    <line x1="1477" y1="453" x2="1477" y2="643" class="column" />
+    <line x1="1150" y1="484" x2="1524" y2="484" class="divider" />
+    <g id="alert_notification-notify_id" data-column="notify_id">
+      <title>通知编号
+alert_notification.notify_id  BIGINT
+NOT NULL AUTO_INCREMENT</title>
+      <text x="1162" y="476" text-anchor="start" class="pk">通知编号</text>
+      <text x="1252" y="476" text-anchor="start" class="mono pk">notify_id</text>
+      <text x="1385" y="476" text-anchor="start" class="mono">BIGINT</text>
+      <text x="1512" y="476" text-anchor="end" class="keys">PK,M</text>
+    </g>
+    <g id="alert_notification-alert_id" data-column="alert_id">
+      <title>关联预警编号
+alert_notification.alert_id  BIGINT
+fk_notify_alert → alert_record.alert_id
+NOT NULL</title>
+      <text x="1162" y="502" text-anchor="start" class="field">预警编号</text>
+      <text x="1252" y="502" text-anchor="start" class="mono">alert_id</text>
+      <text x="1385" y="502" text-anchor="start" class="mono">BIGINT</text>
+      <text x="1512" y="502" text-anchor="end" class="keys">FK,M</text>
+    </g>
+    <g id="alert_notification-receiver_user_id" data-column="receiver_user_id">
+      <title>接收人ID
+alert_notification.receiver_user_id  BIGINT
+fk_notify_user → sys_user.user_id
+NOT NULL</title>
+      <text x="1162" y="528" text-anchor="start" class="field">接收人编号</text>
+      <text x="1252" y="528" text-anchor="start" class="mono">receiver_user_id</text>
+      <text x="1385" y="528" text-anchor="start" class="mono">BIGINT</text>
+      <text x="1512" y="528" text-anchor="end" class="keys">FK,M</text>
+    </g>
+    <g id="alert_notification-notify_channel" data-column="notify_channel">
+      <title>通知方式：SMS短信/SYSTEM_MSG系统消息
+alert_notification.notify_channel  VARCHAR(16)
+NOT NULL</title>
+      <text x="1162" y="554" text-anchor="start" class="field">通知方式</text>
+      <text x="1252" y="554" text-anchor="start" class="mono">notify_channel</text>
+      <text x="1385" y="554" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="1512" y="554" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_notification-sent_at" data-column="sent_at">
+      <title>发送时间
+alert_notification.sent_at  DATETIME
+NOT NULL DEFAULT CURRENT_TIMESTAMP</title>
+      <text x="1162" y="580" text-anchor="start" class="field">发送时间</text>
+      <text x="1252" y="580" text-anchor="start" class="mono">sent_at</text>
+      <text x="1385" y="580" text-anchor="start" class="mono">DATETIME</text>
+      <text x="1512" y="580" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_notification-receive_status" data-column="receive_status">
+      <title>接收状态：SENT/DELIVERED/READ/FAILED
+alert_notification.receive_status  VARCHAR(16)
+NOT NULL DEFAULT 'SENT'</title>
+      <text x="1162" y="606" text-anchor="start" class="field">接收状态</text>
+      <text x="1252" y="606" text-anchor="start" class="mono">receive_status</text>
+      <text x="1385" y="606" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="1512" y="606" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="alert_notification-confirmed_at" data-column="confirmed_at">
+      <title>确认接收时间
+alert_notification.confirmed_at  DATETIME
+DEFAULT NULL</title>
+      <text x="1162" y="632" text-anchor="start" class="field">确认接收时间</text>
+      <text x="1252" y="632" text-anchor="start" class="mono">confirmed_at</text>
+      <text x="1385" y="632" text-anchor="start" class="mono">DATETIME</text>
+      <text x="1512" y="632" text-anchor="end" class="keys" />
+    </g>
+  </g>
+  <g id="legend">
+    <rect x="1120" y="830" width="404" height="137" class="frame" />
+    <rect x="1120.7" y="830.7" width="402.6" height="30.3" fill="#E8F0F8" />
+    <line x1="1120" y1="861" x2="1524" y2="861" class="divider" />
+    <text x="1132" y="851" text-anchor="start" class="legend-title">图例</text>
+    <text x="1132" y="880" text-anchor="start" class="mono pk">PK</text>
+    <text x="1158" y="880" text-anchor="start" class="small">主码</text>
+    <text x="1225" y="880" text-anchor="start" class="mono">FK</text>
+    <text x="1250" y="880" text-anchor="start" class="small">外码</text>
+    <text x="1318" y="880" text-anchor="start" class="mono">UK</text>
+    <text x="1344" y="880" text-anchor="start" class="small">唯一约束</text>
+    <text x="1439" y="880" text-anchor="start" class="mono">M</text>
+    <text x="1458" y="880" text-anchor="start" class="small">非空</text>
+    <text x="1132" y="902" text-anchor="start" class="mono">UK1</text>
+    <text x="1210" y="902" text-anchor="start" class="small">同号字段合起来构成一个联合唯一键</text>
+    <line x1="1132" y1="912" x2="1512" y2="912" class="column" />
+    <line x1="1132" y1="931" x2="1167" y2="931" class="route" />
+    <g transform="matrix(-1 0 0 -1 1167 931)" data-marker="11" class="marker">
+      <path d="M 6 -6 V 6" />
+      <path d="M 14 -6 V 6" />
+    </g>
+    <text x="1178" y="935" text-anchor="start" class="mono">||</text>
+    <text x="1204" y="935" text-anchor="start" class="small">(1,1) 恰好一条</text>
+    <line x1="1332" y1="931" x2="1367" y2="931" class="route" />
+    <g transform="matrix(-1 0 0 -1 1367 931)" data-marker="01" class="marker">
+      <path d="M 6 -6 V 6" />
+      <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+    </g>
+    <text x="1378" y="935" text-anchor="start" class="mono">|o</text>
+    <text x="1404" y="935" text-anchor="start" class="small">(0,1) 零或一条</text>
+    <line x1="1132" y1="953" x2="1167" y2="953" class="route" />
+    <g transform="matrix(-1 0 0 -1 1167 953)" data-marker="0n" class="marker">
+      <path d="M 1 -6 L 12 0 L 1 6" />
+      <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+    </g>
+    <text x="1178" y="957" text-anchor="start" class="mono">o&lt;</text>
+    <text x="1204" y="957" text-anchor="start" class="small">(0,n) 零或多条</text>
+  </g>
+</svg>
+</body>
+</html>

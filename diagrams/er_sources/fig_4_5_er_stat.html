@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图 4-5 统计分析业务线局部 E-R 图</title>
+  <style>
+    html, body { margin: 0; background: #FFFFFF; }
+    svg { display: block; width: 100%; height: auto; }
+    @page { size: A4 landscape; margin: 0; }
+    @media print {
+      svg { width: 100%; max-height: 210mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<svg viewBox="0 0 1520 720" width="1520" height="720" role="img" aria-labelledby="diagram-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="diagram-title">图 4-5 统计分析业务线局部 E-R 图</title>
+  <style>
+      svg { background: #FFFFFF; color: #202E3B; }
+      text { fill: #202E3B; font: 14px "Microsoft YaHei", "PingFang SC", "SimSun", sans-serif; }
+      .mono, .keys, .minmax { font-family: "Consolas", "JetBrains Mono", monospace; }
+      .mono { font-size: 13px; }
+      .keys { font-size: 12.5px; fill: #2C3E50; }
+      .title { font-size: 16px; font-weight: 700; fill: #20364B; }
+      .legend-title { font-size: 14px; font-weight: 700; fill: #20364B; }
+      .caption { font-size: 13px; font-weight: 700; }
+      .minmax { font-size: 12.5px; }
+      .small { font-size: 12px; }
+      .pk { text-decoration: underline; }
+      .frame { fill: #FFFFFF; stroke: #2C3E50; stroke-width: 1.4; }
+      .divider { stroke: #8B9BAA; stroke-width: 1; }
+      .column { stroke: #D8E0E8; stroke-width: 1; }
+      .route, .marker { fill: none; stroke: #41576A; stroke-width: 1.3; stroke-linejoin: miter; }
+      .annotation { fill: #FCFBF6; stroke: #8C979D; stroke-width: 1; }
+    </style>
+  <rect width="1520" height="720" fill="#FFFFFF" aria-hidden="true" />
+  <g id="relationships">
+    <g id="edge-approve" data-source="sys_user" data-target="report_template">
+      <polyline points="440,153 558,153" class="route" />
+      <g transform="matrix(1 0 0 1 440 153)" data-marker="01" class="marker">
+        <path d="M 6 -6 V 6" />
+        <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+      </g>
+      <g transform="matrix(-1 0 0 -1 558 153)" data-marker="0n" class="marker">
+        <path d="M 1 -6 L 12 0 L 1 6" />
+        <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+      </g>
+      <g id="label-approve">
+        <rect x="445" y="99" width="108" height="46" class="annotation" />
+        <text x="499" y="118" text-anchor="middle" class="caption">审核 (0..1:N)</text>
+        <text x="474" y="135" text-anchor="middle" class="minmax">(0,1)</text>
+        <text x="524" y="135" text-anchor="middle" class="minmax">(0,n)</text>
+      </g>
+    </g>
+    <g id="edge-generate" data-source="report_template" data-target="generated_report">
+      <polyline points="962,153 1080,153" class="route" />
+      <g transform="matrix(1 0 0 1 962 153)" data-marker="11" class="marker">
+        <path d="M 6 -6 V 6" />
+        <path d="M 14 -6 V 6" />
+      </g>
+      <g transform="matrix(-1 0 0 -1 1080 153)" data-marker="0n" class="marker">
+        <path d="M 1 -6 L 12 0 L 1 6" />
+        <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+      </g>
+      <g id="label-generate">
+        <rect x="967" y="99" width="108" height="46" class="annotation" />
+        <text x="1021" y="118" text-anchor="middle" class="caption">周期生成 (1:N)</text>
+        <text x="996" y="135" text-anchor="middle" class="minmax">(1,1)</text>
+        <text x="1046" y="135" text-anchor="middle" class="minmax">(0,n)</text>
+      </g>
+    </g>
+    <g id="edge-archive" data-source="sys_user" data-target="generated_report">
+      <polyline points="238,434 238,470 1282,470 1282,304" class="route" />
+      <g transform="matrix(0 1 -1 0 238 434)" data-marker="11" class="marker">
+        <path d="M 6 -6 V 6" />
+        <path d="M 14 -6 V 6" />
+      </g>
+      <g transform="matrix(0 1 -1 0 1282 304)" data-marker="0n" class="marker">
+        <path d="M 1 -6 L 12 0 L 1 6" />
+        <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+      </g>
+      <g id="label-archive">
+        <rect x="706" y="416" width="108" height="46" class="annotation" />
+        <text x="760" y="435" text-anchor="middle" class="caption">生成归档 (1:N)</text>
+        <text x="735" y="452" text-anchor="middle" class="minmax">(1,1)</text>
+        <text x="785" y="452" text-anchor="middle" class="minmax">(0,n)</text>
+      </g>
+    </g>
+  </g>
+  <g id="sys_user" class="entity">
+    <rect x="36" y="48" width="404" height="386" class="frame" />
+    <rect x="36.7" y="48.7" width="402.6" height="39.3" fill="#E8F0F8" />
+    <line x1="36" y1="88" x2="440" y2="88" class="divider" />
+    <text x="238" y="74" text-anchor="middle" class="title">系统用户 (sys_user)</text>
+    <line x1="274" y1="88" x2="274" y2="434" class="column" />
+    <line x1="371" y1="88" x2="371" y2="434" class="column" />
+    <line x1="36" y1="119" x2="440" y2="119" class="divider" />
+    <g id="sys_user-user_id" data-column="user_id">
+      <title>用户编号
+sys_user.user_id  BIGINT
+NOT NULL AUTO_INCREMENT</title>
+      <text x="48" y="111" text-anchor="start" class="pk">用户编号</text>
+      <text x="138" y="111" text-anchor="start" class="mono pk">user_id</text>
+      <text x="279" y="111" text-anchor="start" class="mono">BIGINT</text>
+      <text x="428" y="111" text-anchor="end" class="keys">PK,M</text>
+    </g>
+    <g id="sys_user-username" data-column="username">
+      <title>登录账号
+sys_user.username  VARCHAR(50)
+uk_user_username (username)
+NOT NULL</title>
+      <text x="48" y="137" text-anchor="start" class="field">登录账号</text>
+      <text x="138" y="137" text-anchor="start" class="mono">username</text>
+      <text x="279" y="137" text-anchor="start" class="mono">VARCHAR(50)</text>
+      <text x="428" y="137" text-anchor="end" class="keys">UK,M</text>
+    </g>
+    <g id="sys_user-real_name" data-column="real_name">
+      <title>真实姓名
+sys_user.real_name  VARCHAR(50)
+NOT NULL</title>
+      <text x="48" y="163" text-anchor="start" class="field">真实姓名</text>
+      <text x="138" y="163" text-anchor="start" class="mono">real_name</text>
+      <text x="279" y="163" text-anchor="start" class="mono">VARCHAR(50)</text>
+      <text x="428" y="163" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="sys_user-phone" data-column="phone">
+      <title>联系电话
+sys_user.phone  VARCHAR(20)
+uk_user_phone (phone)
+NOT NULL</title>
+      <text x="48" y="189" text-anchor="start" class="field">联系电话</text>
+      <text x="138" y="189" text-anchor="start" class="mono">phone</text>
+      <text x="279" y="189" text-anchor="start" class="mono">VARCHAR(20)</text>
+      <text x="428" y="189" text-anchor="end" class="keys">UK,M</text>
+    </g>
+    <g id="sys_user-email" data-column="email">
+      <title>电子邮箱
+sys_user.email  VARCHAR(100)
+DEFAULT NULL</title>
+      <text x="48" y="215" text-anchor="start" class="field">电子邮箱</text>
+      <text x="138" y="215" text-anchor="start" class="mono">email</text>
+      <text x="279" y="215" text-anchor="start" class="mono">VARCHAR(100)</text>
+    </g>
+    <g id="sys_user-password_salt" data-column="password_salt">
+      <title>随机盐值（Hex）
+sys_user.password_salt  VARCHAR(64)
+NOT NULL</title>
+      <text x="48" y="241" text-anchor="start" class="field">随机盐值</text>
+      <text x="138" y="241" text-anchor="start" class="mono">password_salt</text>
+      <text x="279" y="241" text-anchor="start" class="mono">VARCHAR(64)</text>
+      <text x="428" y="241" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="sys_user-password_hash" data-column="password_hash">
+      <title>PBKDF2-HMAC-SHA256加盐哈希
+sys_user.password_hash  VARCHAR(128)
+NOT NULL</title>
+      <text x="48" y="267" text-anchor="start" class="field">加盐哈希</text>
+      <text x="138" y="267" text-anchor="start" class="mono">password_hash</text>
+      <text x="279" y="267" text-anchor="start" class="mono">VARCHAR(128)</text>
+      <text x="428" y="267" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="sys_user-role_id" data-column="role_id">
+      <title>所属角色编号（外码）
+sys_user.role_id  BIGINT
+fk_user_role → sys_role.role_id
+NOT NULL</title>
+      <text x="48" y="293" text-anchor="start" class="field">所属角色编号</text>
+      <text x="138" y="293" text-anchor="start" class="mono">role_id</text>
+      <text x="279" y="293" text-anchor="start" class="mono">BIGINT</text>
+      <text x="428" y="293" text-anchor="end" class="keys">FK,M</text>
+    </g>
+    <g id="sys_user-failed_login_count" data-column="failed_login_count">
+      <title>连续登录失败次数
+sys_user.failed_login_count  INT
+NOT NULL DEFAULT 0</title>
+      <text x="48" y="319" text-anchor="start" class="field">登录失败次数</text>
+      <text x="138" y="319" text-anchor="start" class="mono">failed_login_count</text>
+      <text x="279" y="319" text-anchor="start" class="mono">INT</text>
+      <text x="428" y="319" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="sys_user-locked_until_at" data-column="locked_until_at">
+      <title>账号锁定截止时间
+sys_user.locked_until_at  DATETIME
+DEFAULT NULL</title>
+      <text x="48" y="345" text-anchor="start" class="field">锁定截止时间</text>
+      <text x="138" y="345" text-anchor="start" class="mono">locked_until_at</text>
+      <text x="279" y="345" text-anchor="start" class="mono">DATETIME</text>
+    </g>
+    <g id="sys_user-is_active" data-column="is_active">
+      <title>账号是否启用：1启用/0停用
+sys_user.is_active  TINYINT(1)
+NOT NULL DEFAULT 1</title>
+      <text x="48" y="371" text-anchor="start" class="field">账号启用状态</text>
+      <text x="138" y="371" text-anchor="start" class="mono">is_active</text>
+      <text x="279" y="371" text-anchor="start" class="mono">TINYINT(1)</text>
+      <text x="428" y="371" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="sys_user-last_login_at" data-column="last_login_at">
+      <title>最近登录时间
+sys_user.last_login_at  DATETIME
+DEFAULT NULL</title>
+      <text x="48" y="397" text-anchor="start" class="field">最近登录时间</text>
+      <text x="138" y="397" text-anchor="start" class="mono">last_login_at</text>
+      <text x="279" y="397" text-anchor="start" class="mono">DATETIME</text>
+    </g>
+    <g id="sys_user-created_at" data-column="created_at">
+      <title>创建时间
+sys_user.created_at  DATETIME
+NOT NULL DEFAULT CURRENT_TIMESTAMP</title>
+      <text x="48" y="423" text-anchor="start" class="field">创建时间</text>
+      <text x="138" y="423" text-anchor="start" class="mono">created_at</text>
+      <text x="279" y="423" text-anchor="start" class="mono">DATETIME</text>
+      <text x="428" y="423" text-anchor="end" class="keys">M</text>
+    </g>
+  </g>
+  <g id="report_template" class="entity">
+    <rect x="558" y="48" width="404" height="256" class="frame" />
+    <rect x="558.7" y="48.7" width="402.6" height="39.3" fill="#E8F0F8" />
+    <line x1="558" y1="88" x2="962" y2="88" class="divider" />
+    <text x="760" y="74" text-anchor="middle" class="title">统计报表模板 (report_template)</text>
+    <line x1="796" y1="88" x2="796" y2="304" class="column" />
+    <line x1="893" y1="88" x2="893" y2="304" class="column" />
+    <line x1="558" y1="119" x2="962" y2="119" class="divider" />
+    <g id="report_template-template_id" data-column="template_id">
+      <title>模板编号
+report_template.template_id  VARCHAR(32)
+NOT NULL</title>
+      <text x="570" y="111" text-anchor="start" class="pk">模板编号</text>
+      <text x="660" y="111" text-anchor="start" class="mono pk">template_id</text>
+      <text x="801" y="111" text-anchor="start" class="mono">VARCHAR(32)</text>
+      <text x="950" y="111" text-anchor="end" class="keys">PK,M</text>
+    </g>
+    <g id="report_template-report_name" data-column="report_name">
+      <title>报表名称
+report_template.report_name  VARCHAR(100)
+uk_tpl_name (report_name)
+NOT NULL</title>
+      <text x="570" y="137" text-anchor="start" class="field">报表名称</text>
+      <text x="660" y="137" text-anchor="start" class="mono">report_name</text>
+      <text x="801" y="137" text-anchor="start" class="mono">VARCHAR(100)</text>
+      <text x="950" y="137" text-anchor="end" class="keys">UK,M</text>
+    </g>
+    <g id="report_template-stat_dimension" data-column="stat_dimension">
+      <title>统计维度：REGION区域/TIME时间/TYPE类型
+report_template.stat_dimension  VARCHAR(32)
+NOT NULL</title>
+      <text x="570" y="163" text-anchor="start" class="field">统计维度</text>
+      <text x="660" y="163" text-anchor="start" class="mono">stat_dimension</text>
+      <text x="801" y="163" text-anchor="start" class="mono">VARCHAR(32)</text>
+      <text x="950" y="163" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="report_template-stat_metric" data-column="stat_metric">
+      <title>统计指标说明
+report_template.stat_metric  VARCHAR(64)
+NOT NULL</title>
+      <text x="570" y="189" text-anchor="start" class="field">统计指标说明</text>
+      <text x="660" y="189" text-anchor="start" class="mono">stat_metric</text>
+      <text x="801" y="189" text-anchor="start" class="mono">VARCHAR(64)</text>
+      <text x="950" y="189" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="report_template-generate_cycle" data-column="generate_cycle">
+      <title>生成周期：DAILY日/WEEKLY周/MONTHLY月
+report_template.generate_cycle  VARCHAR(16)
+NOT NULL</title>
+      <text x="570" y="215" text-anchor="start" class="field">生成周期</text>
+      <text x="660" y="215" text-anchor="start" class="mono">generate_cycle</text>
+      <text x="801" y="215" text-anchor="start" class="mono">VARCHAR(16)</text>
+      <text x="950" y="215" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="report_template-is_approved" data-column="is_approved">
+      <title>是否经管理员审核通过：1是/0否
+report_template.is_approved  TINYINT(1)
+NOT NULL DEFAULT 0</title>
+      <text x="570" y="241" text-anchor="start" class="field">审核状态</text>
+      <text x="660" y="241" text-anchor="start" class="mono">is_approved</text>
+      <text x="801" y="241" text-anchor="start" class="mono">TINYINT(1)</text>
+      <text x="950" y="241" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="report_template-approver_user_id" data-column="approver_user_id">
+      <title>审核人ID
+report_template.approver_user_id  BIGINT
+fk_tpl_approver → sys_user.user_id
+DEFAULT NULL</title>
+      <text x="570" y="267" text-anchor="start" class="field">审核人编号</text>
+      <text x="660" y="267" text-anchor="start" class="mono">approver_user_id</text>
+      <text x="801" y="267" text-anchor="start" class="mono">BIGINT</text>
+      <text x="950" y="267" text-anchor="end" class="keys">FK</text>
+    </g>
+    <g id="report_template-created_at" data-column="created_at">
+      <title>创建时间
+report_template.created_at  DATETIME
+NOT NULL DEFAULT CURRENT_TIMESTAMP</title>
+      <text x="570" y="293" text-anchor="start" class="field">创建时间</text>
+      <text x="660" y="293" text-anchor="start" class="mono">created_at</text>
+      <text x="801" y="293" text-anchor="start" class="mono">DATETIME</text>
+      <text x="950" y="293" text-anchor="end" class="keys">M</text>
+    </g>
+  </g>
+  <g id="generated_report" class="entity">
+    <rect x="1080" y="48" width="404" height="256" class="frame" />
+    <rect x="1080.7" y="48.7" width="402.6" height="39.3" fill="#E8F0F8" />
+    <line x1="1080" y1="88" x2="1484" y2="88" class="divider" />
+    <text x="1282" y="74" text-anchor="middle" class="title">生成统计报表 (generated_report)</text>
+    <line x1="1318" y1="88" x2="1318" y2="304" class="column" />
+    <line x1="1415" y1="88" x2="1415" y2="304" class="column" />
+    <line x1="1080" y1="119" x2="1484" y2="119" class="divider" />
+    <g id="generated_report-report_id" data-column="report_id">
+      <title>报表编号
+generated_report.report_id  BIGINT
+NOT NULL AUTO_INCREMENT</title>
+      <text x="1092" y="111" text-anchor="start" class="pk">报表编号</text>
+      <text x="1182" y="111" text-anchor="start" class="mono pk">report_id</text>
+      <text x="1323" y="111" text-anchor="start" class="mono">BIGINT</text>
+      <text x="1472" y="111" text-anchor="end" class="keys">PK,M</text>
+    </g>
+    <g id="generated_report-template_id" data-column="template_id">
+      <title>所属模板编号（强关联不可删）
+generated_report.template_id  VARCHAR(32)
+fk_rep_template → report_template.template_id
+uk_report_tpl_period (template_id, stat_period)
+NOT NULL</title>
+      <text x="1092" y="137" text-anchor="start" class="field">所属模板编号</text>
+      <text x="1182" y="137" text-anchor="start" class="mono">template_id</text>
+      <text x="1323" y="137" text-anchor="start" class="mono">VARCHAR(32)</text>
+      <text x="1472" y="137" text-anchor="end" class="keys">FK,UK1,M</text>
+    </g>
+    <g id="generated_report-stat_period" data-column="stat_period">
+      <title>统计周期（如2026-10/2026-W47）
+generated_report.stat_period  VARCHAR(32)
+uk_report_tpl_period (template_id, stat_period)
+NOT NULL</title>
+      <text x="1092" y="163" text-anchor="start" class="field">统计周期</text>
+      <text x="1182" y="163" text-anchor="start" class="mono">stat_period</text>
+      <text x="1323" y="163" text-anchor="start" class="mono">VARCHAR(32)</text>
+      <text x="1472" y="163" text-anchor="end" class="keys">UK1,M</text>
+    </g>
+    <g id="generated_report-generated_at" data-column="generated_at">
+      <title>生成时间
+generated_report.generated_at  DATETIME
+NOT NULL DEFAULT CURRENT_TIMESTAMP</title>
+      <text x="1092" y="189" text-anchor="start" class="field">生成时间</text>
+      <text x="1182" y="189" text-anchor="start" class="mono">generated_at</text>
+      <text x="1323" y="189" text-anchor="start" class="mono">DATETIME</text>
+      <text x="1472" y="189" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="generated_report-published_at" data-column="published_at">
+      <title>首次发布时间（空表示待发布）
+generated_report.published_at  DATETIME
+DEFAULT NULL</title>
+      <text x="1092" y="215" text-anchor="start" class="field">首次发布时间</text>
+      <text x="1182" y="215" text-anchor="start" class="mono">published_at</text>
+      <text x="1323" y="215" text-anchor="start" class="mono">DATETIME</text>
+    </g>
+    <g id="generated_report-generator_user_id" data-column="generator_user_id">
+      <title>生成人ID
+generated_report.generator_user_id  BIGINT
+fk_rep_generator → sys_user.user_id
+NOT NULL</title>
+      <text x="1092" y="241" text-anchor="start" class="field">生成人编号</text>
+      <text x="1182" y="241" text-anchor="start" class="mono">generator_user_id</text>
+      <text x="1323" y="241" text-anchor="start" class="mono">BIGINT</text>
+      <text x="1472" y="241" text-anchor="end" class="keys">FK,M</text>
+    </g>
+    <g id="generated_report-file_path" data-column="file_path">
+      <title>报表文件存储路径
+generated_report.file_path  VARCHAR(255)
+NOT NULL</title>
+      <text x="1092" y="267" text-anchor="start" class="field">报表文件路径</text>
+      <text x="1182" y="267" text-anchor="start" class="mono">file_path</text>
+      <text x="1323" y="267" text-anchor="start" class="mono">VARCHAR(255)</text>
+      <text x="1472" y="267" text-anchor="end" class="keys">M</text>
+    </g>
+    <g id="generated_report-data_source_desc" data-column="data_source_desc">
+      <title>数据来源说明
+generated_report.data_source_desc  VARCHAR(300)
+NOT NULL</title>
+      <text x="1092" y="293" text-anchor="start" class="field">数据来源说明</text>
+      <text x="1182" y="293" text-anchor="start" class="mono">data_source_desc</text>
+      <text x="1323" y="293" text-anchor="start" class="mono">VARCHAR(300)</text>
+      <text x="1472" y="293" text-anchor="end" class="keys">M</text>
+    </g>
+  </g>
+  <g id="legend">
+    <rect x="1080" y="492" width="404" height="170" class="frame" />
+    <rect x="1080.7" y="492.7" width="402.6" height="30.3" fill="#E8F0F8" />
+    <line x1="1080" y1="523" x2="1484" y2="523" class="divider" />
+    <text x="1092" y="513" text-anchor="start" class="legend-title">图例</text>
+    <text x="1092" y="542" text-anchor="start" class="mono pk">PK</text>
+    <text x="1118" y="542" text-anchor="start" class="small">主码</text>
+    <text x="1185" y="542" text-anchor="start" class="mono">FK</text>
+    <text x="1210" y="542" text-anchor="start" class="small">外码</text>
+    <text x="1278" y="542" text-anchor="start" class="mono">UK</text>
+    <text x="1304" y="542" text-anchor="start" class="small">唯一约束</text>
+    <text x="1399" y="542" text-anchor="start" class="mono">M</text>
+    <text x="1418" y="542" text-anchor="start" class="small">非空</text>
+    <text x="1092" y="564" text-anchor="start" class="mono">UK1 / UK2</text>
+    <text x="1170" y="564" text-anchor="start" class="small">同号字段合起来构成一个联合唯一键</text>
+    <line x1="1092" y1="574" x2="1472" y2="574" class="column" />
+    <line x1="1092" y1="593" x2="1127" y2="593" class="route" />
+    <g transform="matrix(-1 0 0 -1 1127 593)" data-marker="11" class="marker">
+      <path d="M 6 -6 V 6" />
+      <path d="M 14 -6 V 6" />
+    </g>
+    <text x="1138" y="597" text-anchor="start" class="mono">||</text>
+    <text x="1164" y="597" text-anchor="start" class="small">(1,1) 恰好一条</text>
+    <line x1="1292" y1="593" x2="1327" y2="593" class="route" />
+    <g transform="matrix(-1 0 0 -1 1327 593)" data-marker="01" class="marker">
+      <path d="M 6 -6 V 6" />
+      <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+    </g>
+    <text x="1338" y="597" text-anchor="start" class="mono">|o</text>
+    <text x="1364" y="597" text-anchor="start" class="small">(0,1) 零或一条</text>
+    <line x1="1092" y1="615" x2="1127" y2="615" class="route" />
+    <g transform="matrix(-1 0 0 -1 1127 615)" data-marker="1n" class="marker">
+      <path d="M 1 -6 L 12 0 L 1 6" />
+      <path d="M 18 -6 V 6" />
+    </g>
+    <text x="1138" y="619" text-anchor="start" class="mono">|&lt;</text>
+    <text x="1164" y="619" text-anchor="start" class="small">(1,n) 一条或多条</text>
+    <line x1="1292" y1="615" x2="1327" y2="615" class="route" />
+    <g transform="matrix(-1 0 0 -1 1327 615)" data-marker="0n" class="marker">
+      <path d="M 1 -6 L 12 0 L 1 6" />
+      <circle cx="19" cy="0" r="4" fill="#FFFFFF" />
+    </g>
+    <text x="1338" y="619" text-anchor="start" class="mono">o&lt;</text>
+    <text x="1364" y="619" text-anchor="start" class="small">(0,n) 零或多条</text>
+    <text x="1092" y="645" text-anchor="start" class="small">注：未审核通过（is_approved=0）的模板不可生成报表。</text>
+  </g>
+</svg>
+</body>
+</html>
