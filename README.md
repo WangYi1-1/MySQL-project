@@ -2,7 +2,7 @@
 
 北京林业大学信息学院 2026—2027 学年第 1 学期《数据库原理及应用》课程设计（2026 年 AI 融合版）。
 
-## 1. 团队分工（3 人小组）
+## 1. 团队分工（AAA数据库一组 · 3 人小组）
 
 | 成员 | 学号 | 班级 | 角色 | 主责业务线与工作 | 交叉复核对象 |
 | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,9 @@ smart_forestry_system/
 │   ├── dao.py                     # 授权业务入口、监测入库、预警、资源批量更新与设备事务
 │   ├── administration.py          # 系统管理、授权视图、公众反馈处理与监管审核
 │   ├── reports.py                  # 模板审核、定期生成、发布和按辖区下载 CSV
-│   └── http_api.py                 # 本机监测和设备上报、报表查询及下载接口
+│   ├── http_api.py                 # 本机 REST API 与 Web 控制台服务（127.0.0.1:8765）
+│   └── web/                        # 零依赖 Claude 纸感风格 Web 实景控制台（index.html / styles.css / app.js）
+├── 启动网页演示.cmd                 # Windows 一键启动 Web 控制台并打开浏览器
 ├── tests/
 │   ├── conftest.py                # 每次独立命名的 MySQL 测试库及真实测试结果
 │   ├── test_persistence.py        # 原有 9 个持久层、权限和存储过程用例
@@ -116,6 +118,6 @@ python scripts/manage_backups.py restore '<全量快照目录>' --target-port <�
 | 报表 | `ReportService` 可创建配置、由管理员审核、生成真实 CSV、发布和下载。旧样本的示例路径需通过对应模板重新生成文件。 |
 | 权限和审核 | `list_business_view` 按角色开放业务视图，护林员的视图按辖区过滤。监管人员用 `record_supervision` 核验资源变动或设备维护并写入审计。 |
 
-本机接口使用 `python -m app.http_api` 启动。以 `POST /session` 登录后，使用返回的 Bearer 令牌调用 `POST /telemetry/monitor`、`POST /telemetry/device`、`POST /telemetry/check-offline`、`GET /reports` 或 `GET /reports/{id}/download`。上报请求的 `collect_at` 接收 ISO 日期时间并按北京时间归档。设备采集程序可按每小时调用状态入口，并由本地任务周期检查无心跳设备。没有物理设备时，集成测试使用隔离库里的样本上报。
+本机 Web 控制台与接口使用 `python -m app.http_api`（或直接双击 `启动网页演示.cmd`）启动，浏览器访问 `http://127.0.0.1:8765` 即可使用 5 类角色快捷登录演示全部 5 条业务线、15 个 SQL 视图浏览器、真实 CSV 报表生成下载以及 RBAC 越权拦截攻防台。同时保留全部 REST 接口：以 `POST /session` 登录后，使用返回的 Bearer 令牌调用 `POST /telemetry/monitor`、`POST /telemetry/device`、`POST /telemetry/check-offline`、`GET /reports` 或 `GET /reports/{id}/download`。上报请求的 `collect_at` 接收 ISO 日期时间并按北京时间归档。设备采集程序可按每小时调用状态入口，并由本地任务周期检查无心跳设备。没有物理设备时，集成测试使用隔离库里的样本上报。
 
 执行 `python -m app.reports --operator-id <启用的数据管理员ID> --watch` 可持续检查已完成的日、周、月周期并生成待发布报表。通知渠道采用站内信。测试证据在 `docs` 中，测试用例也可作为答辩演示顺序。
