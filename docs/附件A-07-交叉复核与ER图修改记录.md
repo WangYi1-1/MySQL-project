@@ -19,7 +19,7 @@
 ## 二、AI 辅助概念设计（E-R 图）规范化修改前后对照说明
 
 - **对照大图**：见 `diagrams/fig_a07_er_before_after.png`（亦已嵌入小组报告第 11 章 `图 11-1`）。
-- **可编辑专业源文件**：见 `diagrams/er_sources/` 下全部 6 份 `.drawio` 文件（`fig_4_1_er_env.drawio` ～ `fig_4_6_er_global.drawio`，采用标准工程绘图工具 **draw.io / diagrams.net** 严格遵循 PowerDesigner / Visio IE 乌鸦脚工程规范重绘，可随时打开核验、调整并导出 Visio/PNG 格式）。
+- **可编辑专业源文件**：见 `diagrams/er_sources/` 下全部 6 份 `.drawio` 文件（`fig_4_1_er_env.drawio` ～ `fig_4_6_er_global.drawio`，采用标准工程绘图工具 **draw.io（https://app.diagrams.net/）** 严格遵循 PowerDesigner / Visio IE 乌鸦脚工程规范重绘，可随时在线打开核验、调整并一键导出 `.vsdx` / PNG 格式）。
 - **4 项核心迭代改动**：
   1. **绘图规范与图例统一**：由早期 Chen 氏概念草图（留存于 `diagrams/er_drafts_chen/`）迭代重绘为全章 6 张统一的 IE 乌鸦脚专业工程建模图，消除局部图与全局图记法混用；
   2. **物理约束全量对齐**：5 张局部 E-R 图逐表完整展示 `sql/01_schema.sql` 物理列名、精确数据类型及 `PK / FK / UK / M(NOT NULL)` 标记；全局 E-R 图（图 4-6）采用**关键属性总览**视图呈现全部 18 表与 17 条主干联系（为防连线交叉，省略双条件次要字段与 10 条指向 `sys_user` 的常规操作人/审核人审计外键，完整 158 列与 27 外键见第 5 章及附录 A 数据字典）；

@@ -71,21 +71,29 @@ def pytest_runtest_makereport(item, call):
 
 def pytest_sessionfinish(session, exitstatus):
     elapsed = round(time.perf_counter() - _START_TIME, 2)
+    unit_tests = [t for t in _STATS["tests"] if "test_unit.py" in t["nodeid"]]
+    integ_tests = [t for t in _STATS["tests"] if "test_unit.py" not in t["nodeid"]]
     payload = {
         "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "isolated_test_db": TEST_DB,
+        "isolated_test_db": TEST_DB if integ_tests else None,
         "exitstatus": int(exitstatus),
         "total": len(_STATS["tests"]),
         "passed": _STATS["passed"],
+        "unit_total": len(unit_tests),
+        "unit_passed": sum(1 for t in unit_tests if t["outcome"] == "passed"),
+        "integration_total": len(integ_tests),
+        "integration_passed": sum(1 for t in integ_tests if t["outcome"] == "passed"),
         "failed": _STATS["failed"],
         "errors": _STATS["errors"],
         "skipped": _STATS["skipped"],
         "duration_seconds": elapsed,
         "tests": _STATS["tests"],
     }
-    out = PROJECT_ROOT / "docs" / "pytest_results.json"
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Only overwrite docs/pytest_results.json on full-suite runs so standalone unit runs don't clobber full evidence
+    if len(unit_tests) > 0 and len(integ_tests) > 0:
+        out = PROJECT_ROOT / "docs" / "pytest_results.json"
+        out.parent.mkdir(exist_ok=True)
+        out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 @pytest.fixture(scope="session")

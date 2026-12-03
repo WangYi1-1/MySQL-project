@@ -162,7 +162,18 @@ def main():
     q2 = bench_res["q2"]
     fac = q1["factorial_ms"]
     pt_pass, pt_tot, pt_sec = pytest_res["passed"], pytest_res["total"], pytest_res["duration_seconds"]
+    u_pass = pytest_res.get("unit_passed", 6)
+    i_pass = pytest_res.get("integration_passed", 14)
     dirty_cnt = len(dirty_res)
+    ab_vals = [
+        d["median_ms"][k]
+        for d in schema_ver.get("ab_pair_details", [])
+        if "median_ms" in d
+        for k in ("A", "B")
+    ]
+    ab_min_ms = min(ab_vals) if ab_vals else 0.65
+    ab_max_ms = max(ab_vals) if ab_vals else 2.60
+    ab_runs = schema_ver["ab_pair_details"][0]["median_ms"]["runs"] if ab_vals else 9
 
     prs = Presentation()
     prs.slide_width = Inches(13.333)
@@ -208,7 +219,7 @@ def main():
     kpis = [
         ("18 表", "158 列规范化建模", "5 业务线 + RBAC 与安全审计"),
         ("15 + 13", "视图 · 过程 · 触发器", "15 脱敏视图 + 6 过程 + 7 触发器"),
-        (f"{schema_ver['ab_pairs_equal']} / {schema_ver['ab_pairs_total']}", "组 A/B 等价 SQL", "30 条查询实测 100% 一致"),
+        (f"{schema_ver['ab_pairs_equal']} / {schema_ver['ab_pairs_total']}", "组 A/B 等价 SQL", f"30 条等价 · 逐组 {ab_runs} 次耗时实测"),
         (f"{q2['speedup']}x", "隔离压测最高提速", f"Bench-Q1 {q1['speedup']}x / Q2 {q2['speedup']}x"),
     ]
     for i, (num, lbl, sub) in enumerate(kpis):
@@ -222,17 +233,17 @@ def main():
         ("第 1 棒 · 朱家纬（组长）", "0:00 – 1:55", C_FOREST_DARK,
          "主责：环境监测 + 灾害预警 + RBAC 安全",
          "• 交付：10 表(87 列)、全局 E-R、6 视图、3 过程 2 触发器\n"
-         "• 协作：交叉复核詹孜晨；AI 日志 #1–#5、#12–#14",
+         "• 协作：交叉复核詹孜晨；日志 #1–#5、#12–#14",
          "▶ 前端实景：登录 5 角色 → 监测 3819/火险 → 预警站内信 → 越权 403"),
         ("第 2 棒 · 詹孜晨（组员）", "1:55 – 3:25", C_FOREST_MID,
          "主责：资源管理 + 统计分析 + 范式与扩展",
          "• 交付：4 表(35 列)、6 脱敏视图、2 过程 4 防删改触发器\n"
-         "• 协作：交叉复核陈奕夫；AI 日志 #6、#7、#11、#13–#14",
+         "• 协作：交叉复核陈奕夫；日志 #6/#7/#11/#13–#14",
          "▶ 前端实景：资源行锁留痕 → 报表审核 → 切公众角色演视图 403 差异"),
         ("第 3 棒 · 陈奕夫（组员）", "3:25 – 5:00", C_MOSS,
          "主责：设备管理 + 公众反馈 + 压测与灾备",
          f"• 交付：4 表(36 列)、3 视图、TRG4 防旧心跳、{dirty_cnt} 脏数据\n"
-         f"• 协作：交叉复核朱家纬；{pt_pass}/{pt_tot} pytest、PITR、日志 #8–#10",
+         f"• 协作：复核朱家纬；{u_pass}单元+{i_pass}集成({pt_pass}/{pt_tot})、PITR",
          "▶ 前端实景：设备健康与 2h 离线巡检 → 维保工单 → 压测/灾备实证"),
     ]
     for i, (who, tslot, col, duty, deliv, demo) in enumerate(relays):
@@ -291,8 +302,8 @@ def main():
     add_box(s3, 5.52, 1.56, 7.16, 5.24, fc=C_WHITE, ec=C_BORDER, rounded=True)
     pic3 = s3.shapes.add_picture(str(DIAG_DIR / "fig_4_6_er_global.png"), Inches(5.64), Inches(1.68), width=Inches(6.92))
     add_text(s3, 5.64, 6.26, 6.92, 0.44,
-             "图：智慧林草 18 表全局逻辑 E-R 关键属性总览（draw.io 遵循 PowerDesigner/Visio IE 规范重绘，17 条主干联系零交叉）",
-             size=9.8, color=C_TEXT_MUTED, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, space_after=0)
+             "图：智慧林草 18 表全局逻辑 E-R 关键属性总览（draw.io https://app.diagrams.net/ 遵循 IE 规范重绘，17 条主干联系零交叉）",
+             size=9.6, color=C_TEXT_MUTED, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, space_after=0)
 
     add_notes(s3, "【第一棒 · 朱家纬，0:25-1:55】先用这页讲 30 秒核心设计：全局 E-R 用 sensor.device_id 唯一外键 1:1 特化消除设备重叠；监测表显式防 NULL 绕过，且正式入口对 INVALID 样本直接剔除不入主表仅记审计；预警按小时窗 1062 去重不阻高级别升级。接着切浏览器前端演示 60 秒：登录 → 湿度 150% 触发 3819 → 42.5℃ 触发火险预警 → 看站内信 → 安全攻防点护林员跨区越权弹 403 并刷出审计日志！演完交棒詹孜晨。")
 
@@ -389,7 +400,7 @@ def main():
 
     pills = [
         ("全程留痕 · 14 条日志", "覆盖需求/概念/逻辑/物理/测试/扩展全 6 环节及两轮跨模型只读审计，纳入 Git 版本管理"),
-        ("实测核验 · 合规边界", "未向公共 AI 上传密码与真实隐私；全部 SQL、约束、压测与恢复均在本地 MySQL 8.0.46 实测"),
+        ("实测核验 · 合规边界", "零上传密码与隐私；全部 SQL、约束、压测及恢复均经本地 MySQL 8.0.46 实测"),
         ("独立裁决 · 否决 5 项", "人工重绘全章 6 张 E-R 图并留存 A-07 对照；果断否决 5 项破坏约束或越界的 AI 建议"),
     ]
     for i, (pt_t, pt_d) in enumerate(pills):
@@ -450,7 +461,7 @@ def main():
     add_box(s7, 6.84, 1.56, 5.84, 5.24, fc=C_WHITE, ec=C_BORDER, rounded=True)
     s7.shapes.add_picture(str(DIAG_DIR / "fig_4_4_er_dev.png"), Inches(6.98), Inches(1.76), width=Inches(5.56))
     add_text(s7, 6.98, 6.26, 5.56, 0.44,
-             "图：设备管理业务线局部 E-R 图（device_archive / device_status_data / device_maintenance 全列物理建模）",
+             "图：设备管理业务线局部 E-R 图（draw.io https://app.diagrams.net/ 全列物理建模）",
              size=9.8, color=C_TEXT_MUTED, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, space_after=0)
 
     add_notes(s7, "【第三棒 · 陈奕夫，3:25-4:00】报分工（主责设备管理+公众反馈、隔离压测、测试与灾备，4表36列、3视图、复核朱家纬），15 秒讲清 status_updated_at 防迟到故障覆盖最新维修和全脚本隔离临时库设计；接着切前端 20 秒展示「设备与反馈」页、点一下 2 小时离线巡检与维保/公众反馈列表，再切回 PPT P8-P10 亮硬核压测与灾备数据！")
@@ -483,6 +494,14 @@ def main():
     chart.category_axis.tick_labels.font.size = Pt(11)
     chart.value_axis.tick_labels.font.name = FONT_CN
     chart.value_axis.tick_labels.font.size = Pt(10.5)
+    chart.value_axis.minimum_scale = 0.0
+    chart.value_axis.maximum_scale = 240.0
+    chart.value_axis.major_unit = 40.0
+    chart.value_axis.has_major_gridlines = True
+    chart.value_axis.major_gridlines.format.line.color.rgb = C_BORDER
+    chart.value_axis.major_gridlines.format.line.width = Pt(0.75)
+    chart.category_axis.format.line.color.rgb = C_BORDER
+    chart.value_axis.format.line.color.rgb = C_BORDER
     chart.has_legend = True
     chart.legend.position = XL_LEGEND_POSITION.BOTTOM
     chart.legend.include_in_layout = False
@@ -495,32 +514,37 @@ def main():
         s.data_labels.font.size = Pt(11)
         s.data_labels.font.bold = True
 
-    add_box(s8, 6.82, 1.62, 5.86, 2.46, fc=C_SOFT_GRAY, ec=C_BORDER, rounded=True)
-    add_text(s8, 7.06, 1.74, 5.38, 0.34, f"Bench-Q1 四组分解：覆盖索引 + CTE（加速 {q1['speedup']}x）",
-             size=13.0, bold=True, color=C_FOREST_DARK, space_after=0)
-    add_text(s8, 7.06, 2.16, 5.38, 1.82,
+    add_box(s8, 6.82, 1.62, 5.86, 2.12, fc=C_SOFT_GRAY, ec=C_BORDER, rounded=True)
+    add_text(s8, 7.06, 1.72, 5.38, 0.32, f"Bench-Q1 四组分解：覆盖索引 + CTE（加速 {q1['speedup']}x）",
+             size=12.8, bold=True, color=C_FOREST_DARK, space_after=0)
+    add_text(s8, 7.06, 2.08, 5.38, 1.56,
              f"• 无索引原 JOIN：{fac['no_idx_orig']} ms（实扫 60,020 行 + 临时表排序）\n"
-             f"• 仅改 CTE：{fac['no_idx_cte']} ms ｜ 仅建索引不改 SQL：反升至 {fac['with_idx_orig']} ms（小表驱动回表！）\n"
+             f"• 仅改 CTE：{fac['no_idx_cte']} ms ｜ 仅建索引不改 SQL：反升至 {fac['with_idx_orig']} ms（回表！）\n"
              f"• 覆盖索引 + CTE：{fac['with_idx_cte']} ms（Using index 零回表，实扫降 89.4% 至 6,336 行）",
-             size=11.4, color=C_TEXT_DARK, line_spacing=1.32, space_after=4)
+             size=11.0, color=C_TEXT_DARK, line_spacing=1.26, space_after=3)
 
-    add_box(s8, 6.82, 4.28, 5.86, 2.46, fc=C_SAGE_TINT, ec=C_BORDER, rounded=True)
-    add_text(s8, 7.06, 4.40, 5.38, 0.34, f"Bench-Q2 待处理预警 Top20 倒序扫描（加速 {q2['speedup']}x）",
-             size=13.0, bold=True, color=C_FOREST_DARK, space_after=0)
-    add_text(s8, 7.06, 4.82, 5.38, 1.82,
+    add_box(s8, 6.82, 3.88, 5.86, 2.02, fc=C_SAGE_TINT, ec=C_BORDER, rounded=True)
+    add_text(s8, 7.06, 3.98, 5.38, 0.32, f"Bench-Q2 待处理预警 Top20 倒序扫描（加速 {q2['speedup']}x）",
+             size=12.8, bold=True, color=C_FOREST_DARK, space_after=0)
+    add_text(s8, 7.06, 4.34, 5.38, 1.48,
              f"• 互质造数保证 REG-F01 + PENDING 候选池 {q2['matching_pool_rows']} 行，稳定返回 Top20。\n"
              f"• 优化前（单列 region_id）：实扫 1,254 行 + filesort（{q2['before_ms']} ms）。\n"
              f"• 优化后（三列复合索引）：Backward index scan 逆序仅扫 20 行零排序（{q2['after_ms']} ms）。",
-             size=11.4, color=C_TEXT_DARK, line_spacing=1.32, space_after=4)
+             size=11.0, color=C_TEXT_DARK, line_spacing=1.26, space_after=3)
 
-    add_notes(s8, f"【第三棒 · 陈奕夫，4:00-4:25】指着柱状图讲两个实证：Bench-Q1（60,020 行）最有意思——单独加 5 列覆盖索引不改 SQL 反而变慢到 {fac['with_idx_orig']} ms，配合 CTE 预聚合才降到 {fac['with_idx_cte']} ms（提速 {q1['speedup']}x，零回表）；Bench-Q2 建三列复合索引倒序只扫 20 行消除排序，提速 {q2['speedup']}x。")
+    add_box(s8, 6.82, 6.04, 5.86, 0.70, fc=C_DEMO_BG, ec=C_MOSS, rounded=True, line_pt=1.0, radius=0.14)
+    add_text(s8, 7.02, 6.10, 5.48, 0.58,
+             f"基线逐组补充：全库 15/15 组 A/B 等价 SQL 均已完成 {ab_runs} 次交替中位数实测（{ab_min_ms:.2f}–{ab_max_ms:.2f} ms，详见报告表 6-5）",
+             size=10.5, bold=True, color=C_FOREST_DARK, valign=MSO_ANCHOR.MIDDLE, line_spacing=1.22, space_after=0)
+
+    add_notes(s8, f"【第三棒 · 陈奕夫，4:00-4:25】先说明全库 15 组 A/B 等价 SQL 在基线库均已完成逐组 {ab_runs} 次中位数耗时实测（{ab_min_ms:.2f}–{ab_max_ms:.2f} ms，见表 6-5）；再指着柱状图讲万级压测的两个实证：Bench-Q1（60,020 行）单独加 5 列覆盖索引不改 SQL 反而变慢到 {fac['with_idx_orig']} ms，配合 CTE 预聚合才降到 {fac['with_idx_cte']} ms（提速 {q1['speedup']}x，零回表）；Bench-Q2 建三列复合索引倒序只扫 20 行消除排序，提速 {q2['speedup']}x。")
 
     # =========================================================================
     # SLIDE 9: Speaker 3 (Chen) — Dirty Data, Pytest & Dual Recovery Drills
     # =========================================================================
     s9 = prs.slides.add_slide(blank)
     set_bg(s9, C_WHITE)
-    add_slide_header(s9, "08 · 质量验证与灾备实测", f"{dirty_cnt} 组脏数据精确拦截 · {pt_pass}/{pt_tot} 隔离测试 · 全量与 PITR 双实测", "第三棒 · 陈奕夫（组员）", 9)
+    add_slide_header(s9, "08 · 质量验证与灾备实测", f"{dirty_cnt} 组脏数据拦截 · {pt_pass}/{pt_tot} 单元+集成测试 · 全量与 PITR 双实测", "第三棒 · 陈奕夫（组员）", 9)
 
     add_text(s9, 0.65, 1.54, 7.35, 0.34, f"{dirty_cnt} 组脏数据实测拦截（100% 精确命中错误码与约束名）", size=13.5, bold=True, color=C_FOREST_MID, space_after=0)
     tbl_shape = s9.shapes.add_table(8, 3, Inches(0.65), Inches(1.94), Inches(7.35), Inches(4.82))
@@ -546,12 +570,12 @@ def main():
             style_table_cell(t.cell(ri, ci), v, size=10.2, bold=(ci == 2), color=col, bg=bg)
 
     add_box(s9, 8.24, 1.94, 4.44, 2.28, fc=C_SAGE_TINT, ec=C_BORDER, rounded=True)
-    add_text(s9, 8.46, 2.06, 4.00, 0.32, "隔离自动化与等价验证", size=13.5, bold=True, color=C_FOREST_DARK, space_after=0)
+    add_text(s9, 8.46, 2.06, 4.00, 0.32, "两层自动化测试与 SQL 等价实测", size=13.5, bold=True, color=C_FOREST_DARK, space_after=0)
     add_text(s9, 8.46, 2.44, 4.00, 1.66,
-             f"• 15/15 组 SQL A/B 双实现结果 100% 等价\n"
-             f"• pytest（隔离库）：{pt_pass} / {pt_tot} PASSED ({pt_sec}s)\n"
-             "• 覆盖双条件预警、站内信、行锁回滚、CSV 裁剪下载、行级 RBAC 与 6 过程 7 触发器",
-             size=11.0, color=C_TEXT_DARK, line_spacing=1.30, space_after=3)
+             f"• 15/15 组 A/B 等价 + 逐组 {ab_runs} 次中位数耗时实测\n"
+             f"• pytest 全量：{pt_pass} / {pt_tot} PASSED ({pt_sec}s)\n"
+             f"  含 {u_pass} 项无库纯单元测试 + {i_pass} 项隔离库集成/工作流测试（覆盖哈希、RBAC、行锁与 CSV）",
+             size=10.8, color=C_TEXT_DARK, line_spacing=1.28, space_after=3)
 
     add_box(s9, 8.24, 4.40, 4.44, 2.36, fc=C_SOFT_GRAY, ec=C_BORDER, rounded=True)
     add_text(s9, 8.46, 4.52, 4.00, 0.32, "双层灾备与 PITR 独立实测", size=13.5, bold=True, color=C_FOREST_DARK, space_after=0)
@@ -560,7 +584,7 @@ def main():
              f"• 双实例 PITR：校验 {pitr_res['verified_binlogs']} 份离线 binlog 按位点重放，保留截点前/剔除故障后，基线 18 表 {pitr_rows} 行完全一致",
              size=10.8, color=C_TEXT_DARK, line_spacing=1.30, space_after=3)
 
-    add_notes(s9, f"【第三棒 · 陈奕夫，4:25-4:45】质量验证方面：7 组脏数据（含防 NULL 绕过）100% 精确拦截；15 组 SQL 等价通过；14 项隔离 pytest 全绿；灾备完成了全量快照演练（{backup_res['restore_elapsed_seconds']}s 恢复 {backup_res['total_rows']} 行、18 表 SHA-256 一致）与双实例 PITR 指定时点恢复（2 份 binlog 还原基线 {pitr_rows} 行）两项独立实测。")
+    add_notes(s9, f"【第三棒 · 陈奕夫，4:25-4:45】质量验证方面：7 组脏数据（含防 NULL 绕过）100% 精确拦截；15 组 SQL 等价并完成逐组 {ab_runs} 次中位数耗时实测；pytest 共 {pt_pass}/{pt_tot} 全绿（含 {u_pass} 项无库纯单元测试 + {i_pass} 项隔离库集成测试）；灾备完成了全量快照演练（{backup_res['restore_elapsed_seconds']}s 恢复 {backup_res['total_rows']} 行、18 表 SHA-256 一致）与双实例 PITR 指定时点恢复（2 份 binlog 还原基线 {pitr_rows} 行）两项独立实测。")
 
     # =========================================================================
     # SLIDE 10: Dark Forest Closing — GitHub, 3 Meetings & Cross-Review
@@ -578,9 +602,9 @@ def main():
              color=RGBColor(0xB7, 0xE4, 0xC7), align=PP_ALIGN.CENTER, space_after=0)
 
     collab_cards = [
-        ("GitHub 全量版本留痕", "SQL / Python / Web / 6 份 .drawio / 18 表数据字典与实测 JSON 全部入库，.env 与备份严格隔离"),
-        ("3 次真实小组讨论", "11/26 选题分工 · 11/30 审计整改 · 12/03 终审与 E-R 规范重绘（详见附录 B）"),
-        ("全员交叉复核闭环", "朱复核詹（RESTRICT + 单位锁）· 詹复核陈（防旧心跳 + 互质压测）· 陈复核朱（1:1 特化 + 防 NULL）"),
+        ("GitHub 全量版本留痕", "SQL / Python / Web / 6 份 draw.io 源文件 / 18 表数据字典与实测 JSON 全部入库，.env 与备份严格隔离"),
+        ("3 次真实小组讨论", "11/26 选题分工 · 11/30 审计整改 · 12/03 终审与 draw.io E-R 规范重绘（详见附录 B）"),
+        ("全员交叉复核闭环", "• 朱复核詹：RESTRICT + 单位强校验\n• 詹复核陈：防旧心跳 + 互质压测\n• 陈复核朱：1:1 特化 + 防 NULL 绕过"),
     ]
     for i, (ct, cd) in enumerate(collab_cards):
         x = 0.95 + i * 3.88

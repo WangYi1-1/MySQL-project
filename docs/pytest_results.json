@@ -1,83 +1,117 @@
 {
-  "timestamp": "2026-12-03 15:27:27",
-  "isolated_test_db": "smart_forestry_pytest_f56c532b5556",
+  "timestamp": "2026-12-03 18:54:19",
+  "isolated_test_db": "smart_forestry_pytest_328319a9a0e0",
   "exitstatus": 0,
-  "total": 14,
-  "passed": 14,
+  "total": 20,
+  "passed": 20,
+  "unit_total": 6,
+  "unit_passed": 6,
+  "integration_total": 14,
+  "integration_passed": 14,
   "failed": 0,
   "errors": 0,
   "skipped": 0,
-  "duration_seconds": 14.54,
+  "duration_seconds": 8.14,
   "tests": [
     {
       "nodeid": "tests/test_persistence.py::test_01_list_regions_normal",
       "outcome": "passed",
-      "duration_sec": 0.2413
+      "duration_sec": 0.1007
     },
     {
       "nodeid": "tests/test_persistence.py::test_02_ingest_and_idempotent_alert_trigger",
       "outcome": "passed",
-      "duration_sec": 0.1265
+      "duration_sec": 0.0975
     },
     {
       "nodeid": "tests/test_persistence.py::test_03_monitoring_validation_and_dirty_rollback",
       "outcome": "passed",
-      "duration_sec": 0.0549
+      "duration_sec": 0.0371
     },
     {
       "nodeid": "tests/test_persistence.py::test_04_resource_update_rollback_and_trg3",
       "outcome": "passed",
-      "duration_sec": 0.0697
+      "duration_sec": 0.0298
     },
     {
       "nodeid": "tests/test_persistence.py::test_05_device_maintenance_and_trg4_monotonic",
       "outcome": "passed",
-      "duration_sec": 0.0881
+      "duration_sec": 0.0551
     },
     {
       "nodeid": "tests/test_persistence.py::test_06_salted_hash_and_sqli_defense",
       "outcome": "passed",
-      "duration_sec": 0.2165
+      "duration_sec": 0.0691
     },
     {
       "nodeid": "tests/test_persistence.py::test_07_lockout_expiry_reset_timeout_and_independent_audit",
       "outcome": "passed",
-      "duration_sec": 1.9388
+      "duration_sec": 0.6911
     },
     {
       "nodeid": "tests/test_persistence.py::test_08_authorized_service_rbac_and_row_scope",
       "outcome": "passed",
-      "duration_sec": 1.1714
+      "duration_sec": 0.3863
     },
     {
       "nodeid": "tests/test_persistence.py::test_09_all_5_stored_procedures_and_15_views",
       "outcome": "passed",
-      "duration_sec": 0.1171
+      "duration_sec": 0.0993
+    },
+    {
+      "nodeid": "tests/test_unit.py::test_u01_pbkdf2_password_hashing_and_verification",
+      "outcome": "passed",
+      "duration_sec": 0.2701
+    },
+    {
+      "nodeid": "tests/test_unit.py::test_u02_session_timeout_boundary",
+      "outcome": "passed",
+      "duration_sec": 0.0006
+    },
+    {
+      "nodeid": "tests/test_unit.py::test_u03_rbac_matrix_and_view_least_privilege",
+      "outcome": "passed",
+      "duration_sec": 0.0001
+    },
+    {
+      "nodeid": "tests/test_unit.py::test_u04_report_periods_metrics_and_csv_injection_guard",
+      "outcome": "passed",
+      "duration_sec": 0.0004
+    },
+    {
+      "nodeid": "tests/test_unit.py::test_u05_dao_precision_and_mysql_error_helpers",
+      "outcome": "passed",
+      "duration_sec": 0.0002
+    },
+    {
+      "nodeid": "tests/test_unit.py::test_u06_orm_metadata_18_tables_158_columns_contract",
+      "outcome": "passed",
+      "duration_sec": 0.0002
     },
     {
       "nodeid": "tests/test_workflows.py::test_01_compound_alert_and_recipient_inbox",
       "outcome": "passed",
-      "duration_sec": 1.7262
+      "duration_sec": 0.5898
     },
     {
       "nodeid": "tests/test_workflows.py::test_02_hourly_fault_reminder_and_resume",
       "outcome": "passed",
-      "duration_sec": 0.721
+      "duration_sec": 0.3366
     },
     {
       "nodeid": "tests/test_workflows.py::test_03_batch_rollback_append_only_and_supervisor_review",
       "outcome": "passed",
-      "duration_sec": 1.0393
+      "duration_sec": 0.3814
     },
     {
       "nodeid": "tests/test_workflows.py::test_04_role_views_and_account_changes",
       "outcome": "passed",
-      "duration_sec": 1.1007
+      "duration_sec": 0.4426
     },
     {
       "nodeid": "tests/test_workflows.py::test_05_report_generation_publication_and_http_download",
       "outcome": "passed",
-      "duration_sec": 1.9523
+      "duration_sec": 0.7725
     }
   ]
 }

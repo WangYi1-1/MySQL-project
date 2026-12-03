@@ -242,14 +242,27 @@ def deploy_and_verify(target_db: str | None = None, write_json: bool = True,
                         cur.execute("EXPLAIN " + pair[impl])
                         columns = [item[0] for item in cur.description]
                         plans[impl] = [dict(zip(columns, row)) for row in cur.fetchall()]
+                    # Measure 9 alternating warm runs per implementation (A vs B) on the baseline dataset
+                    import statistics, time as _time
+                    timings = {"A": [], "B": []}
+                    for r_idx in range(9):
+                        order = ("A", "B") if r_idx % 2 == 0 else ("B", "A")
+                        for impl in order:
+                            t0 = _time.perf_counter()
+                            cur.execute(pair[impl])
+                            cur.fetchall()
+                            timings[impl].append((_time.perf_counter() - t0) * 1000.0)
+                    med_a = round(statistics.median(timings["A"]), 3)
+                    med_b = round(statistics.median(timings["B"]), 3)
                     summary["ab_pair_details"].append({
                         "id": qid,
                         "columns": cols_a,
                         "row_count": len(rows_a),
                         "equal": True,
+                        "median_ms": {"A": med_a, "B": med_b, "runs": 9},
                         "explain": plans,
                     })
-                    print(f"  [EQUAL OK] {qid}: {len(cols_a)} cols, {len(rows_a)} rows (A == B)")
+                    print(f"  [EQUAL OK] {qid}: {len(cols_a)} cols, {len(rows_a)} rows | median A={med_a:.3f}ms vs B={med_b:.3f}ms")
 
                 assert summary["ab_pairs_equal"] == 15
                 print(f"\n[OK] All {summary['queries_ok']} queries executed and all {summary['ab_pairs_equal']}/15 A/B pairs matched 100%!")

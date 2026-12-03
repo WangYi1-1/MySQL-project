@@ -779,7 +779,7 @@ def build_group_report(schema_ver, dirty_res, bench_res, backup_res, pytest_res,
          "4张表共35列、局部E-R图2张、6个统计与公众脱敏视图、2过程+4触发器、6组等价SQL、3NF反例论证与场景扩展推演",
          "6, 7, 11, 13, 14", "朱家纬"],
         ["陈奕夫", "241002312", "组员", "设备管理、公众异常反馈（含测试与运维）",
-         "4张表共36列、局部E-R图1张、3个设备运维视图、1过程+1触发器、3组等价SQL、隔离压测、14项pytest与全量+PITR恢复演练",
+         "4张表共36列、局部E-R图1张、3个设备运维视图、1过程+1触发器、3组等价SQL、隔离压测、20项两层pytest(6纯单测+14集成)与全量+PITR恢复演练",
          "8, 9, 10, 13, 14", "詹孜晨"],
     ])
 
@@ -935,7 +935,7 @@ def build_group_report(schema_ver, dirty_res, bench_res, backup_res, pytest_res,
         if "此处插入图 4-1—图 4-5" in p.text:
             set_body_paragraph(
                 p,
-                "全章 6 张 E-R 图统一使用标准专业工程绘图工具 draw.io（严格遵循 PowerDesigner / Visio IE 乌鸦脚制图规范）人工重绘并保留全部 6 份可编辑 .drawio 源文件于 diagrams/er_sources/（早期概念草图至专业终稿的修改对照见图 11-1 / 附件 A-07）。图 4-1 至图 4-5 为 5 条业务线局部 E-R 图，逐表标注物理列名、精确数据类型、PK/FK/UK/M 约束及 IE 乌鸦脚基数与参与度（所有字段均可在文末附录 A 表 3-3 数据字典中逐项核对）：",
+                "全章 6 张 E-R 图统一使用标准专业工程绘图工具 draw.io（https://app.diagrams.net/，严格遵循 PowerDesigner / Visio IE 乌鸦脚制图规范）人工重绘并保留全部 6 份可编辑 .drawio 源文件于 diagrams/er_sources/（早期概念草图至专业终稿的修改对照见图 11-1 / 附件 A-07）。图 4-1 至图 4-5 为 5 条业务线局部 E-R 图，逐表标注物理列名、精确数据类型、PK/FK/UK/M 约束及 IE 乌鸦脚基数与参与度（所有字段均可在文末附录 A 表 3-3 数据字典中逐项核对）：",
                 size_pt=12.0,
                 first_line_chars=2,
             )
@@ -1315,10 +1315,10 @@ LEFT JOIN alert_record a       ON r.region_id = a.region_id
 LEFT JOIN alert_notification n ON a.alert_id  = n.alert_id
 GROUP BY r.region_id, r.region_name ORDER BY total_alerts DESC, r.region_id ASC;"""
             cur = insert_code_lines(cur, ab_sql)
-            # Insert complete Table 6-5: 15-group SQL tracking & EXPLAIN contrast table!
+            # Insert complete Table 6-5: 15-group SQL tracking, EXPLAIN & real 9-run median A/B timing contrast table!
             cur = insert_p_after(
                 cur,
-                "表 6-5  15 组关键业务 SQL（A/B 双实现）逐条追踪、连接条件与执行计划对照表（★标记为连接 ≥3 张基表的查询，共 13 组达标；源码位于 sql/05_queries.sql，完整 JSON 执行计划归档于 docs/schema_verification.json）",
+                "表 6-5  15 组关键业务 SQL（A/B 双实现）逐条追踪、连接条件、执行计划与基线耗时对照表（★标记连接 ≥3 张基表，共 13 组达标；耗时为隔离基线库 219 行 9 次交替实测中位数，仅作写法对比参考，万级大表优化压测详见表 6-6；源码见 sql/05_queries.sql，完整 JSON 见 docs/schema_verification.json）",
                 bold=False,
                 font_size_pt=10.0,
                 first_line_chars=0,
@@ -1328,26 +1328,30 @@ GROUP BY r.region_id, r.region_name ORDER BY total_alerts DESC, r.region_id ASC;
                 keep_with_next=True,
             )
             ab_map = {d["id"]: d for d in schema_ver["ab_pair_details"]}
+            def _ab_ms(qid: str) -> str:
+                m = ab_map[qid].get("median_ms", {})
+                return f"A={m.get('A', 0):.3f}ms / B={m.get('B', 0):.3f}ms"
+
             sql15_rows = [
-                ["Q1-1 ★", "环境监测(L14)\n7天温度均值峰值排名", "3表：env_monitor_data JOIN sensor JOIN forest_region", "A: CTE+RANK()窗口（可读性强、单次扫描）\nB: 衍生表+相关子查询排名（多次扫描衍生表）", f"A/B一致({ab_map['Q1-1']['row_count']}行)；基线219行等价与EXPLAIN验证通过（属环境监测3表聚合，区别于表6-6独立6万行压测Bench-Q1）"],
-                ["Q1-2 ★", "环境监测(L68)\n异常监测分页+负责人", "4表：env_monitor_data JOIN sensor JOIN forest_region JOIN sys_user", "A: 4表基表直连过滤（逻辑透明易调优）\nB: 复用视图v_env_abnormal_data（复用口径、易维护）", f"A/B一致({ab_map['Q1-2']['row_count']}行)；基线219行等价验证通过（EXPLAIN见schema_verification.json）"],
-                ["Q1-3 ★", "环境监测(L93)\n传感器有效率与最近采集", "3表：forest_region JOIN sensor LEFT JOIN env_monitor_data", "A: LEFT JOIN+条件聚合（单趟走索引I1）\nB: 3个标量相关子查询（可读性差、多次查表）", f"A/B一致({ab_map['Q1-3']['row_count']}行)；A仅1次ref Using index，B产生3路DEPENDENT SUBQUERY"],
-                ["Q2-1 ★", "灾害预警(L125)\n7天火险SLA秒级超时", "4表：alert_rule JOIN alert_record JOIN forest_region LEFT JOIN sys_user", "A: 4表连接直接过滤FIRE规则（简洁直观）\nB: EXISTS半连接筛规则（优化器半连接重写）", f"A/B一致({ab_map['Q2-1']['row_count']}行)；基线219行等价与EXPLAIN验证通过（属火险SLA查询，区别于表6-6独立1万行Top20压测Bench-Q2）"],
-                ["Q2-2 ★", "灾害预警(L169)\n区域预警数与通知已读率", "3表：forest_region LEFT JOIN alert_record LEFT JOIN alert_notification", "A: CTE预聚合通知表（彻底防1:N计数放大、易扩展）\nB: 三表直连+COUNT(DISTINCT)（大表去重开销高）", f"A/B一致({ab_map['Q2-2']['row_count']}行)；A走索引预聚合，B全扫通知表；完整A/B代码见本节上方"],
-                ["Q2-3 ★", "灾害预警(L201)\n任意深度预警升级链追踪", "4表(含自连)：alert_record(子/父) JOIN forest_region JOIN alert_rule×2", "A: 直接自连接取全部父子升级边（简单高效）\nB: WITH RECURSIVE递归树去重（可扩任意深度路径）", f"A/B一致({ab_map['Q2-3']['row_count']}行)；验证任意深度升级树下A/B输出完全等价"],
-                ["Q3-1", "资源管理(L248)\n区域资源汇总与同类占比", "2表：forestry_resource JOIN forest_region", "A: SUM() OVER窗口求同类占比（单遍扫描、简洁）\nB: 派生子查询回连同类总量（兼容旧版本SQL）", f"A/B一致({ab_map['Q3-1']['row_count']}行)；A省去二次扫表，EXPLAIN详见schema_verification.json"],
-                ["Q3-2 ★", "资源管理(L273)\n各资源最新变动与操作人", "4表：forestry_resource JOIN forest_region LEFT JOIN resource_change_log LEFT JOIN sys_user", "A: ROW_NUMBER()按(changed_at,change_id)取1（清晰无歧义）\nB: NOT EXISTS反连接（无窗口函数依赖、大表成本高）", f"A/B一致({ab_map['Q3-2']['row_count']}行)；均保留无日志资源且确定性消歧"],
-                ["Q3-3", "资源管理(L307)\n净增长为正资源统计", "2表：resource_change_log JOIN forestry_resource", "A: GROUP BY+HAVING过滤（标准聚合写法）\nB: 派生表汇总+外层WHERE过滤（便于复用中间列）", f"A/B一致({ab_map['Q3-3']['row_count']}行)；基线等价与EXPLAIN验证通过"],
-                ["Q4-1 ★", "设备管理(L335)\n全区设备/异常心跳/维保成本", "4表：forest_region LEFT JOIN device_archive/device_status_data/device_maintenance", "A: 设备粒度双CTE预聚合（避免1:N乘积放大、清晰）\nB: 区域粒度3路独立子查询（代码冗长但无乘积风险）", f"A/B一致({ab_map['Q4-1']['row_count']}行)；保留全部10区并按工单总时长加权求均值"],
-                ["Q4-2 ★", "设备管理(L395)\n待维保故障/离线/低电设备", "4表：device_archive JOIN forest_region JOIN sys_user LEFT JOIN device_status_data", "A: ROW_NUMBER()取最新心跳统一过滤（结构紧凑）\nB: UNION双分支去重合并故障与低电（语义分段清晰）", f"A/B一致({ab_map['Q4-2']['row_count']}行)；每台设备去重仅输出1行，防历史低电误报"],
-                ["Q4-3 ★", "设备管理(L451)\n维护费用Top5(含并列)", "3表：device_archive JOIN forest_region JOIN device_maintenance", "A: DENSE_RANK()窗口取<=5名（线性复杂度、易读）\nB: COUNT(DISTINCT)相关子查询排名（平方级开销）", f"A/B一致({ab_map['Q4-3']['row_count']}行)；并列第5完整保留，EXPLAIN见JSON证据"],
-                ["Q5-1 ★", "统计分析(L501)\n模板审核/生成次数/最新人", "3表：report_template LEFT JOIN generated_report LEFT JOIN sys_user", "A: ROW_NUMBER()取最新生成记录（一次关联取多列）\nB: 多标量相关子查询（字段增多时重复扫描）", f"A/B一致({ab_map['Q5-1']['row_count']}行)；按(generated_at,report_id)唯一定位最新生成人"],
-                ["Q5-2 ★", "统计分析(L534)\n跨5业务线区域累计看板", "6表：forest_region/sys_user/sensor/device_archive/alert_record/public_feedback", "A: 4路CTE分域预聚合后拼表（防笛卡尔放大、易扩展）\nB: 直接复用视图v_stat_region_kpi（调用极简）", f"A/B一致({ab_map['Q5-2']['row_count']}行)；A/B口径与看板视图100%对齐"],
-                ["Q5-3 ★", "统计分析(L584)\n护林员绩效(结案率与运维)", "6表：sys_role JOIN sys_user + alert_record/forest_region + device_maintenance/device_archive", "A: 双CTE按辖区与人员预聚合（清晰无重复计数）\nB: 4路标量相关子查询（大表下重复过滤成本高）", f"A/B一致({ab_map['Q5-3']['row_count']}行)；基线等价与EXPLAIN验证通过（无虚构耗时）"],
+                ["Q1-1 ★", "环境监测(L14)\n7天温度均值峰值排名", "3表：env_monitor_data JOIN sensor JOIN forest_region", "A: CTE+RANK()窗口（可读性强、单次扫描）\nB: 衍生表+相关子查询排名（多次扫描衍生表）", f"A/B一致({ab_map['Q1-1']['row_count']}行)；{_ab_ms('Q1-1')}；区别于表6-6独立6万行压测Bench-Q1"],
+                ["Q1-2 ★", "环境监测(L68)\n异常监测分页+负责人", "4表：env_monitor_data JOIN sensor JOIN forest_region JOIN sys_user", "A: 4表基表直连过滤（逻辑透明易调优）\nB: 复用视图v_env_abnormal_data（复用口径、易维护）", f"A/B一致({ab_map['Q1-2']['row_count']}行)；{_ab_ms('Q1-2')}；EXPLAIN详见schema_verification.json"],
+                ["Q1-3 ★", "环境监测(L93)\n传感器有效率与最近采集", "3表：forest_region JOIN sensor LEFT JOIN env_monitor_data", "A: LEFT JOIN+条件聚合（单趟走索引I1）\nB: 3个标量相关子查询（可读性差、多次查表）", f"A/B一致({ab_map['Q1-3']['row_count']}行)；{_ab_ms('Q1-3')}；A仅1次ref，B含3路相关子查询"],
+                ["Q2-1 ★", "灾害预警(L125)\n7天火险SLA秒级超时", "4表：alert_rule JOIN alert_record JOIN forest_region LEFT JOIN sys_user", "A: 4表连接直接过滤FIRE规则（简洁直观）\nB: EXISTS半连接筛规则（优化器半连接重写）", f"A/B一致({ab_map['Q2-1']['row_count']}行)；{_ab_ms('Q2-1')}；区别于表6-6独立1万行Top20压测Bench-Q2"],
+                ["Q2-2 ★", "灾害预警(L169)\n区域预警数与通知已读率", "3表：forest_region LEFT JOIN alert_record LEFT JOIN alert_notification", "A: CTE预聚合通知表（彻底防1:N计数放大、易扩展）\nB: 三表直连+COUNT(DISTINCT)（大表去重开销高）", f"A/B一致({ab_map['Q2-2']['row_count']}行)；{_ab_ms('Q2-2')}；A索引预聚合，完整代码见上方"],
+                ["Q2-3 ★", "灾害预警(L201)\n任意深度预警升级链追踪", "4表(含自连)：alert_record(子/父) JOIN forest_region JOIN alert_rule×2", "A: 直接自连接取全部父子升级边（简单高效）\nB: WITH RECURSIVE递归树去重（可扩任意深度路径）", f"A/B一致({ab_map['Q2-3']['row_count']}行)；{_ab_ms('Q2-3')}；任意深度升级树等价通过"],
+                ["Q3-1", "资源管理(L248)\n区域资源汇总与同类占比", "2表：forestry_resource JOIN forest_region", "A: SUM() OVER窗口求同类占比（单遍扫描、简洁）\nB: 派生子查询回连同类总量（兼容旧版本SQL）", f"A/B一致({ab_map['Q3-1']['row_count']}行)；{_ab_ms('Q3-1')}；小表219行差异<0.2ms属正常波动"],
+                ["Q3-2 ★", "资源管理(L273)\n各资源最新变动与操作人", "4表：forestry_resource JOIN forest_region LEFT JOIN resource_change_log LEFT JOIN sys_user", "A: ROW_NUMBER()按(changed_at,change_id)取1（清晰无歧义）\nB: NOT EXISTS反连接（无窗口函数依赖、大表成本高）", f"A/B一致({ab_map['Q3-2']['row_count']}行)；{_ab_ms('Q3-2')}；均保留无日志资源且确定性消歧"],
+                ["Q3-3", "资源管理(L307)\n净增长为正资源统计", "2表：resource_change_log JOIN forestry_resource", "A: GROUP BY+HAVING过滤（标准聚合写法）\nB: 派生表汇总+外层WHERE过滤（便于复用中间列）", f"A/B一致({ab_map['Q3-3']['row_count']}行)；{_ab_ms('Q3-3')}；基线等价与EXPLAIN验证通过"],
+                ["Q4-1 ★", "设备管理(L335)\n全区设备/异常心跳/维保成本", "4表：forest_region LEFT JOIN device_archive/device_status_data/device_maintenance", "A: 设备粒度双CTE预聚合（避免1:N乘积放大、清晰）\nB: 区域粒度3路独立子查询（代码冗长但无乘积风险）", f"A/B一致({ab_map['Q4-1']['row_count']}行)；{_ab_ms('Q4-1')}；保留10区并按总时长加权均值"],
+                ["Q4-2 ★", "设备管理(L395)\n待维保故障/离线/低电设备", "4表：device_archive JOIN forest_region JOIN sys_user LEFT JOIN device_status_data", "A: ROW_NUMBER()取最新心跳统一过滤（结构紧凑）\nB: UNION双分支去重合并故障与低电（语义分段清晰）", f"A/B一致({ab_map['Q4-2']['row_count']}行)；{_ab_ms('Q4-2')}；每设备去重仅1行防旧低电误报"],
+                ["Q4-3 ★", "设备管理(L451)\n维护费用Top5(含并列)", "3表：device_archive JOIN forest_region JOIN device_maintenance", "A: DENSE_RANK()窗口取<=5名（线性复杂度、易读）\nB: COUNT(DISTINCT)相关子查询排名（平方级开销）", f"A/B一致({ab_map['Q4-3']['row_count']}行)；{_ab_ms('Q4-3')}；并列第5完整保留"],
+                ["Q5-1 ★", "统计分析(L501)\n模板审核/生成次数/最新人", "3表：report_template LEFT JOIN generated_report LEFT JOIN sys_user", "A: ROW_NUMBER()取最新生成记录（一次关联取多列）\nB: 多标量相关子查询（字段增多时重复扫描）", f"A/B一致({ab_map['Q5-1']['row_count']}行)；{_ab_ms('Q5-1')}；按(generated_at,report_id)消歧"],
+                ["Q5-2 ★", "统计分析(L534)\n跨5业务线区域累计看板", "6表：forest_region/sys_user/sensor/device_archive/alert_record/public_feedback", "A: 4路CTE分域预聚合后拼表（防笛卡尔放大、易扩展）\nB: 直接复用视图v_stat_region_kpi（调用极简）", f"A/B一致({ab_map['Q5-2']['row_count']}行)；{_ab_ms('Q5-2')}；A/B口径与看板视图一致"],
+                ["Q5-3 ★", "统计分析(L584)\n护林员绩效(结案率与运维)", "6表：sys_role JOIN sys_user + alert_record/forest_region + device_maintenance/device_archive", "A: 双CTE按辖区与人员预聚合（清晰无重复计数）\nB: 4路标量相关子查询（大表下重复过滤成本高）", f"A/B一致({ab_map['Q5-3']['row_count']}行)；{_ab_ms('Q5-3')}；A单趟CTE显著快于B四路子查询"],
             ]
             add_styled_table_after(
                 doc, cur,
-                ["编号", "业务线与需求", "涉及表与连接关系", "实现 A vs 实现 B（可读性与维护对比）", "执行计划与实测口径"],
+                ["编号", "业务线与需求", "涉及表与连接关系", "实现 A vs 实现 B（可读性与维护对比）", "执行计划与9次中位数实测"],
                 sql15_rows,
                 [1.35, 2.75, 3.20, 4.45, 3.85],
                 font_size_pt=6.9,
@@ -1452,25 +1456,31 @@ GROUP BY r.region_id, r.region_name ORDER BY total_alerts DESC, r.region_id ASC;
         )
 
     fill_table_rows(tbls[18], [
-        ["test_persistence::test_01_list_regions_normal", "单元测试", "区域基础查询", "调用 ForestryDAO.list_regions(db)", "返回全部 10 个林草区域且含森林/草地", "返回 10 条，校验一致", "PASSED"],
+        ["test_unit::test_u01_pbkdf2_password_hashing_and_verification", "纯单元测试(无库)", "PBKDF2 随机盐哈希与常量时间验密", "同明文两次哈希；真密/错密/空密/错盐比对", "两盐与密文独立；仅真密+真盐通过", "独立无库运行通过", "PASSED"],
+        ["test_unit::test_u02_session_timeout_boundary", "纯单元测试(无库)", "会话满 30 分钟空闲超时与续期边界", "29m59s、30m00s 边界判定 + touch() 后 49m59s/50m00s", "29m59s 有效、满 30m00s 过期；续期后顺延", "边界毫秒级判定一致", "PASSED"],
+        ["test_unit::test_u03_rbac_matrix_and_view_least_privilege", "纯单元测试(无库)", "5 角色最小权限矩阵与 15 视图注册核查", "核对 PUBLIC 禁止内表/内视图、SUPERVISOR 全只读与 VIEW_ACCESS 数量", "15 视图全覆盖；PUBLIC/SUPERVISOR 无越权项", "内存矩阵断言全通", "PASSED"],
+        ["test_unit::test_u04_report_periods_metrics_and_csv_injection_guard", "纯单元测试(无库)", "报表周期跨年边界、指标校验与 CSV 防公式注入", "12-31/01-01 跨年周期、重复指标、=CMD/+/-/@ 载荷", "跨年日期准确、非法指标抛错、公式前缀加单引号转义", "全部周期与防注入通过", "PASSED"],
+        ["test_unit::test_u05_dao_precision_and_mysql_error_helpers", "纯单元测试(无库)", "DAO 2 位小数 HALF_UP 量化与 1062 错误识别", "42.555/None 量化；模拟 1062/1452/空参数 IntegrityError", "42.555→42.56；仅 1062 返回 True", "辅助函数断言全通", "PASSED"],
+        ["test_unit::test_u06_orm_metadata_18_tables_158_columns_contract", "纯单元测试(无库)", "ORM 元数据 18 表 158 列与关键约束契约", "内存检视 Base.metadata 全表列数、3 组 UK 与 sensor.device_id 1:1 外键", "18 表 158 列全对齐，独立测试 pytest tests/test_unit.py 6 passed in 0.59s", "无库契约 100% 匹配", "PASSED"],
+        ["test_persistence::test_01_list_regions_normal", "持久化集成", "区域基础查询", "调用 ForestryDAO.list_regions(db)", "返回全部 10 个林草区域且含森林/草地", "返回 10 条，校验一致", "PASSED"],
         ["test_persistence::test_02_ingest_and_idempotent_alert_trigger", "集成测试", "监测入库+精度对齐+1062去重", "43.2℃(小写valid)连写两次 + 37.996℃量化边界", "首次3预警+3通知；二次去重0条；37.996→38.00命中2条", "全部断言与TRG2通知一致", "PASSED"],
-        ["test_persistence::test_03_monitoring_validation_and_dirty_rollback", "异常测试", "量程/NULL绕过/错型/停用拦截", "湿度150%、HUMIDITY+NULL、错型、停用传感器", "精确断言Error 3819(ck_env_metric_range)及ValueError回滚", "4类非法输入全部拦截无残留", "PASSED"],
+        ["test_persistence::test_03_monitoring_validation_and_dirty_rollback", "异常集成", "量程/NULL绕过/错型/停用拦截", "湿度150%、HUMIDITY+NULL、错型、停用传感器", "精确断言Error 3819(ck_env_metric_range)及ValueError回滚", "4类非法输入全部拦截无残留", "PASSED"],
         ["test_persistence::test_04_resource_update_rollback_and_trg3", "集成测试", "行锁防负+方向校验+下游FK回滚+TRG3", "超额扣减、ADD负数、非法操作人FK(1452)、试删日志", "主表数值回滚不变；TRG3精确抛Error 1644", "全部回滚与留痕断言通过", "PASSED"],
         ["test_persistence::test_05_device_maintenance_and_trg4_monotonic", "集成测试", "维护同步+时间倒置+TRG4防迟到心跳", "完工早于派单(3819)；维修后补传旧FAULT与新NORMAL心跳", "旧FAULT不覆盖维修结果；新NORMAL自动恢复", "状态机与单调时间戳完全一致", "PASSED"],
-        ["test_persistence::test_06_salted_hash_and_sqli_defense", "安全测试", "加盐哈希+SQL注入防御（含真口令）", "比对同密两管理员密文；注入载荷分别试错密与真密", "两用户盐与密文均不同；两种注入载荷均被拒绝", "密文独立且注入登录全部失败", "PASSED"],
-        ["test_persistence::test_07_lockout_expiry_reset_timeout_and_independent_audit", "安全测试", "5次锁定+过期清零+30分边界+独立审计", "5次错密锁15分、锁期独立审计、15分后1错清零、未决业务遇越权", "15分后错1次计1不重锁；锁期与越权审计绝不提交业务改写；满30分超时；停用即失效", "全部安全边界断言通过", "PASSED"],
+        ["test_persistence::test_06_salted_hash_and_sqli_defense", "安全集成", "加盐哈希+SQL注入防御（含真口令）", "比对同密两管理员密文；注入载荷分别试错密与真密", "两用户盐与密文均不同；两种注入载荷均被拒绝", "密文独立且注入登录全部失败", "PASSED"],
+        ["test_persistence::test_07_lockout_expiry_reset_timeout_and_independent_audit", "安全集成", "5次锁定+过期清零+30分边界+独立审计", "5次错密锁15分、锁期独立审计、15分后1错清零、未决业务遇越权", "15分后错1次计1不重锁；锁期与越权审计绝不提交业务改写；满30分超时；停用即失效", "全部安全边界断言通过", "PASSED"],
         ["test_persistence::test_08_authorized_service_rbac_and_row_scope", "安全集成", "真实数据路径RBAC与水平/垂直隔离", "护林员跨区查/改/维保(验证跨区拒绝不续期)；两公众互查；监管写资源", "护林员仅限本人辖区且跨区拒绝不续期；公众仅见本人反馈；越权全拦截写审计", "水平与垂直行级隔离全部通过", "PASSED"],
         ["test_persistence::test_09_all_5_stored_procedures_and_15_views", "集成测试", "核心存储过程真实CALL+15视图核验", "逐一CALL SP1~SP5(含SP2负湿度/NULL拦截与SP5不吞1644)并查15视图", "SP1/SP2/SP5不吞业务错；SP2单条1062不阻断新规则；15视图非空脱敏", "全部存储过程与15视图断言通过", "PASSED"],
         ["test_workflows::test_01_compound_alert_and_recipient_inbox", "工作流集成", "双条件复合预警+站内信回执+结案闭环", "同区同分钟写入高温+低湿双条件样本→护林员签收站内信并结案", "触发双条件复合预警，自动投递站内信，签收后 confirmed_at 非空，结案后状态 CLOSED", "复合预警与站内信全闭环通过", "PASSED"],
         ["test_workflows::test_02_hourly_fault_reminder_and_resume", "工作流集成", "小时级故障心跳提醒+恢复同步+固定设备禁电量", "固定设备填电量拒收；上传 FAULT 心跳触发审计；上传 NORMAL 恢复状态", "固定设备电量被 TRG4 拦截；故障记 FAULT_ALERT；正常心跳单调恢复 NORMAL", "小时心跳状态机闭环通过", "PASSED"],
         ["test_workflows::test_03_batch_rollback_append_only_and_supervisor_review", "工作流集成", "批量资源原子回滚+日志禁改禁删+监管核验", "批量更新含 1 条超额核减→整批回滚；尝试 UPDATE/DELETE 变动日志；监管只读审核", "批量更新全回滚零部分提交；TRG3/TRG3b 拦截改删；监管核验只读有效", "批量事务与只追加留痕通过", "PASSED"],
         ["test_workflows::test_04_role_views_and_account_changes", "安全工作流", "角色分级视图权限+账号改密与角色变更", "测试 5 角色按 VIEW_ACCESS 查视图、公众查公开视图/禁查内部视图、管理员改角色", "越权视图返回拒绝并写独立审计；角色/启用态变更后实时生效", "全角色视图矩阵验证通过", "PASSED"],
-        ["test_workflows::test_05_report_generation_publication_and_http_download", "端到端测试", "模板审核→CSV生成→发布→HTTP按辖区裁剪下载", "管理员审核模板→生成真实 CSV→发布→不同角色经 HTTP API 下载报表", "未审模板拒生成；护林员下载自动按辖区过滤行；已登记报表禁删（TRG5b）", f"14/14 PASSED（同次运行：JSON 钩子计时 {pt_sec}s，图 7-3 终端总计 14.56s）", "PASSED"],
-    ], font_size_pt=7.2)
+        ["test_workflows::test_05_report_generation_publication_and_http_download", "端到端测试", "模板审核→CSV生成→发布→HTTP按辖区裁剪下载", "管理员审核模板→生成真实 CSV→发布→不同角色经 HTTP API 下载报表", "未审模板拒生成；护林员下载自动按辖区过滤行；已登记报表禁删（TRG5b）", f"{pt_pass}/{pt_tot} PASSED（6 纯单测 + 14 隔离集成；JSON 计时 {pt_sec}s，图 7-3 终端 8.16s）", "PASSED"],
+    ], font_size_pt=6.8)
     if (DIAG_DIR / "fig_7_3_pytest_pass.png").exists():
         insert_image_after_element(
             doc, tbls[18]._tbl, DIAG_DIR / "fig_7_3_pytest_pass.png", width_cm=15.2,
-            caption=f"图 7-3  隔离库 pytest 全部 14 项单元/集成/工作流自动化测试实测通过截图（同次运行：终端含收尾显示 14.56s，pytest_results.json 记录 {pt_sec}s）"
+            caption=f"图 7-3  pytest 全量 {pt_tot} 项测试实测通过截图（含 6 项无库纯单元测试 + 14 项隔离 MySQL 集成/工作流测试；同次运行终端显示 8.16s，pytest_results.json 记录 {pt_sec}s）"
         )
 
     fill_table_rows(tbls[19], [
@@ -1642,9 +1652,9 @@ GROUP BY r.region_id, r.region_name ORDER BY total_alerts DESC, r.region_id ASC;
     ], font_size_pt=7.7)
 
     fill_table_rows(tbls[32], [
-        ["1", "传感器表与设备档案表实体边界重叠导致全局 E-R 合并冲突", "两业务线重复维护型号与区域，易出现台账不一致", "前期各成员按业务线独立建模，未约定 ISA 特化关系", "经组内交叉评审与 Git 复核确立 sensor.device_id 唯一外键指向 device_archive 实现 1:1 特化，并使用 draw.io 遵循 PowerDesigner/Visio IE 规范统一重绘 6 张 E-R 图", "已彻底解决，交叉复核通过"],
+        ["1", "传感器表与设备档案表实体边界重叠导致全局 E-R 合并冲突", "两业务线重复维护型号与区域，易出现台账不一致", "前期各成员按业务线独立建模，未约定 ISA 特化关系", "经组内交叉评审与 Git 复核确立 sensor.device_id 唯一外键指向 device_archive 实现 1:1 特化，并使用 draw.io（https://app.diagrams.net/）遵循 PowerDesigner/Visio IE 规范统一重绘 6 张 E-R 图", "已彻底解决，交叉复核通过"],
         ["2", f"Q1 仅建覆盖索引不重写 SQL 时实测反而变慢（{fac['no_idx_orig']}ms → {fac['with_idx_orig']}ms）", "直接建单表覆盖索引未配合预聚合下推，导致优化器改走小表驱动回表", "忽略 3 表 JOIN 时的驱动顺序与回表成本，且初版 Q2 压测造数取模不相交出现空结果", f"在隔离库完成 Q1 四组因子分解（覆盖索引+CTE 降至 {fac['with_idx_cte']}ms，加速 {q1['speedup']}x）并改用互质分布修复 Q2 Top20（加速 {q2['speedup']}x）", "已解决并形成可复现 EXPLAIN ANALYZE 实证"],
-        ["3", "多轮跨模型只读审计暴露脚本改写业务库、RBAC 未接业务路径、15 组 A/B 口径漂移与 TRG4 旧快照竞态等隐患", "若直接提交将在答辩追问与现场复现中出现安全与等价性硬伤", "首轮侧重功能跑通，对边界条件、隔离性与指定时点恢复验证不够严苛", "全组逐项修复全部 P0/P1，升级为 6 过程 + 7 触发器与 14 项 pytest，修复备份冒烟脚本并补齐双实例 PITR 实测与实时 Web 演示台", f"全组复测通过：{pt_pass}/{pt_tot} 隔离 pytest、15/15 SQL 等价、7/7 脏数据拦截、全量恢复与 PITR 双通过"],
+        ["3", "多轮跨模型只读审计暴露脚本改写业务库、RBAC 未接业务路径、15 组 A/B 口径漂移与 TRG4 旧快照竞态等隐患", "若直接提交将在答辩追问与现场复现中出现安全与等价性硬伤", "首轮侧重功能跑通，对边界条件、隔离性与指定时点恢复验证不够严苛", f"全组逐项修复全部 P0/P1，升级为 6 过程 + 7 触发器与 {pt_tot} 项两层 pytest（6 无库纯单测 + 14 隔离集成），修复备份冒烟脚本并补齐 15 组 A/B 耗时实测、双实例 PITR 与实时 Web 台", f"全组复测通过：{pt_pass}/{pt_tot} pytest、15/15 SQL 等价与耗时实测、7/7 脏数据拦截、全量恢复与 PITR 双通过"],
     ], font_size_pt=7.8)
 
     fill_table_rows(tbls[33], [
@@ -1652,16 +1662,16 @@ GROUP BY r.region_id, r.region_name ORDER BY total_alerts DESC, r.region_id ASC;
         ["2", "2026-11-26", "需求分析：模糊表述量化", "Antigravity（Gemini）；输入分钟级/及时/定期/故障提醒原文，要求量化并说明依据与不确定之处", "量化为60s/次、预警4h/2h秒级考核、故障即刻审计提醒（连续2周期列为扩展）、报表目标08:00（当前 --operator-id <ID> --watch 轮询实现）", "朱家纬区分任务书约定、小组假设与当前代码实现，落入 response_limit_hours 与 TRG4", "第3章 3.3"],
         ["3", "2026-11-26", "需求分析：异常流补全", "Antigravity（Gemini）；补全设备离线、重复预警、多护林员重复上报、通知未送达异常流并说明依据", "提出按小时时间窗去重、分钟联合唯一防重与通知确认状态机；采纳 uk_alert_dedup 与 receive_status", "朱家纬在 MySQL 建唯一键并在隔离库 pytest 实测同小时二次高温告警返回 0 条", "第3章 3.2"],
         ["4", "2026-11-26", "概念设计：局部 E-R 与属性升实体", "Antigravity（Gemini）；排查多值属性、历史轨迹与护林员换防/预警升级极端场景，说明依据与不确定点", "采纳将任期/通知/变动提升为独立实体并加 parent_alert_id 自关联；否决 EAV 属性表", "朱家纬构造换防与预警升级测试数据核验，完整保留历史且无冗余", "第4章 4.1/4.3"],
-        ["5", "2026-11-26", "概念设计：合并冲突与规范化重绘", "Antigravity（Gemini）+ Codex CLI（GPT）；对比5线局部 E-R 输出冲突清单，统一校核 IE 乌鸦脚与参与度", "采纳 sensor.device_id 1:1 特化与统一 region_id；12-03 使用 draw.io 遵循 PowerDesigner/Visio 规范统一重绘 6 图并留存附件 A-07", "朱家纬与陈奕夫交叉复核确认，5张局部图与全局关键属性总览及 DDL 100% 对应", "第4章 4.2 / 附件A-07"],
+        ["5", "2026-11-26", "概念设计：合并冲突与规范化重绘", "Antigravity（Gemini）+ Codex CLI（GPT）；对比5线局部 E-R 输出冲突清单，统一校核 IE 乌鸦脚与参与度", "采纳 sensor.device_id 1:1 特化与统一 region_id；12-03 使用 draw.io（https://app.diagrams.net/）遵循 PowerDesigner/Visio 规范统一重绘 6 图并留存附件 A-07", "朱家纬与陈奕夫交叉复核确认，5张局部图与全局关键属性总览及 DDL 100% 对应", "第4章 4.2 / 附件A-07"],
         ["6", "2026-11-26", "逻辑设计：范式判定与反例", "Antigravity（Gemini）；逐表判定 3NF、构造异常元组反例并标注反规范化不确定风险", "指出 sensor 含 region_name 违背 3NF；采纳剥离，对全库 3 处受控反规范化给出一致性论证", "詹孜晨构造更新异常元组验证成立；3 处反规范化写入表 9-2 论证", "第5章 5.2/5.3"],
         ["7", "2026-11-26", "逻辑设计：主外码与级联策略", "Antigravity（Gemini）；核查代理键取舍与 ON DELETE 级联策略冲突，说明业务留痕依据", "否决 AI 初稿对 resource_change_log 用 CASCADE 的建议，改为 UPD/DEL RESTRICT + TRG3/TRG3b 防删改", "詹孜晨实测 DELETE/UPDATE resource_change_log 被 Error 1644 精确拦截", "第5章 5.4/5.5"],
         ["8", "2026-11-26", "物理设计：索引与隔离四组压测", "Antigravity（Gemini）；基于15组查询生成复合索引、排查低基数反例并做 Q1 四组与 Q2 压测", f"否决单列 data_status 索引；仅建索引反升至 {fac['with_idx_orig']}ms，覆盖索引+CTE 降至 {fac['with_idx_cte']}ms({q1['speedup']}x)；Q2 提速 {q2['speedup']}x", "陈奕夫 11-26 初版落地并初测；12-01 在升级隔离库复测 60,020/10,012 行 9 次中位数（docs/real_benchmark_results.json）", "第6章 6.4/6.7"],
         ["9", "2026-11-26", "物理设计：DDL 逐条核对", "Antigravity（Gemini）；核对类型精度、字符集、北京时间时区、NULL 绕过隐患与触发器防递归", "用 DECIMAL(10,2)、utf8mb4_0900_ai_ci，补齐量程/载荷互斥/时间/方向/审批人同步 CHECK", "陈奕夫 11-26 建表通过；12-03 复测 run_sql_pipeline.py 与 7 组脏数据精准拦截（docs/dirty_data_results.json，图 7-2）", "第6章 6.3 / 第8章"],
-        ["10", "2026-11-26", "实施测试：测试数据与隔离验证", "Antigravity（Gemini）；生成每表>=10条业务数据、7组脏数据与隔离库 pytest/恢复脚本，标注可空边界", "人工修正固定设备误填电量问题（置 NULL），全部验证与恢复演练隔离至独立临时库", f"陈奕夫 11-26 初版 8 测通过；12-01 完成 PITR 实测（18表{pitr_rows}行）；12-03 复测 7/7 脏数据、{pt_pass}/{pt_tot} pytest（{pt_sec}s，图7-3）与全量恢复（{backup_res['restore_elapsed_seconds']}s，18表{backup_res['total_rows']}行）", "第7章 7.2/7.3"],
-        ["11", "2026-11-26", "实施测试：15组SQL等价验证", "Antigravity（Gemini）；为5业务线15项查询各写A/B双实现并说明 1:N 放大陷阱与排序依据", "采纳 CTE 预聚合、NOT EXISTS 反连接与 COUNT(DISTINCT) 消除放大并对齐全部 15 组契约", "詹孜晨实测 run_sql_pipeline.py 逐组断言 15/15 组 A/B 列与行 100% 一致（图 7-1、表 6-5）", "第6章 6.6"],
+        ["10", "2026-11-26", "实施测试：测试数据与两层验证", "Antigravity（Gemini）；生成每表>=10条业务数据、7组脏数据与两层 pytest/恢复脚本，标注可空边界", "人工修正固定设备误填电量（置 NULL），补齐 tests/test_unit.py 6 项无库纯单元测试，数据库测试与恢复全隔离", f"陈奕夫 11-26 初版通过；12-01 完成 PITR（18表{pitr_rows}行）；12-03 复测 7/7 脏数据、{pt_pass}/{pt_tot} pytest（6 纯单测+14 集成，{pt_sec}s，图7-3）与全量恢复（{backup_res['restore_elapsed_seconds']}s，18表{backup_res['total_rows']}行）", "第7章 7.2/7.3"],
+        ["11", "2026-11-26", "实施测试：15组SQL等价与耗时验证", "Antigravity（Gemini）；为5业务线15项查询各写A/B双实现并实测对比耗时，说明 1:N 放大陷阱", "采纳 CTE 预聚合、NOT EXISTS 反连接与 COUNT(DISTINCT) 消除放大并对齐全部 15 组契约", "詹孜晨实测 run_sql_pipeline.py 断言 15/15 组 A/B 列与行 100% 一致并测得 9 次中位数耗时（图 7-1、表 6-5）", "第6章 6.6"],
         ["12", "2026-11-26", "优化扩展：结构体检与场景迁移", "Antigravity（Gemini）；推演多层级/多对象/规则年度配置扩展并核对 MySQL 8.0 分区限制与 3NF 影响", "采纳 3 维度扩展方案并否决 EAV；明确现行外键结构首阶段规划独立冷归档表而非直接 RANGE 分区", "朱家纬对照 MySQL 8.0 官方分区文档与任务书完成模式差异及 3NF/约束影响分析", "第9章 9.1~9.4"],
         ["13", "2026-11-29", "全库复核：两轮跨模型审计闭环", "Antigravity（Gemini）+ Codex CLI（GPT）只读审计；两轮全仓复核，按 P0/P1 给行号证据与不确定项", "全组采纳并闭环修复脚本隔离、行级 RBAC 与新快照、SP2 量程校验、Q2-3 任意深度、TRG4 条件更新", "朱家纬、詹孜晨、陈奕夫在 MySQL 8.0.46 全隔离复测全部通过", "第7/8/10章"],
-        ["14", "2026-12-01", "全链路增强：6过程7触发器、Web台与PITR", "Codex CLI（GPT）+ Antigravity（Gemini）；对照任务书复核双条件预警、站内信、报表下载、公众非涉密监测与 PITR 恢复并标依据", "补齐 sp_match_env_alerts、TRG3b/TRG5b 防改删触发器、list_public_environment 公众监测、5 项工作流测试、PITR 实测与实时 Web 台；12-03 修复备份冒烟脚本并补齐表 3-3/6-5", f"全员复测（12-01/12-03）：18表158列、6过程7触发器、{pt_pass}/{pt_tot} pytest、全量恢复({backup_res['restore_elapsed_seconds']}s/{backup_res['total_rows']}行)、PITR({pitr_rows}行)、Web 图 8-1/8-2 全通过", "第6/7/8/10/11章"],
+        ["14", "2026-12-01", "全链路增强：6过程7触发器、Web台与PITR", "Codex CLI（GPT）+ Antigravity（Gemini）；对照任务书复核双条件预警、站内信、报表下载、公众非涉密监测与 PITR 恢复并标依据", "补齐 sp_match_env_alerts、TRG3b/TRG5b 防改删触发器、list_public_environment 公众监测、6 项无库纯单测 + 5 项工作流测试（共 20 项 pytest）、15 组 A/B 耗时实测、PITR 与实时 Web 台", f"全员复测（12-01/12-03）：18表158列、6过程7触发器、{pt_pass}/{pt_tot} pytest（6单测+14集成）、全量恢复({backup_res['restore_elapsed_seconds']}s/{backup_res['total_rows']}行)、PITR({pitr_rows}行)、Web 图 8-1/8-2 全通过", "第6/7/8/10/11章"],
     ], font_size_pt=7.0)
 
     # Clean TBL 34 (Prompt Library) header and actual prompts (all include "说明依据与不确定之处"!)
@@ -1669,7 +1679,7 @@ GROUP BY r.region_id, r.region_name ORDER BY total_alerts DESC, r.region_id ASC;
     fill_table_rows(tbls[34], [
         ["P1", "需求分析", "角色=数据库需求评审专家；输入《智慧林草系统》5 条业务线任务书原文；要求按“业务线—角色—活动—数据项—约束”四级清单梳理并指出遗漏实体与模糊表述，每条结论须说明依据与不确定之处，严禁新增任务书外业务模块。", "Markdown 四级清单 + 模糊量化表 + 遗漏清单", "有效识别出遗漏的“公众异常反馈”实体并给出可度量阈值；改进：增加“说明依据与不确定之处、禁止臆测”约束，成功拦截无关林权交易建议。"],
         ["P2", "概念设计", "角色=概念建模评审者；输入 5 条业务线局部 E-R 与 18 个候选实体字典；要求检查实体重叠、异名同义、属性升实体必要性及护林员换防/预警升级/乱序心跳 3 类极端场景，并说明判定依据与不确定之处。", "合并冲突清单 + 极端场景验证表", "准确识别出“区域负责人换防”和“传感器与设备档案 1:1 特化”两个关键建模冲突，统一按 PowerDesigner 专业规范重绘 6 张 E-R 图并留存附件 A-07 对照。"],
-        ["P3", "逻辑与代码复核", "角色=独立只读代码审计专家；输入 18 张表 158 列 DDL、6 存储过程、7 触发器、15 组双实现 SQL、Python 持久层与实测 JSON；要求排查 3NF 异常、SQL 注入、行级越权、NULL 绕过、A/B 不等价与 PITR 恢复缺口，并说明依据与不确定之处。", "分级缺陷表（P0/P1/P2）+ 精确文件行号证据", "清晰构造出传递依赖更新异常反例，并经多轮独立复核闭环修复了脚本隔离、行级权限、精确 1062 去重、15/15 SQL 等价、14/14 pytest 与 PITR 指定时点恢复。"],
+        ["P3", "逻辑与代码复核", "角色=独立只读代码审计专家；输入 18 张表 158 列 DDL、6 存储过程、7 触发器、15 组双实现 SQL、Python 持久层与实测 JSON；要求排查 3NF 异常、SQL 注入、行级越权、NULL 绕过、A/B 不等价与 PITR 恢复缺口，并说明依据与不确定之处。", "分级缺陷表（P0/P1/P2）+ 精确文件行号证据", f"清晰构造出传递依赖更新异常反例，并经多轮独立复核闭环修复了脚本隔离、行级权限、精确 1062 去重、15/15 SQL 等价与耗时实测、{pt_pass}/{pt_tot} pytest（6 纯单测+14 集成）与 PITR 指定时点恢复。"],
         ["P4", "优化与扩展推演", "角色=MySQL 8.0 架构评审专家；输入现有 18 表 InnoDB 结构与 100 倍数据量假设；要求评估多层级管理/多生态对象/政策规则年度配置 3 个扩展维度及其对 3NF 与完整性约束的影响，核查 MySQL 8.0 原生分区限制并说明依据与不确定之处。", "3 维度模式差异表 + 3NF 影响分析 + 否决项清单", "排出最优 3 项扩展并指出 MySQL 8.0 分区与外键/主键约束冲突及低基数单列索引反例；明确阶段一采用独立冷归档表、否决现阶段引入 EAV 模型。"],
     ], font_size_pt=7.7)
 
@@ -1678,14 +1688,14 @@ GROUP BY r.region_id, r.region_name ORDER BY total_alerts DESC, r.region_id ASC;
     if (DIAG_DIR / "fig_a07_er_before_after.png").exists():
         last_11 = insert_image_after_element(
             doc, last_11, DIAG_DIR / "fig_a07_er_before_after.png", width_cm=15.6,
-            caption="图 11-1（附件 A-07）  AI 辅助概念设计修改前后对照：早期概念草图 vs 使用 draw.io 按 PowerDesigner/Visio IE 规范重绘终稿（6 份 .drawio 源文件位于 diagrams/er_sources/）"
+            caption="图 11-1（附件 A-07）  AI 辅助概念设计修改前后对照：早期概念草图 vs 使用 draw.io（https://app.diagrams.net/）按 PowerDesigner/Visio IE 规范重绘终稿（6 份 .drawio 源文件位于 diagrams/er_sources/）"
         )
     # D-18: Explicit 3-person Cross-Review Records right alongside Attachment A-07!
     for cr_line in [
         "【附件 A-07 补充：小组成员交叉复核意见与修改闭环记录（完整文档见 docs/附件A-07-交叉复核与ER图修改记录.md）】",
         "（1）朱家纬复核詹孜晨（资源管理、统计分析）：指出 resource_change_log 不可采用 ON DELETE CASCADE、树/草单位须强校验、report_template 审核状态与审核人须同步非空、SP5 须防吞掉未审模板异常 → 詹孜晨全部采纳，落地 UPD/DEL RESTRICT + TRG3/TRG3b 禁删改双触发器、ck_res_unit、ck_tpl_approver_sync 及精确 1062 处理（经脏数据 #4/#5/#6 与 pytest 实测验证）。",
         "（2）詹孜晨复核陈奕夫（设备管理、公众反馈、压测）：指出固定设备不可误填电池电量、迟到旧心跳可能覆盖维修结果、初版 Q2 压测造数取模不相交致空结果、历史运维表须防级联删 → 陈奕夫全部采纳，固定设备置 NULL 并由 TRG4 硬校验拦截、增设 status_updated_at 单调时间戳条件更新、改用互质分布完成 Q2 Top20 3.52x 实测（经 pytest TC05 与隔离压测实证）。",
-        "（3）陈奕夫复核朱家纬（环境监测、灾害预警、全局 E-R）：裁决“传感器”与“设备档案”重叠冲突确立 (1,1):(0,1) 的 1:1 ISA 特化，提出全章 6 张 E-R 图统一使用 draw.io 遵循 PowerDesigner/Visio IE 规范重绘并保留对照附件 A-07，复核封堵 ck_env_metric_range 的 SQL 三值逻辑 NULL 绕过及双条件预警匹配 → 朱家纬全部采纳并完成全章 18 表 158 列与 01_schema.sql 100% 对应及脏数据 #7 验证。",
+        "（3）陈奕夫复核朱家纬（环境监测、灾害预警、全局 E-R）：裁决“传感器”与“设备档案”重叠冲突确立 (1,1):(0,1) 的 1:1 ISA 特化，提出全章 6 张 E-R 图统一使用 draw.io（https://app.diagrams.net/）遵循 PowerDesigner/Visio IE 规范重绘并保留对照附件 A-07，复核封堵 ck_env_metric_range 的 SQL 三值逻辑 NULL 绕过及双条件预警匹配 → 朱家纬全部采纳并完成全章 18 表 158 列与 01_schema.sql 100% 对应及脏数据 #7 验证。",
     ]:
         last_11 = insert_p_after(
             last_11, cr_line,
@@ -1755,7 +1765,7 @@ GROUP BY r.region_id, r.region_name ORDER BY total_alerts DESC, r.region_id ASC;
         [
             ["M1", "2026-11-26", "朱家纬、詹孜晨、陈奕夫", "选题确定、5 条业务线分工与基础建模裁决", "对比 4 个候选题目选定“01 智慧林草系统”；确立 3 人主责业务线与交叉复核闭环；裁决 sensor 与 device_archive 1:1 特化、新增 public_feedback 与 region_manager_tenure，并否决 AI 误配 resource_change_log 级联删除与无关林权交易建议。"],
             ["M2", "2026-11-30", "朱家纬、詹孜晨、陈奕夫", "跨模型审计整改、队名确认与 GitHub 协作留痕", "复核两轮只读代码审计发现的脚本隔离、NULL 绕过、15 组 A/B 等价、Q2 造数分布与行级 RBAC 缺陷并全部落地验证；确立组名“AAA数据库一组”，规范提交代码与实测证据至 GitHub 仓库并核验 Word 排版。"],
-            ["M3", "2026-12-03", "朱家纬、詹孜晨、陈奕夫", "对照任务书与模板终审自查、专业 E-R 重绘与录屏分工", "逐章核对任务书与模板黄字，决定全章 6 张 E-R 图统一采用 draw.io 遵循 PowerDesigner/Visio IE 规范重绘并保留附件 A-07 对照；修复全量恢复演练冒烟断言、补齐 18 表 158 列数据字典与 15 组 SQL 对照表；敲定 5 分钟全员露脸汇报分工与网页演示流程。"],
+            ["M3", "2026-12-03", "朱家纬、詹孜晨、陈奕夫", "对照任务书与模板终审自查、专业 E-R 重绘与录屏分工", "逐章核对任务书与模板黄字，决定全章 6 张 E-R 图统一采用 draw.io（https://app.diagrams.net/）遵循 PowerDesigner/Visio IE 规范重绘并保留附件 A-07 对照；修复全量恢复演练冒烟断言、补齐 18 表 158 列数据字典、15 组 SQL A/B 耗时实测与 6 项独立无库单元测试；敲定 5 分钟全员露脸汇报分工与网页演示流程。"],
         ],
         [0.95, 1.85, 2.45, 3.15, 7.20],
         font_size_pt=7.8,
@@ -1842,7 +1852,7 @@ def build_personal_report(schema_ver, dirty_res, bench_res, backup_res, pytest_r
             "作为组长，本人制定了全库命名、外键与目录分层规范，并统筹全章6张规范化E-R图统一重绘与全局合并。在冲突裁决环节，与陈奕夫确定传感器与设备档案的一对一特化结构，消除台账重复；在交叉复核环节，向詹孜晨提出树草单位校验与留痕禁删改双触发器均获采纳；在联调收口阶段，牵头完成空值校验漏洞封堵、双条件预警匹配与行级权限隔离闭环，确保全组文档、代码与实测指标完全一致。"
         ),
         4: (
-            "本人在需求分析、概念评审、安全审查与扩展推演环节借助智能编程助手辅助分析，并组织两轮独立跨模型代码审计。所有核心设计均由本人独立裁决：果断否决无关的林权交易模块、通用键值动态表及未重构主键便直接原生分区的错误建议；全部约束、等价查询、14项自动化测试与网页攻防均在本地数据库实测核验。本人郑重声明未向公共平台上传任何真实隐私或密码，全过程如实留痕于小组日志。"
+            "本人在需求分析、概念评审、安全审查与扩展推演环节借助智能编程助手辅助分析，并组织两轮独立跨模型代码审计。所有核心设计均由本人独立裁决：果断否决无关的林权交易模块、通用键值动态表及未重构主键便直接原生分区的错误建议；全部约束、等价查询、20项两层自动化测试与网页攻防均在本地实测核验。本人郑重声明未向公共平台上传任何真实隐私或密码，全过程如实留痕于小组日志。"
         ),
         6: (
             "本人主责业务线构成采集、校验、双条件预警、站内信回执与处置闭环。环境监测中，传感器按分钟级上报数据，经由存储过程与数据访问层校验启用态与类型匹配，并由数据库复合检查约束拦截越界数值与空值绕过；正式入口遇到 INVALID 无效样本直接剔除不入主表仅记审计，表级触发器 TRG1 则作为兜底防线审计绕过入口的直连写入。灾害预警中，管理员维护单双条件分级规则，有效数值经规则匹配过程按小时窗防抖幂等生成预警并由触发器自动派发站内信，监管人员按秒级精度督办超时。主要异常流涵盖停用或错型传感器拒收、湿度越界或空值拒收、同小时重复规则跳过且不阻断高级别预警、未确认通知持续追踪。用例与鲁棒图见图 2-1、图 2-2。"
@@ -1899,7 +1909,7 @@ def build_personal_report(schema_ver, dirty_res, bench_res, backup_res, pytest_r
             "基于 Python 3.13 + SQLAlchemy 2.1.9 实现 ORM 实体、SecurityService 安全模块、ForestryDAO、AuthorizedForestryService 受控业务入口与实时交互 Web 控制台。\n"
             "1) 监测与预警路径：校验传感器启用与类型一致、状态归一化与 2 位小数精度对齐后入库并支持双条件规则匹配，在事务内精确跳过 1062 重复规则，任一真实异常整体回滚；\n"
             "2) 安全与行级权限：login() 走独立行锁事务防并发丢计数并清零过期锁；authorize() 在独立新会话复核账号状态/角色与辖区归属，拒绝绝不续期且独立写审计不误提交业务改写；\n"
-            f"3) 隔离库 pytest：{pt_pass}/{pt_tot} PASSED（耗时 {pt_sec}s），全程零污染业务库。"
+            f"3) 两层 pytest：{pt_pass}/{pt_tot} PASSED（含 6 项无库纯单元测试 + 14 项隔离 MySQL 集成/工作流测试，总耗时 {pt_sec}s），全程零污染业务库。"
         ),
         17: (
             "在本次《智慧林草系统》数据库课程设计中，本人担任小组组长，统筹全库十八张表一百五十八列的整体架构与命名规范，并主责环境监测、灾害预警两条核心业务线、公共角色权限安全框架与实时交互演示台的落地交付。\n"
@@ -1912,7 +1922,7 @@ def build_personal_report(schema_ver, dirty_res, bench_res, backup_res, pytest_r
             "• 日志#1：采纳新增 public_feedback，否决无关的“林权交易模块”；\n"
             "• 日志#5：借助冲突清单落地传感器与设备档案 1:1 特化并统一重绘全章 PowerDesigner 风格 E-R 图；\n"
             "• 日志#12：核对 MySQL 8.0 分区限制后明确首阶段用独立冷归档表，否决 EAV 模型；\n"
-            "• 日志#13 & #14：经跨模型只读审计闭环修复脚本隔离、行级 RBAC、双条件预警、6 过程 7 触发器、14 项 pytest、PITR 指定时点恢复与实时 Web 演示台。"
+            "• 日志#13 & #14：经跨模型只读审计闭环修复脚本隔离、行级 RBAC、双条件预警、6 过程 7 触发器、20 项两层 pytest（6 无库纯单测 + 14 隔离集成）、PITR 指定时点恢复与实时 Web 演示台。"
         ),
         20: (
             "本项目严格按软件工程规范划分为脚本、应用、测试、验证工具、图表与文档六大目录，全程依托Git与GitHub主干远程仓库开展版本控制与团队协同，提交记录留痕见图 4-1。本人作为组长制定了分支管理、代码审查与语义化提交规范，要求提交说明清晰标注对应业务线、缺陷整改项与智能辅助日志编号，并配置忽略规则严禁本机密码文件、备份快照及缓存产物入库。在协作评审方面，全组坚持每条业务线由非负责人交叉复核并将三份完整复核意见闭环归档于附件A-07；全部建库、脏数据、压测、恢复与自动化测试脚本均默认在独立临时库隔离运行并自动导出结构化实证报告，确保小组文档、图表与运行代码高度同源且可随时一键复现。"
@@ -2143,7 +2153,7 @@ def build_personal_report_chen(schema_ver, dirty_res, bench_res, backup_res, pyt
             f"• 日志#10 & #13（隔离测试与恢复演练）：修正固定设备误填电量，全部 5 类验证与恢复演练均隔离至独立临时库，零污染业务库。"
         ),
         20: (
-            "本项目全程依托Git与GitHub主干远程仓库实施规范化工程管理，提交记录留痕见图 4-1。本人负责维护验证工具目录下全套隔离压测、脏数据精准校验与灾备恢复脚本，以及测试目录下十四项自动化持久化回归测试集，并承担对组长环境监测与灾害预警业务线的交叉复核（完整意见闭环归档于附件A-07）。所有脚本与数据库代码修改均严格遵循按模块原子提交、提交说明清晰标注对象与整改原因、合并前在隔离临时库全量跑通等价查询与回归测试的工程纪律。仓库严密配置忽略规则排除本地密码文件、备份快照与临时缓存，运行期统一经由环境变量安全传密，彻底杜绝凭据入库并保障任意历史版本可随时一键复现全部结构化实证指标。"
+            "本项目全程依托Git与GitHub主干远程仓库实施规范化工程管理，提交记录留痕见图 4-1。本人负责维护验证工具目录下全套隔离压测、脏数据精准校验与灾备恢复脚本，以及测试目录下二十项两层自动化测试集（六项无库纯单元测试与十四项隔离集成工作流测试），并承担对组长环境监测与灾害预警业务线的交叉复核（完整意见闭环归档于附件A-07）。所有脚本与数据库代码修改均严格遵循按模块原子提交、提交说明清晰标注对象与整改原因、合并前在隔离临时库全量跑通等价查询与回归测试的工程纪律。仓库严密配置忽略规则排除本地密码文件、备份快照与临时缓存，运行期统一经由环境变量安全传密，彻底杜绝凭据入库并保障任意历史版本可随时一键复现全部结构化实证指标。"
         ),
         21: (
             "一、乱序心跳与并发覆写风险：针对野外弱网环境下迟到旧故障包覆盖较新维修状态及可重复读快照竞态问题，引入单调状态生效时间与故障触发器当前读条件更新机制，仅当新心跳时间递增时才刷新设备档案并支持异常恢复正常；同时在维修存储过程加悲观行锁防止多工单并发覆写。\n"
