@@ -1610,7 +1610,7 @@ GROUP BY r.region_id, r.region_name ORDER BY total_alerts DESC, r.region_id ASC;
     fill_table_rows(tbls[28], [
         ["Git / GitHub", "源码、SQL 脚本、AI 设计日志版本控制与代码评审", "采用 main 主干与模块语义化提交（chore/feat/test/docs/fix 前缀），按 3 人分工提交并由交叉复核人审阅；.gitignore 严格排除 .env 与 backups/", "GitHub：https://github.com/WangYi1-1/MySQL-project （提交记录见图 10-1）"],
         ["Markdown / 文档仓库", "README 项目说明、全库数据字典、实测 JSON 证据与 AI 辅助设计日志维护", "按阶段随代码同步更新并纳入 Git 版本管理，AI 日志按日期顺序追加、禁止事后篡改；3 次真实小组协作讨论简明记录见附录 B", "见 README.md、docs/AI辅助设计日志.md、docs/全库18表数据字典_表3-3.md 与附录 B"],
-        ["隔离库 pytest + 自动化脚本", "自动化回归验证、15 组 SQL 等价校验与隔离演练", f"所有测试/脏数据/压测/恢复演练均在独立临时库运行，每次修改须全量通过 {pt_pass}/{pt_tot} pytest 与 15/15 SQL 等价校验", f"见 docs/pytest_results.json（{pt_sec}s，同次终端含收尾 14.56s）与表 7-4"],
+        ["两层 pytest + 自动化脚本", "纯单元测试、隔离库集成回归、15 组 SQL 等价/耗时校验与隔离演练", f"6 项无库纯单元测试（test_unit.py）秒级自检 + 14 项数据库集成/脏数据/压测/恢复均在独立临时库运行，每次修改须全量通过 {pt_pass}/{pt_tot} pytest 与 15/15 SQL 等价校验", f"见 docs/pytest_results.json（{pt_sec}s，同次终端含收尾 8.16s）与表 7-4"],
     ], font_size_pt=7.9)
 
     git_fig = DIAG_DIR / "fig_10_1_git_log.png"
