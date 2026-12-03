@@ -3,8 +3,8 @@
     { role: "ADMIN", label: "系统管理员", user: "admin_zhu", pass: "Forest@2026", desc: "朱家纬 · 规则/设备/审批" },
     { role: "DATA_ADMIN", label: "数据管理员", user: "data_zhan", pass: "Data@2026", desc: "詹孜晨 · 监测/资源/报表" },
     { role: "RANGER", label: "区域护林员", user: "ranger_chen", pass: "Ranger@2026", desc: "陈奕夫 · 仅限本人辖区" },
-    { role: "SUPERVISOR", label: "监管人员", user: "sup_zheng", pass: "Super@2026", desc: "郑督察 · 全域只读与核验" },
-    { role: "PUBLIC", label: "公众用户", user: "pub_zhou", pass: "Public@2026", desc: "周婷婷 · 脱敏概览与反馈", wide: true },
+    { role: "SUPERVISOR", label: "监管人员", user: "sup_zheng", pass: "Super@2026", desc: "模拟监管员 · 全域只读与核验" },
+    { role: "PUBLIC", label: "公众用户", user: "pub_zhou", pass: "Public@2026", desc: "模拟公众访客 · 脱敏概览与反馈", wide: true },
   ];
 
   const TAB_TITLES = {
