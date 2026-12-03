@@ -902,7 +902,7 @@ def build_group_report(schema_ver, dirty_res, bench_res, backup_res, pytest_res,
                 (
                     "fig_3_1_env_uc_rob.png",
                     "图 3-1  环境监测业务线用例图与鲁棒图（参与者：传感器终端、数据管理员、区域护林员）",
-                    "（1）环境监测业务线（图 3-1）：传感器终端通过“采集接口边界”上报分钟级温湿度/烟雾/风速/图像样本，经“入库校验与去重控制”核对传感器启用态、类型匹配、量程互斥与分钟级唯一键后写入 env_monitor_data，无效样本经 TRG1 记入 sys_audit_log；数据管理员可通过异常复核界面订正异常记录，区域护林员与监管人员通过只读视图查询日均趋势。",
+                    "（1）环境监测业务线（图 3-1）：传感器终端通过“采集接口边界”上报分钟级温湿度/烟雾/风速/图像样本，经“入库校验与去重控制”核对传感器启用态、类型匹配、量程互斥与分钟级唯一键后写入 env_monitor_data，无效样本由正式入口直接剔除并记入 sys_audit_log（绕过入口直连基表写入则由 TRG1 写入后追加审计）；数据管理员可通过异常复核界面订正异常记录，区域护林员与监管人员通过只读视图查询日均趋势。",
                 ),
                 (
                     "fig_3_2_alert_uc_rob.png",
@@ -1120,7 +1120,7 @@ def build_group_report(schema_ver, dirty_res, bench_res, backup_res, pytest_res,
         ["monitor_type", "监测类型", "VARCHAR(16)", "否", "—", "CHECK(TEMP/HUMIDITY/IMAGE/SMOKE/WIND)", "配合 SP1/DAO 与 sensor.monitor_type 强校验一致"],
         ["metric_value", "监测数值", "DECIMAL(10,2)", "是", "NULL", "数值型非空且量程CHECK；IMAGE型必为NULL", "精确 DECIMAL 替代 FLOAT，显式封堵 NULL 绕过"],
         ["image_path", "图像存储路径", "VARCHAR(255)", "是", "NULL", "IMAGE型非空且去空格>0；数值型必为NULL", "载荷严格互斥，原始影像单独归档"],
-        ["data_status", "数据状态", "VARCHAR(16)", "否", "'VALID'", "CHECK(VALID/INVALID)", "正式入口(SP1/DAO)遇INVALID直接剔除(主表+0行)仅记审计；TRG1兜底拦截直连SQL写入，统计仅取VALID"],
+        ["data_status", "数据状态", "VARCHAR(16)", "否", "'VALID'", "CHECK(VALID/INVALID)", "正式入口(SP1/DAO)遇INVALID直接剔除(主表+0行)仅记审计；直连SQL写入INVALID时TRG1写入后追加审计（行仍保留供复核，统计仅取VALID）"],
     ], font_size_pt=8.0)
     # D-16: Explicit rationale for enum field implementation + pointer to full 18-table Data Dictionary (Appendix A)
     insert_p_after(
@@ -1502,7 +1502,7 @@ GROUP BY r.region_id, r.region_name ORDER BY total_alerts DESC, r.region_id ASC;
     fill_table_rows(tbls[21], [
         ["sp_match_env_alerts", "存储过程", "灾害预警", "由 SP1 / SP2 / DAO 事务内调用", "按主条件及可选第二条件（FOR SHARE 并发校验同区同分钟有效数据）游标匹配全部生效规则", "DECLARE CONTINUE HANDLER FOR 1062 单条去重不阻断高级别规则", "非 1062 异常向上抛出并随外层事务回滚"],
         ["sp_ingest_env_data", "存储过程", "环境监测", "传感器上报调用（独立事务）", "统一大写校验传感器启用态与类型一致；硬越界/NULL 由 CHECK(3819) 拒收，标记为 INVALID 的无效样本直接剔除（监测主表新增 0 行）仅写 sys_audit_log；VALID 入库后联动调用 sp_match_env_alerts", "DECLARE CONTINUE HANDLER FOR 1062 分钟级精确去重", "FK/CHECK/错型等非 1062 异常全部 ROLLBACK + RESIGNAL"],
-        ["trg_env_data_after_insert", "触发器", "环境监测", "AFTER INSERT ON env_monitor_data", "表级兜底：拦截绕过 SP1/DAO 直接向监测基表写入 INVALID 的记录并自动写入 sys_audit_log", "仅写异表日志，绝不修改本表防递归", "与主插入同事务，失败同步回滚"],
+        ["trg_env_data_after_insert", "触发器", "环境监测", "AFTER INSERT ON env_monitor_data", "表级兜底：绕过 SP1/DAO 直接向监测基表写入 INVALID 时，在写入后追加 sys_audit_log 审计记录（写入行仍保留供复核）", "仅写异表日志，绝不修改本表防递归", "与主插入同事务，失败同步回滚"],
         ["sp_evaluate_and_trigger_alert", "存储过程", "灾害预警", "有效监测值独立触发评估（独立事务）", "校验传感器、非空类型及物理量程后加区域行锁并调用 sp_match_env_alerts 生成预警", "精确 1062 去重，单条重复不阻断其他规则插入", "停用/错型/空值/越界量程 SIGNAL 45000 回滚"],
         ["trg_alert_after_insert_notify", "触发器", "灾害预警", "AFTER INSERT ON alert_record", "查询区域负责人自动向 alert_notification 投递站内信（DELIVERED）", "单向触发通知表，不回写预警表", "随预警插入原子提交或回滚"],
         ["sp_update_resource_with_log", "存储过程", "资源管理", "资源增减/阶段更新（独立事务）", "基于增量 p_delta_amount + FOR UPDATE 行锁原子更新并同步记录前后值与前后生长阶段", "防调用方旧值覆盖，强校验变更方向与非负余量", "方向错/负余量 SIGNAL 45000 整体回滚"],
