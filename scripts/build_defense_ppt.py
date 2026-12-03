@@ -88,8 +88,9 @@ def add_text(slide, x, y, w, h, text, size=14, bold=False, color=C_TEXT_DARK,
 
 
 def add_slide_header(slide, section_tag: str, title: str, speaker_badge: str, page_num: int):
-    add_box(slide, 0.65, 0.40, 2.65, 0.34, fc=C_SAGE_TINT, ec=None, rounded=True, radius=0.45)
-    add_text(slide, 0.65, 0.41, 2.65, 0.32, section_tag, size=11, bold=True,
+    pill_w = max(2.65, min(4.8, 0.50 + sum(0.165 if ord(ch) > 127 else 0.09 for ch in section_tag)))
+    add_box(slide, 0.65, 0.40, pill_w, 0.34, fc=C_SAGE_TINT, ec=None, rounded=True, radius=0.45)
+    add_text(slide, 0.65, 0.41, pill_w, 0.32, section_tag, size=11, bold=True,
              color=C_FOREST_MID, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, space_after=0)
 
     badge_bg = C_FOREST_DARK if "朱家纬" in speaker_badge else (C_FOREST_MID if "詹孜晨" in speaker_badge else C_MOSS)
@@ -221,20 +222,20 @@ def main():
 
     relays = [
         ("第 1 棒 · 朱家纬（组长）", "0:00 – 1:55", C_FOREST_DARK,
-         "负责：环境监测 + 灾害预警 + 登录权限",
-         "• 做了：10 张表、全局 E-R 图、6 个视图、3 个存储过程、2 个触发器\n"
+         "线1 环境监测 + 线2 灾害预警 + 安全",
+         "• 做了：10 张表、全局 E-R 图、6 个视图、3 过程、2 触发器\n"
          "• 复核：帮詹孜晨查了资源和报表；维护 AI 日志 #1–#5、#12–#14",
-         "▶ 切网页演：登录 5 角色 → 湿度 150% 报错 → 42.5℃ 出火险预警 → 点跨区越权弹 403"),
+         "▶ 切网页演：登 data_zhan → 录入湿度 150 报错 3819 → 42.5 出火险 → 权限自检弹 403"),
         ("第 2 棒 · 詹孜晨（组员）", "1:55 – 3:25", C_FOREST_MID,
-         "负责：林草资源 + 统计报表 + 范式扩展",
-         "• 做了：4 张表、6 个视图、2 个存储过程、4 个防删改触发器、3NF 论证\n"
-         "• 复核：帮陈奕夫查了设备模块；维护 AI 日志 #6、#7、#11",
+         "线3 林草资源 + 线5 统计报表(合做)",
+         "• 做了：4 张表、6 个视图、2 过程、4 防删改触发器（线5统计部分）\n"
+         "• 复核：帮陈奕夫查了设备；负责 3NF 论证、扩展规划与 AI 说明",
          "▶ 切网页演：资源按株/公顷与留痕 → 报表审核脱敏 → 切公众账号看加锁视图弹 403"),
         ("第 3 棒 · 陈奕夫（组员）", "3:25 – 5:00", C_MOSS,
-         "负责：设备运维 + 公众反馈 + 压测恢复",
-         f"• 做了：4 张表、3 个视图、防旧心跳覆盖、{dirty_cnt} 组脏数据检查\n"
-         f"• 复核：帮组长查了环境预警；做了 {pt_tot} 项测试、压测与备份恢复",
-         "▶ 切网页演：设备健康与 2 小时离线巡检 → 维保与公众反馈 → 回 PPT 讲压测和恢复"),
+         "线4 设备管理 + 线5 公众反馈(合做)",
+         f"• 做了：4 张表、3 个视图、防旧心跳覆盖（线5公众反馈部分）\n"
+         f"• 复核：帮组长查了预警；负责 {dirty_cnt} 脏数据、{pt_tot} 测试、压测与灾备",
+         "▶ 切网页演：登 admin_zhu 看设备与 2 小时巡检 → 维保与公众反馈 → 回 PPT 讲压测恢复"),
     ]
     for i, (who, tslot, col, duty, deliv, demo) in enumerate(relays):
         x = 0.65 + i * 4.10
@@ -244,17 +245,17 @@ def main():
                  align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, space_after=0)
         add_text(s2, x + 2.66, 3.37, 1.02, 0.30, tslot, size=11, bold=True, color=C_AMBER,
                  align=PP_ALIGN.RIGHT, valign=MSO_ANCHOR.MIDDLE, space_after=0)
-        add_text(s2, x + 0.18, 3.82, 3.48, 0.36, duty, size=12.2, bold=True, color=C_FOREST_DARK, space_after=0)
-        add_text(s2, x + 0.18, 4.22, 3.48, 1.28, deliv, size=10.8, color=C_TEXT_DARK, line_spacing=1.30, space_after=4)
+        add_text(s2, x + 0.18, 3.82, 3.48, 0.36, duty, size=11.4, bold=True, color=C_FOREST_DARK, space_after=0)
+        add_text(s2, x + 0.18, 4.22, 3.48, 1.28, deliv, size=10.6, color=C_TEXT_DARK, line_spacing=1.30, space_after=4)
         add_box(s2, x + 0.16, 5.62, 3.52, 1.02, fc=C_DEMO_BG, ec=C_MOSS, rounded=True, line_pt=1.0, radius=0.12)
-        add_text(s2, x + 0.28, 5.72, 3.28, 0.84, demo, size=10.5, bold=True, color=C_FOREST_DARK,
+        add_text(s2, x + 0.28, 5.72, 3.28, 0.84, demo, size=10.3, bold=True, color=C_FOREST_DARK,
                  line_spacing=1.25, valign=MSO_ANCHOR.MIDDLE, space_after=0)
 
         if i < 2:
             add_text(s2, x + 3.84, 4.75, 0.26, 0.40, "→", size=20, bold=True, color=C_MOSS,
                      align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, space_after=0)
 
-    add_notes(s2, "【第 1 棒 · 朱家纬，0:10-0:25】整个系统一共建了 18 张表、15 个视图、6 个存储过程和 7 个触发器，写了 15 组双写法等价查询，压测最快提速 3.52 倍。我们按下面三张卡片接力来讲：我先讲我负责的环境监测、灾害预警和登录权限——一共 10 张表、6 个视图、3 个存储过程、2 个触发器，也帮詹孜晨复核了他那块；讲完切网页演一遍，再交给詹孜晨和陈奕夫。")
+    add_notes(s2, "【第 1 棒 · 朱家纬，0:10-0:25】整个系统一共建了 18 张表、15 个视图、6 个存储过程和 7 个触发器，写了 15 组双写法等价查询，压测最快提速 3.52 倍。5 条业务线我们三人这样分：我负责第 1、2 条（环境监测、灾害预警）加登录安全；第 3 条林草资源归詹孜晨，第 4 条设备管理归陈奕夫；第 5 条统计分析与公众服务由他俩合做——詹孜晨做统计报表，陈奕夫做公众反馈和后面的压测恢复。我先讲完切网页演一遍，再交给詹孜晨和陈奕夫。")
 
     # =========================================================================
     # SLIDE 3: Speaker 1 (Zhu) — Plain-Language Env/Alert/Security + Global E-R
@@ -280,11 +281,11 @@ def main():
     add_demo_cue(
         s3, 0.65, 4.88, 4.65, 1.92,
         "▶ 马上切网页现场演示（约 60 秒）",
-        "1) 登录页 5 种角色 → 点数据管理员 data_zhan 登录\n"
-        "2) 环境监测：点湿度 150% 报错 3819 → 点 42.5℃ 触发火险\n"
+        "1) 登录页选数据管理员 data_zhan 登录\n"
+        "2) 环境监测点「录入监测数据」：湿度 150 报错 3819 → 42.5 出火险\n"
         "3) 灾害预警：看刚触发出来的火险预警记录\n"
-        "4) 安全审计：点「垂直越权」或切护林员点「跨区越权」弹 403",
-        body_size=10.4,
+        "4) 安全审计：点①「角色权限隔离校验」弹 403 + 写审计",
+        body_size=10.3,
     )
 
     add_box(s3, 5.52, 1.56, 7.16, 5.24, fc=C_WHITE, ec=C_BORDER, rounded=True)
@@ -297,14 +298,14 @@ def main():
                   "①先看合并总图：传感器其实就是设备的一种，把 sensor.device_id 设成唯一外键连到设备档案上做成 1 对 1，不用重复录台账；全库统一了区域编号，护林员会换防就单独拆了任期历史表。\n"
                   "②拦脏数据+防空值：MySQL 的 CHECK 遇到空值会直接放行，我们把数值非空和量程写死了；正式入库遇到无效样本直接剔除、主表不加行、只记审计。\n"
                   "③预警防刷屏+安全：一小时只报一次不轰炸，真升温触发更高级别照常报；密码加盐错 5 次锁 15 分钟、护林员只能改自己辖区。\n"
-                  "▶切网页演示（60s）：点数据管理员 data_zhan 登录 → 环境监测右上角点模拟上报（湿度 150% 报错 3819 → 42.5℃ 触发火险）→ 灾害预警看记录 → 安全审计点①垂直越权弹 403！交棒詹孜晨。")
+                  "▶切网页演示（60s）：点数据管理员 data_zhan 登录 → 环境监测右上角点「录入监测数据」（手动填湿度 150 报错 3819 → 42.5 触发火险）→ 灾害预警看记录 → 安全审计点①「角色权限隔离校验」弹 403！交棒詹孜晨。")
 
     # =========================================================================
     # SLIDE 4: Speaker 2 (Zhan) — Plain-Language 3NF & 3 Intentional Extra Columns
     # =========================================================================
     s4 = prs.slides.add_slide(blank)
     set_bg(s4, C_WHITE)
-    add_slide_header(s4, "03 · 表怎么拆才合理", "林草资源、统计报表与 3NF 范式取舍", "第二棒 · 詹孜晨（组员）", 4)
+    add_slide_header(s4, "03 · 线 3 资源 + 线 5 统计（合做）", "林草资源、统计报表与 3NF 范式取舍", "第二棒 · 詹孜晨（组员）", 4)
 
     add_box(s4, 0.65, 1.56, 5.85, 3.64, fc=C_SOFT_GRAY, ec=C_BORDER, rounded=True)
     add_text(s4, 0.88, 1.72, 5.40, 0.36, "为什么要按 3NF 拆表？（举个反例）", size=15, bold=True, color=C_FOREST_DARK, space_after=0)
@@ -343,7 +344,7 @@ def main():
         body_size=10.6,
     )
 
-    add_notes(s4, "【第 2 棒 · 詹孜晨，1:55-2:50】老师好，我是詹孜晨，主要负责资源管理和统计分析两条线（4张表、6个视图、2个过程、4个防删改触发器、6组双写法SQL，复核了陈奕夫的设备模块）。\n"
+    add_notes(s4, "【第 2 棒 · 詹孜晨，1:55-2:50】老师好，我是詹孜晨，负责第 3 条林草资源线，还和陈奕夫合做第 5 条业务线——我做统计分析与报表这部分（共 4 张表、6 个视图、2 个过程、4 个防删改触发器、6 组双写法 SQL，并复核了陈奕夫的设备模块）。\n"
                   "左栏：拿早期把区域名抄进传感器表举反例，改名漏改数据就打架、空林区也录不进去，所以必须拆表；资源变动记录表设禁止级联删再加两个触发器，只能加不能改不能删。\n"
                   "右栏：除右边这 3 个为了查得快故意多留的字段外全满足 3NF，而且这 3 个都有 CHECK 或触发器看着不会出错。\n"
                   "▶切网页（30s）：林草资源看树=株/草=公顷和留痕 → 报表与视图看审核和脱敏 → 左下角切公众账号 pub_zhou，点加锁内部视图弹 403 演示角色视图差别！")
@@ -425,7 +426,7 @@ def main():
     # =========================================================================
     s7 = prs.slides.add_slide(blank)
     set_bg(s7, C_WHITE)
-    add_slide_header(s7, "06 · 设备运维与安全隔离", "防止旧心跳覆盖维修、公众反馈隔离与临时库测试", "第三棒 · 陈奕夫（组员）", 7)
+    add_slide_header(s7, "06 · 线 4 设备 + 线 5 公众反馈（合做）", "防止旧心跳覆盖维修、公众反馈隔离与临时库测试", "第三棒 · 陈奕夫（组员）", 7)
 
     pts_s7 = [
         ("① 防止迟到的旧故障覆盖最新维修",
@@ -456,9 +457,9 @@ def main():
              "图：设备管理局部 E-R 图（设备台账 / 每小时心跳 / 维保工单三张表）",
              size=10.0, color=C_TEXT_MUTED, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, space_after=0)
 
-    add_notes(s7, "【第 3 棒 · 陈奕夫，3:25-4:00】老师好，我是陈奕夫，主要负责设备管理、公众反馈和后面的 SQL 压测、测试与备份恢复（4张表、3个视图，复核了组长的环境预警模块）。\n"
+    add_notes(s7, "【第 3 棒 · 陈奕夫，3:25-4:00】老师好，我是陈奕夫，负责第 4 条设备管理线，还和詹孜晨合做第 5 条业务线——我负责公众异常反馈以及后面的 SQL 压测、测试与备份恢复（4 张表、3 个视图，复核了组长的环境预警模块）。\n"
                   "设备这块最关键是加了状态生效时间，防止昨天迟到的故障心跳覆盖刚修好的正常状态，也拦住了固定设备填电量和完工早于派单；另外我写的测试、压测、恢复脚本全在独立临时库跑完自动删。\n"
-                  "▶切网页（20s）：看设备台账 → 点右上角「执行 2 小时离线巡检」→ 往下滑看维保工单和公众反馈。")
+                  "▶切网页（20s）：用 admin_zhu 进设备与反馈看设备台账 → 点右上角「执行 2 小时离线巡检」→ 点上面标签切到「巡检维修记录」和「公众异常反馈」。")
 
     # =========================================================================
     # SLIDE 8: Speaker 3 (Chen) — Plain-Language SQL Benchmark Chart
