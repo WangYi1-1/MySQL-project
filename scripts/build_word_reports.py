@@ -26,8 +26,8 @@ DOCS_DIR = PROJ_DIR / "docs"
 GROUP_TPL = COURSE_DIR / "01-智慧林草系统-小组课程设计报告模板（AI融.docx"
 PERSONAL_TPL = COURSE_DIR / "01-智慧林草系统-个人课程设计报告模板（AI融.docx"
 
-GROUP_OUT = COURSE_DIR / "01-智慧林草系统-小组课程设计报告（朱家纬-詹孜晨-陈奕夫）.docx"
-PERSONAL_OUT = COURSE_DIR / "01-智慧林草系统-个人课程设计报告（240411107-朱家纬）.docx"
+GROUP_OUT = COURSE_DIR / "小组报告-AAA数据库一组.docx"
+PERSONAL_OUT = COURSE_DIR / "个人报告-朱家纬.docx"
 
 W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -1333,7 +1333,7 @@ def build_personal_report(schema_ver, dirty_res, bench_res, backup_res, pytest_r
 
 
 def build_personal_report_zhan(schema_ver, dirty_res, bench_res, backup_res, pytest_res):
-    out_path = COURSE_DIR / "01-智慧林草系统-个人课程设计报告（241002305-詹孜晨）.docx"
+    out_path = COURSE_DIR / "个人报告-詹孜晨.docx"
     doc = Document(PERSONAL_TPL)
     _clean_personal_doc(doc)
     t0, t1 = doc.tables[0], doc.tables[1]
@@ -1454,7 +1454,7 @@ def build_personal_report_zhan(schema_ver, dirty_res, bench_res, backup_res, pyt
 
 
 def build_personal_report_chen(schema_ver, dirty_res, bench_res, backup_res, pytest_res):
-    out_path = COURSE_DIR / "01-智慧林草系统-个人课程设计报告（241002312-陈奕夫）.docx"
+    out_path = COURSE_DIR / "个人报告-陈奕夫.docx"
     doc = Document(PERSONAL_TPL)
     _clean_personal_doc(doc)
     t0, t1 = doc.tables[0], doc.tables[1]

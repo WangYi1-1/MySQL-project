@@ -22,7 +22,7 @@ COURSE_DIR = Path(r"c:\Users\lenovo\Desktop\数据库\课设")
 PROJ_DIR = COURSE_DIR / "smart_forestry_system"
 DIAG_DIR = PROJ_DIR / "diagrams"
 DOCS_DIR = PROJ_DIR / "docs"
-OUT_PPT = COURSE_DIR / "智慧林草系统_答辩PPT.pptx"
+OUT_PPT = COURSE_DIR / "智慧林草-答辩PPT.pptx"
 
 # Forest & Moss Palette (no '#')
 C_FOREST_DARK = RGBColor(0x1B, 0x43, 0x32)
